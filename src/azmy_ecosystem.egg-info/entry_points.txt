@@ -1,0 +1,2 @@
+[console_scripts]
+azmy = azmy.cli:main
