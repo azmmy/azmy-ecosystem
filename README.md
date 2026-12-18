@@ -1,4 +1,9 @@
 # 🚀 AZMY Ecosystem | منظومة عزمي للذكاء الاصطناعي متعدد الوكلاء
+![CI/CD](https://github.com/azmmy/azmy-ecosystem/actions/workflows/ci.yml/badge.svg)
+![PyPI](https://img.shields.io/badge/PyPI-azmy--ecosystem-blue)
+![Python](https://img.shields.io/badge/Python-3.10%20|%203.14-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
 
 ![Version](https://img.shields.io/badge/Version-2.1.1-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%20|%203.14-green)
