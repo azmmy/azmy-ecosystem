@@ -1,17 +1,17 @@
-name: 📖 English Quick Start
-about: ترجمة قسم Quick Start للإنجليزية
+name: "English Quick Start"
+description: "Translate Quick Start section to English"
 title: "docs: translate Quick Start to English"
-labels: ["good first issue", "documentation"]
+labels:
+  - "good first issue"
+  - "documentation"
 body:
   - type: markdown
     attributes:
-      value: |
-        ## 🎯 الهدف
-        README ثنائي اللغة — Quick Start حالياً بالعربية فقط
+      value: "## Goal\nMake README fully bilingual — Quick Start is Arabic-only now"
   - type: checkboxes
     attributes:
-      label: ✅ المتطلبات
+      label: Requirements
       options:
-        - label: إضافة نسخة إنجليزية تحت القسم العربي في README.md
-        - label: الحفاظ على نفس الأمثلة والأوامر
-        - label: Preview سليم في GitHub
+        - label: "Add English version below Arabic in README.md"
+        - label: "Keep same examples and commands"
+        - label: "Preview renders correctly on GitHub"

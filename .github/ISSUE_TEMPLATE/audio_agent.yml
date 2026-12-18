@@ -1,18 +1,17 @@
-name: 🎵 AudioAgent Adapter
-about: ربط AudioAgent من backbone_real
-title: "feat: add AudioAgent adapter from backbone_real"
-labels: ["good first issue", "enhancement"]
+name: "AudioAgent Adapter"
+description: "Add AudioAgent adapter from backbone_real"
+title: "feat: add AudioAgent adapter"
+labels:
+  - "good first issue"
+  - "enhancement"
 body:
   - type: markdown
     attributes:
-      value: |
-        ## 🎯 الهدف
-        إضافة adapter لـ AudioAgent في `backbone_real.agents.specialists.audio_agent`
+      value: "## Goal\nAdd adapter for AudioAgent in `backbone_real.agents.specialists.audio_agent`"
   - type: checkboxes
     attributes:
-      label: ✅ المتطلبات
+      label: Requirements
       options:
-        - label: إنشاء `src/azmy/adapters/audio_agent_adapter.py`
-        - label: استخدام Lazy Loading مثل `vision_agent_adapter.py`
-        - label: إضافة اختبار في `test_real_agents_integration.py`
-        - label: `azmy --status` يعرض AudioAgent ✅
+        - label: "Create `src/azmy/adapters/audio_agent_adapter.py`"
+        - label: "Use Lazy Loading like `vision_agent_adapter.py`"
+        - label: "Add test in `test_real_agents_integration.py`"
