@@ -1,0 +1,54 @@
+"""VisionAgent Adapter — ربط حقيقي مع backbone Real VisionAgent."""
+from typing import Dict, Any, Optional
+
+
+class VisionAgentAdapter:
+    """محول لـ VisionAgent من Backbone مع Lazy Loading وعزل."""
+    
+    def __init__(self):
+        self._agent = None
+        self._loaded = False
+    
+    def _lazy_load(self):
+        """تحميل كسول لـ VisionAgent من Backbone."""
+        if self._loaded:
+            return
+        try:
+            from azmy.backbone_real.agents.specialists.vision_agent import VisionAgent
+            self._agent = VisionAgent()
+        except Exception as e:
+            self._agent = None
+            self._load_error = str(e)
+        self._loaded = True
+    
+    def process(self, item: Any, task: str = "analyze") -> Dict[str, Any]:
+        """
+        معالجة صورة/وسائط — واجهة موحدة مع AZMY.
+        
+        Args:
+            item: الصورة أو المسار
+            task: المهمة (analyze, detect, classify)
+        
+        Returns:
+            Dict مع النتائج + backbone_linked
+        """
+        self._lazy_load()
+        
+        if self._agent and hasattr(self._agent, 'process'):
+            try:
+                result = self._agent.process(item, task)
+                result['backbone_linked'] = True
+                return result
+            except Exception as e:
+                return {
+                    'error': str(e),
+                    'backbone_linked': True,
+                    'fallback': True
+                }
+        
+        # Fallback إذا لم يكن Backbone متاحاً
+        return {
+            'description': 'تحليل وسائط (fallback)',
+            'task': task,
+            'backbone_linked': False
+        }

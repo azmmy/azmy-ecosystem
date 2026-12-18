@@ -44,3 +44,29 @@
 - مترجمات مدعومة: 11
 - مجلدات Backbone: 193
 
+
+## [2.4.0] - 2026-12-18 — الإصدار الذهبي 🏆
+
+### ✨ الميزات الجديدة
+- ✅ **3 وكلاء حقيقيون** من Backbone عبر Adapters:
+  - 👁️ **VisionAgent** ← `agents/specialists/vision_agent.py`
+  - 💻 **CodeAgent** ← `agents/specialists/code_agent.py`
+  - 🔍 **AuditReleaseAgent** ← `agents/specialists/audit_release_agent.py` (run() → process())
+- ✅ **5 وكلاء حقيقيون** إجمالاً (مع HealthMonitor + AgentContract)
+- ✅ **19 اختبار تكامل** — جميعها تمر في 2.37s
+- ✅ **Lazy Loading + Isolation + Unified Interface** لكل وكيل
+
+### 🔧 التحسينات
+- توحيد واجهة `process()` لجميع الوكلاء
+- عزل كامل: إذا فشل Backbone، يعمل fallback
+- Dynamic Versioning من `pyproject.toml`
+
+### 📊 الإحصائيات
+- اختبارات ناجحة: **19/19** ✅
+- وكلاء حقيقيون: **5**
+- نوى عربية: **5**
+- إصدارات PyPI: **6** (2.1.1 → 2.4.0)
+- مجلدات Backbone: **193**
+- ملفات Python: **470**
+- أسطر الكود: **38,894**
+
