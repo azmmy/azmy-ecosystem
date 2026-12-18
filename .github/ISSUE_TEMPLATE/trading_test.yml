@@ -1,0 +1,17 @@
+name: 🧪 TradingAgent Test
+about: اختبار تكامل لـ trading_agent
+title: "test: add trading_agent integration test"
+labels: ["good first issue", "testing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🎯 الهدف
+        اختبار `trading_agent` في `backbone_real.agents.specialists`
+  - type: checkboxes
+    attributes:
+      label: ✅ المتطلبات
+      options:
+        - label: إنشاء `tests/test_trading_agent.py`
+        - label: استخدام `skipif` إذا كان الـ symlink مكسوراً
+        - label: راجع `test_real_backbone_agent.py` كنموذج
