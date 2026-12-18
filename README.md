@@ -19,6 +19,25 @@
 - 🔌 **مترجمات متعددة**: دعم LangGraph, AutoGen, CrewAI, وغيرها.
 - 📱 **جاهز للهاتف**: يعمل بسلاسة على Termux بدون اعتماديات خارجية ثقيلة.
 
+
+## 🔗 العلاقة مع Backbone Agents
+
+**AZMY Ecosystem** هو الواجهة التفاعلية (Interactive Runtime) لـ [Backbone Agents](https://pypi.org/project/backbone-agents/).
+
+| المكون | الدور |
+|--------|-------|
+| `backbone-agents` | المحرك الأساسي: 470 ملف، 49 اختبار، 3 مترجمات، IR Layer |
+| `azmy-ecosystem` | الواجهة التفاعلية: Orchestrator + 5 نوى عربية + CLI + PWA |
+
+```bash
+# تثبيت الواجهة التفاعلية (تجلب backbone-agents تلقائياً)
+pip install azmy-ecosystem
+
+# الاستخدام
+azmy --version
+azmy --test
+```
+
 ## 📦 التثبيت | Installation
 ```bash
 git clone https://github.com/YOUR_USERNAME/azmy-ecosystem.git

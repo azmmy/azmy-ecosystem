@@ -3,7 +3,7 @@ Name: azmy-ecosystem
 Version: 2.1.1
 Summary: منظومة عزمي: إطار عمل لتوليد أنظمة الذكاء الاصطناعي متعددة الوكلاء
 Author-email: AZMY Team <team@azmy-ecosystem.com>
-License: MIT
+License-Expression: MIT
 Keywords: ai,multi-agent,arabic,llm,langgraph
 Classifier: Development Status :: 4 - Beta
 Classifier: Programming Language :: Python :: 3
@@ -15,6 +15,11 @@ Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 
 # 🚀 AZMY Ecosystem | منظومة عزمي للذكاء الاصطناعي متعدد الوكلاء
+![CI/CD](https://github.com/azmmy/azmy-ecosystem/actions/workflows/ci.yml/badge.svg)
+![PyPI](https://img.shields.io/badge/PyPI-azmy--ecosystem-blue)
+![Python](https://img.shields.io/badge/Python-3.10%20|%203.14-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
 
 ![Version](https://img.shields.io/badge/Version-2.1.1-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%20|%203.14-green)
@@ -29,6 +34,25 @@ Description-Content-Type: text/markdown
 - ⚡ **أداء فائق**: توليد أنظمة في < 50ms للـ Router.
 - 🔌 **مترجمات متعددة**: دعم LangGraph, AutoGen, CrewAI, وغيرها.
 - 📱 **جاهز للهاتف**: يعمل بسلاسة على Termux بدون اعتماديات خارجية ثقيلة.
+
+
+## 🔗 العلاقة مع Backbone Agents
+
+**AZMY Ecosystem** هو الواجهة التفاعلية (Interactive Runtime) لـ [Backbone Agents](https://pypi.org/project/backbone-agents/).
+
+| المكون | الدور |
+|--------|-------|
+| `backbone-agents` | المحرك الأساسي: 470 ملف، 49 اختبار، 3 مترجمات، IR Layer |
+| `azmy-ecosystem` | الواجهة التفاعلية: Orchestrator + 5 نوى عربية + CLI + PWA |
+
+```bash
+# تثبيت الواجهة التفاعلية (تجلب backbone-agents تلقائياً)
+pip install azmy-ecosystem
+
+# الاستخدام
+azmy --version
+azmy --test
+```
 
 ## 📦 التثبيت | Installation
 ```bash
