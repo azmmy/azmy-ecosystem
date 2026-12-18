@@ -3,7 +3,12 @@ pyproject.toml
 src/azmy/__init__.py
 src/azmy/cli.py
 src/azmy/adapters/__init__.py
+src/azmy/adapters/agent_contract_adapter.py
+src/azmy/adapters/audit_release_agent_adapter.py
+src/azmy/adapters/code_agent_adapter.py
 src/azmy/adapters/content_creator.py
+src/azmy/adapters/health_monitor_adapter.py
+src/azmy/adapters/vision_agent_adapter.py
 src/azmy/agents/__init__.py
 src/azmy/backbone_real/__init__.py
 src/azmy/backbone_real/__main__.py
@@ -494,4 +499,5 @@ tests/test_backbone_integration.py
 tests/test_content_creator_fix.py
 tests/test_five_cores.py
 tests/test_orchestrator_e2e.py
+tests/test_real_agents_integration.py
 tests/test_real_backbone_agent.py
