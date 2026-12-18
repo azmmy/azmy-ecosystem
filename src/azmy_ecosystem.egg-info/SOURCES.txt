@@ -489,3 +489,4 @@ tests/test_arabic_nlp_core.py
 tests/test_backbone_integration.py
 tests/test_content_creator_fix.py
 tests/test_orchestrator_e2e.py
+tests/test_real_backbone_agent.py
