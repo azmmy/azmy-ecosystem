@@ -477,7 +477,11 @@ src/azmy/backbone_real/zeroize/__init__.py
 src/azmy/backbone_real/zeroize/secure_erase.py
 src/azmy/compilers/__init__.py
 src/azmy/cores/__init__.py
+src/azmy/cores/audit.py
+src/azmy/cores/brain.py
+src/azmy/cores/code.py
 src/azmy/cores/domain.py
+src/azmy/cores/vision.py
 src/azmy/orchestrator/__init__.py
 src/azmy/orchestrator/orchestrator.py
 src/azmy_ecosystem.egg-info/PKG-INFO
@@ -488,5 +492,6 @@ src/azmy_ecosystem.egg-info/top_level.txt
 tests/test_arabic_nlp_core.py
 tests/test_backbone_integration.py
 tests/test_content_creator_fix.py
+tests/test_five_cores.py
 tests/test_orchestrator_e2e.py
 tests/test_real_backbone_agent.py
