@@ -129,3 +129,28 @@ python3 src/azmy/cli/multi_core_orchestrator.py
 - **Strict Validation:** يتم فحص الكود المُولد للتأكد من وجود بصمات المترجم المطلوب (مثل `from langgraph` أو `crewai`).
 - **Auto-Correction Loop:** في حال اكتشاف انتهاك، يقوم النظام تلقائياً بإعادة الطلب مع توجيه تصحيحي إلزامي حتى 3 محاولات.
 - **نتيجة الاختبار:** نجاح فوري في توليد كود يلتزم بـ `langgraph` و `crewai` دون انزلاق للمترجمات الافتراضية.
+
+## 🏛️ الركائز الخمس (Five Strategic Pillars)
+
+ما يجعل AZMY Ecosystem متميزاً عن الأطر العالمية:
+
+| # | الركيزة | الوصف | المكوّن |
+|---|---------|-------|---------|
+| 1 | **الذكاء الحتمي عبر العقود** | توليد العقد أولاً ← الكود إسقاط | `validate_compiler_compliance` |
+| 2 | **حلقة الإصلاح الذاتي** | كشف الانتهاك ← تصحيح تلقائي (3 محاولات) | `StrictHealingRunner` |
+| 3 | **السيادة اللغوية** | تفكير عربي أصيل + سياق ثقافي | `azmy-reasoning/ReasoningAdapter` |
+| 4 | **التعلم الاتحادي** | استعلام LearningEngine قبل كل توليد | `LearningEngine` |
+| 5 | **الحارس عديم الثقة** | Zero-Trust: فحص AST + منع استيرادات خطرة | `azmy-sentinel` + `azmy-runtime` |
+
+### إثبات الركائز 3 و 5
+
+```bash
+python3 prove_pillars_3_and_5.py
+```
+
+### العلاقة المعمارية
+
+- **azmy-ecosystem**: الواجهة الرئيسية (32 اختباراً)
+- **6 وحدات معزولة**: orchestrator, sentinel, runtime, learning, auto-architect, federation (25 اختباراً)
+- **المجموع**: 57 اختباراً — كلها خضراء
+
