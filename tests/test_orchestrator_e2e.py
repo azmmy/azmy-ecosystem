@@ -4,8 +4,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from azmy.orchestrator import Orchestrator
 
-def test_orchestrator_mock_e2e():
-    """اختبار end-to-end للمنسق."""
+def test_orchestrator_real_e2e():
+    """اختبار end-to-end حقيقي للمنسق (Backbone compilers)."""
     orch = Orchestrator(provider="gemini")
     result = orch.process(goal="تحليل أشعة صدر")
     
