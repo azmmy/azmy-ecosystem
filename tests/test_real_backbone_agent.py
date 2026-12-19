@@ -18,7 +18,7 @@ needs_bb_contract = pytest.mark.skipif(
 
 @needs_bb_health
 def test_health_monitor_agent_real():
-    from agents.monitoring.health_monitor_agent import HealthMonitorAgent
+    from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
     agent = HealthMonitorAgent(name="TestMonitor")
     result = agent.check_system()
     assert result is not None
@@ -28,7 +28,7 @@ def test_health_monitor_agent_real():
 
 @needs_bb_contract
 def test_agent_contract_validation():
-    from agent_tools.agent_contract import AgentContract, ContractField
+    from azmy.backbone_real.agent_tools.agent_contract import AgentContract, ContractField
     contract = AgentContract(
         tool_name="test_tool",
         input_schema=[ContractField(name="input_text", field_type="str", required=True)],
