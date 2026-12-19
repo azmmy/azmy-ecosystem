@@ -12,9 +12,7 @@ pytestmark = pytest.mark.skipif(not BACKBONE_AVAILABLE, reason="Backbone not ava
 class TestDryRunValidation:
     def test_validation_passes_for_langgraph(self, tmp_path):
         orch = Orchestrator()
-        result = orch.process(
-            goal="تحليل أشعة صدر", compiler="langgraph", output_dir=str(tmp_path)
-        )
+        result = orch.process(goal="تحليل أشعة صدر", compiler="langgraph", output_dir=str(tmp_path))
         assert result.success is True
         assert result.validation_passed is True
         assert result.validation_report["ast_valid"] is True
@@ -23,7 +21,6 @@ class TestDryRunValidation:
     def test_validation_detects_syntax_error(self, tmp_path):
         orch = Orchestrator()
         p = tmp_path / "broken.py"
-        # الـ \n هنا تبقى escape sequence -> تُكتب كـ newlines حقيقية في الملف المكسور
         p.write_text("def broken(:\n    pass\n", encoding="utf-8")
         report = orch._validate_generated_code([str(p)])
         assert report["ast_valid"] is False
