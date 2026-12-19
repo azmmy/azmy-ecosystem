@@ -75,4 +75,3 @@ GitHub Actions يعمل على كل push (Python 3.10/3.11/3.12).
 ## 📄 الترخيص
 
 MIT
-MIT
