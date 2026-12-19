@@ -1,7 +1,21 @@
 {
-  "found": false,
-  "path": null,
-  "files": 0,
-  "tests": 0,
-  "translators": 0
+  "found": true,
+  "path": "/data/data/com.termux/files/home/systems/backbone",
+  "files": 932,
+  "tests": 2607,
+  "translators": 12,
+  "compiler_modules": [
+    "autogen",
+    "crewai",
+    "dspy",
+    "edge",
+    "haystack",
+    "langchain",
+    "langgraph",
+    "llamaindex",
+    "pydantic_ai",
+    "semantic_kernel",
+    "smolagents",
+    "test_generator"
+  ]
 }

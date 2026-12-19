@@ -1,8 +1,4 @@
-"""Smoke tests proving AZMY <-> backbone-agents wiring.
-
-Skips gracefully if backbone-agents is unavailable (e.g., in CI without clone).
-Set env BACKBONE_PATH to override the path.
-"""
+"""Smoke tests proving AZMY <-> backbone-agents wiring."""
 from __future__ import annotations
 import json
 import os
@@ -13,11 +9,13 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
+COMPILER_DIRS = {"compilers", "framework_adapters"}
 
 
 def _backbone_root() -> Path | None:
     candidates = [
         Path(os.environ["BACKBONE_PATH"]) if os.environ.get("BACKBONE_PATH") else None,
+        Path.home() / "systems" / "backbone",
         Path.home() / "backbone-agents",
         REPO.parent / "backbone-agents",
     ]
@@ -36,8 +34,12 @@ def backbone_root():
 
 
 def test_backbone_has_translators(backbone_root: Path):
-    assert list(backbone_root.rglob("*translator*.py")), \
-        f"no translator modules under {backbone_root}"
+    comp_dirs = [
+        d for d in backbone_root.rglob("*")
+        if d.is_dir() and d.name in COMPILER_DIRS
+    ]
+    fallback = list(backbone_root.rglob("*translator*.py"))
+    assert comp_dirs or fallback, f"no compilers/translators under {backbone_root}"
 
 
 def test_backbone_has_tests(backbone_root: Path):
@@ -46,7 +48,6 @@ def test_backbone_has_tests(backbone_root: Path):
 
 
 def test_stats_script_emits_json():
-    """The stats script must always emit a valid JSON report."""
     result = subprocess.run(
         [sys.executable, "scripts/backbone_stats.py"],
         cwd=REPO, capture_output=True, text=True, check=True,
@@ -54,7 +55,10 @@ def test_stats_script_emits_json():
     out = REPO / "docs" / "backbone_stats.json"
     assert out.exists(), result.stdout
     data = json.loads(out.read_text(encoding="utf-8"))
-    assert set(data) >= {"found", "path", "files", "tests", "translators"}
+    assert {"found", "path", "files", "tests", "translators"} <= set(data)
+    if data["found"]:
+        assert data["files"] > 0
+        assert data["translators"] > 0, "expected compiler modules to be detected"
 
 
 def test_readme_documents_backbone_mapping():
