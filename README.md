@@ -154,3 +154,24 @@ python3 prove_pillars_3_and_5.py
 - **6 وحدات معزولة**: orchestrator, sentinel, runtime, learning, auto-architect, federation (25 اختباراً)
 - **المجموع**: 57 اختباراً — كلها خضراء
 
+---
+
+## 🧭 خريطة الربط مع Backbone Agents
+
+يوضّح الجدول التالي ما يستخدمه `azmy-ecosystem` فعلياً من `backbone-agents`:
+
+| خاصية في `backbone-agents` | الحالة في `azmy-ecosystem` | المكوّن المسؤول | ملاحظة |
+|----------------------------|----------------------------|-----------------|--------|
+| 470 ملف / 2623 اختبار (المحرك) | ✅ مُستهلَك | `azmy-ecosystem` | 57 اختبار طبقة عليا |
+| 12 مترجماً (LangGraph, CrewAI, AutoGen...) | ✅ مُعرّض | `Orchestrator` | القائمة في الواجهة |
+| التوليد متعدد الوكلاء (router → specialist → reviewer) | ✅ مُعرّض | `Orchestrator` | ميزة رئيسية |
+| التواصل بين الوكلاء (Messaging) | ⚠️ داخلي | `Orchestrator` | لا يُعرض كـ API |
+| إدارة الفرق (Swarms) | ⚠️ غير مُعرّض | — | مطلوب لاحقاً |
+| التفويض عبر GitHub Issues | ⚠️ غير مُعرّض | — | مطلوب لاحقاً |
+
+### القيود المعروفة (Limitations)
+
+- **Swarms**: لا توجد واجهة لإدارة فرق الوكلاء بعد؛ التنفيذ داخل `Orchestrator` فقط.
+- **Messaging API**: لا يوجد سطح API مفتوح لرصد رسائل الوكلاء من خارج `Orchestrator`.
+- **GitHub Delegation**: التفويض عبر Issues غير مربوط بالواجهة.
+- **Stats live**: أرقام `backbone-agents` (470/2623) تُعرض كبيانات ثابتة، وليست حيّة من المستودع بعد.

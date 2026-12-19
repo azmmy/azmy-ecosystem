@@ -29,3 +29,10 @@ jobs:
 
       - name: Run tests
         run: python -m pytest tests/ -v --tb=short
+
+      - name: Backbone inventory (non-fatal)
+        run: |
+          python3 scripts/backbone_stats.py || true
+        continue-on-error: true
+        env:
+          BACKBONE_PATH: ${{ vars.BACKBONE_PATH }}
