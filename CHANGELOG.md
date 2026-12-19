@@ -1,3 +1,21 @@
+# Changelog
+
+## v2.4.2 (2026-12-19)
+
+### Fixed
+- `Orchestrator.process()`: real implementation (calls Backbone compilers)
+- `BrainCore.reason()`: real implementation (calls `BrainKernel.execute()`)
+- `test_real_backbone_agent.py`: correct imports
+
+### Added
+- 10 E2E tests (all 7 compilers)
+- GitHub Actions CI (Python 3.10, 3.11, 3.12)
+- `skipif` markers for Backbone-dependent tests
+- `output/` to `.gitignore`
+
+### Changed
+- `pyproject.toml`: v2.4.1 → v2.4.2
+- Renamed `test_orchestrator_mock_e2e` → `test_orchestrator_real_e2e`
 
 ## [2.2.0] - 2026-12-18
 
