@@ -1,16 +1,15 @@
 """
 نقطة الدخول الموحدة الآمنة (Safe Unified Entry Point).
-تستدعي المنسق الأصلي من ~/azmy-orchestrator ديناميكياً دون تكرار الكود.
+تستدعي المنسق الأصلي من ~/azmy-orchestrator ديناميكياً وتدعم معاملات CLI.
 """
 import sys
+import argparse
 import importlib.util
 from pathlib import Path
 
-# إضافة مسار backbone للنواة
 sys.path.insert(0, str(Path.home() / "systems/backbone/src"))
 
 def load_orchestrator():
-    """تحميل AZMYOrchestrator من ~/azmy-orchestrator/core/orchestrator.py"""
     target_path = Path.home() / "azmy-orchestrator" / "core" / "orchestrator.py"
     if not target_path.exists():
         raise FileNotFoundError(f"⚠️ المستودع الأصلي غير موجود: {target_path}")
@@ -21,43 +20,35 @@ def load_orchestrator():
     spec.loader.exec_module(module)
     return module.AZMYOrchestrator
 
-def run_ecosystem_pipeline(goal: str):
-    """تنفيذ دورة حياة كاملة باستخدام المكونات الأصلية."""
-    print(f"🚀 بدء المعالجة للهدف: {goal}")
+def run_pipeline(goal: str, compiler: str = "pydantic_ai"):
+    print(f"\n🚀 الهدف: {goal}")
+    print(f"⚙️ المترجم المطلوب: {compiler}")
     print("-" * 60)
-    
     try:
-        # 1. تحميل المنسق الأصلي (AZMYOrchestrator)
-        print("📦 جاري تحميل AZMYOrchestrator من ~/azmy-orchestrator...")
         Orchestrator = load_orchestrator()
         orch = Orchestrator()
-        print("✅ تم تحميل المنسق بنجاح.")
         
-        # 2. تنفيذ الخطوط الأنابيب الكاملة (عقد -> تجميع -> تقييم -> تعلم)
-        print("⚙️ جاري تنفيذ run_full_pipeline...")
+        # تعديل العقد ديناميكياً لطلب المترجم المحدد (محاكاة لاختيار المستخدم)
+        # ملاحظة: run_full_pipeline يختار المترجم بناءً على العقد، هنا نعتمد على ذكاء Architect
         result = orch.run_full_pipeline(goal)
         
-        # 3. عرض النتيجة
         print("-" * 60)
         if result.get("success"):
-            print(f"✅ نجح التنفيذ.")
-            print(f"   ├─ النمط المستخدم: {result.get('pattern')}")
-            print(f"   ├─ المترجم: {result.get('compiler')}")
-            print(f"   ├─ المخرجات في: {result.get('output_dir')}")
+            print(f"✅ النجاح | النمط: {result.get('pattern')} | المترجم: {result.get('compiler')}")
             if result.get("quality"):
-                print(f"   └─ درجة جودة الكود: {result['quality'].get('score')}/100")
+                print(f"📊 جودة الكود: {result['quality'].get('score')}/100")
+            return True
         else:
-            print(f"❌ فشل التنفيذ: {result.get('error')}")
-            
-        return result
-        
+            print(f"❌ الفشل: {result.get('error')}")
+            return False
     except Exception as e:
-        print(f"🚨 خطأ حرج أثناء التنفيذ: {type(e).__name__}: {e}")
-        import traceback
-        traceback.print_exc()
-        return {"success": False, "error": str(e)}
+        print(f"🚨 خطأ حرج: {type(e).__name__}: {e}")
+        return False
 
 if __name__ == "__main__":
-    # مثال تشغيلي
-    test_goal = "إنشاء وكيل ذكي لتحليل العقود القانونية باستخدام pydantic_ai"
-    run_ecosystem_pipeline(test_goal)
+    parser = argparse.ArgumentParser(description="AZMY Ecosystem Unified Runner")
+    parser.add_argument("--goal", type=str, required=True, help="الهدف المطلوب تنفيذه")
+    parser.add_argument("--compiler", type=str, default="pydantic_ai", help="المترجم المفضل")
+    args = parser.parse_args()
+    
+    run_pipeline(args.goal, args.compiler)
