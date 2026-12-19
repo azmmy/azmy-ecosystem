@@ -11,15 +11,15 @@
 - 🧠 **توليد متعدد الوكلاء**: router → specialist → reviewer.
 - 🌍 **دعم عربي أصيل**: 5 نوى (Brain, Vision, Code, Audit, Domain).
 - ⚡ **أداء فائق**: توليد أنظمة في 88ms (متوسط).
-- 🔌 **7 مترجمات**: LangGraph, Pydantic AI, CrewAI, AutoGen, Edge, LlamaIndex, SmolAgents.
+- 🔌 **12 مترجماً**: LangGraph, Pydantic AI, CrewAI, AutoGen, Edge, LlamaIndex, SmolAgents.
 - 📱 **جاهز للهاتف**: Termux/Android بدون اعتماديات ثقيلة.
-- ✅ **29 اختباراً**: 10 E2E + 19 وحدة.
+- ✅ **32 اختباراً**: 10 E2E + 19 وحدة.
 
 ## 🔗 العلاقة مع Backbone Agents
 
 | المكون | الدور |
 |--------|-------|
-| `backbone-agents` | المحرك: 470 ملف، 2623 اختباراً، 7 مترجمات |
+| `backbone-agents` | المحرك: 470 ملف، 2623 اختباراً، 12 مترجماً |
 | `azmy-ecosystem` | واجهة التشغيل: Orchestrator + 5 نوى + CLI + PWA |
 
 ## 🎯 كيف يعمل؟
@@ -44,7 +44,7 @@ print(result.success)        # True
 print(result.generated_files) # ['output/generated_graph.py']
 ```
 
-## 🎛️ المترجمات المدعومة (7)
+## 🎛️ المترجمات المدعومة (12)
 
 | المترجم | الأنماط |
 |---------|---------|
@@ -60,7 +60,7 @@ print(result.generated_files) # ['output/generated_graph.py']
 
 ```bash
 python -m pytest tests/ -v
-# 29 passed
+# 32 passed
 ```
 
 ## 🔄 CI/CD

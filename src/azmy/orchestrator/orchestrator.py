@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import List, Optional
 
 class OrchestratorResult:
-    def __init__(self, success, output, latency_ms, agents, generated_files=None, compiler_used=None, domain=None):
+    def __init__(self, success, output, latency_ms, agents, generated_files=None, compiler_used=None, domain=None, validation_passed=True, validation_report=None):
         self.success = success
         self.output = output
         self.latency_ms = latency_ms
@@ -12,6 +12,8 @@ class OrchestratorResult:
         self.generated_files = generated_files or []
         self.compiler_used = compiler_used
         self.domain = domain
+        self.validation_passed = validation_passed
+        self.validation_report = validation_report or {}
 class Orchestrator:
     """واجهة التشغيل — ذكية بتحليل الهدف."""
 
@@ -60,6 +62,43 @@ class Orchestrator:
                 {"from": specialist, "to": "reviewer"},
             ],
         }
+    def _validate_generated_code(self, files):
+        """Dry-run validation: AST + import availability."""
+        import ast as _ast
+        import importlib.util as _il
+        report = {'ast_valid': True, 'imports_ok': True, 'files_checked': 0, 'errors': [], 'warnings': []}
+        for f in files or []:
+            pf = Path(f)
+            if not pf.exists():
+                report['errors'].append(f'missing: {pf.name}')
+                continue
+            report['files_checked'] += 1
+            try:
+                tree = _ast.parse(pf.read_text(encoding='utf-8'))
+            except SyntaxError as e:
+                report['ast_valid'] = False
+                report['errors'].append(f'SyntaxError: {e}')
+                continue
+            for node in _ast.walk(tree):
+                if isinstance(node, _ast.Import):
+                    for alias in node.names:
+                        top = alias.name.split('.')[0]
+                        try:
+                            if _il.find_spec(top) is None:
+                                report['imports_ok'] = False
+                                report['warnings'].append(f'missing import: {top}')
+                        except (ImportError, ValueError):
+                            report['warnings'].append(f'import error: {top}')
+                elif isinstance(node, _ast.ImportFrom) and node.module:
+                    top = node.module.split('.')[0]
+                    try:
+                        if _il.find_spec(top) is None:
+                            report['imports_ok'] = False
+                            report['warnings'].append(f'missing import: {top}')
+                    except (ImportError, ValueError):
+                        report['warnings'].append(f'import error: {top}')
+        return report
+
     def process(self, goal: str, compiler: str = "langgraph", output_dir: Optional[str] = None, pattern: str = "router", **kwargs) -> OrchestratorResult:
         start = time.time()
         try:
@@ -75,7 +114,8 @@ class Orchestrator:
         try:
             plugin = REGISTRY[compiler]
             generated = plugin.compile(contract, output_dir)
+            validation = self._validate_generated_code(generated)
             agents_list = [a["role_id"] for a in contract["agents"]]
-            return OrchestratorResult(success=True, output=f"✅ تم التوليد بنجاح عبر {compiler}. الملفات: {len(generated)} ملف/ملفات", latency_ms=(time.time() - start) * 1000, agents=agents_list, generated_files=list(generated) if generated else [], compiler_used=compiler, domain=contract["project_metadata"]["domain"])
+            return OrchestratorResult(success=True, output=f"✅ تم التوليد بنجاح عبر {compiler}. الملفات: {len(generated)} ملف/ملفات", latency_ms=(time.time() - start) * 1000, agents=agents_list, generated_files=list(generated) if generated else [], compiler_used=compiler, domain=contract["project_metadata"]["domain"], validation_passed=validation["ast_valid"], validation_report=validation)
         except Exception as e:
             return OrchestratorResult(success=False, output=f"فشل: {e}", latency_ms=(time.time() - start) * 1000, agents=[], compiler_used=compiler)
