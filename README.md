@@ -123,3 +123,9 @@ python3 src/azmy/cli/multi_core_orchestrator.py
 - اختبار طبي → نواة `brain` → نمط `hierarchical` → مترجم `langgraph`
 - اختبار صورة → نواة `vision` → نمط `hierarchical` → مترجم `langgraph`
 - اختبار قانوني → نواة `brain` → نمط `sequential` → مترجم `pydantic_ai` (مع توصية تعلم سابقة)
+
+### 🛡️ Strict Enforcement & Self-Healing (v2.9.0)
+تم إثبات قدرة النظام على فرض الالتزام بالمترجم المطلوب (Compiler Enforcement) وتصحيح الأخطاء ذاتياً:
+- **Strict Validation:** يتم فحص الكود المُولد للتأكد من وجود بصمات المترجم المطلوب (مثل `from langgraph` أو `crewai`).
+- **Auto-Correction Loop:** في حال اكتشاف انتهاك، يقوم النظام تلقائياً بإعادة الطلب مع توجيه تصحيحي إلزامي حتى 3 محاولات.
+- **نتيجة الاختبار:** نجاح فوري في توليد كود يلتزم بـ `langgraph` و `crewai` دون انزلاق للمترجمات الافتراضية.
