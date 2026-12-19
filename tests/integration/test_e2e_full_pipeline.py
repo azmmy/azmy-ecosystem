@@ -8,7 +8,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
+import pytest
+
+from azmy import BACKBONE_AVAILABLE
 from azmy.orchestrator import Orchestrator
+
+# skip كل الاختبارات في هذا الملف إذا لم يكن Backbone متاحاً
+pytestmark = pytest.mark.skipif(
+    not BACKBONE_AVAILABLE,
+    reason='Backbone not available (needs local symlink)'
+)
 
 
 class TestCompilersE2E:

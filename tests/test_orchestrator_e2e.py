@@ -2,7 +2,15 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+import pytest
+
+from azmy import BACKBONE_AVAILABLE
 from azmy.orchestrator import Orchestrator
+
+pytestmark = pytest.mark.skipif(
+    not BACKBONE_AVAILABLE,
+    reason='Backbone not available (needs local symlink)'
+)
 
 def test_orchestrator_real_e2e():
     """اختبار end-to-end حقيقي للمنسق (Backbone compilers)."""
