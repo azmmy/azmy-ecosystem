@@ -5,3 +5,11 @@ build/
 *.egg-info/
 __pycache__/
 *.pyc
+
+# AZMY output (generated)
+output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
