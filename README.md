@@ -27,3 +27,15 @@ Pending for v3.2.1: optional `backbone_real`, remove `mypy || true`, and audit `
 - الوحدات `delegation/` و`messaging/` و`swarms/` غير موجودة بعد في `src/azmy/` (مؤجلة لما بعد `v3.2.1` ضمن دورة `3.2.2`).
 
 - `backbone_real` غير متوفر في عدّاء CI النظيف.
+
+## الأرقام الحية من Backbone
+
+| المكوّن | العدد |
+|---|---:|
+| Compilers | 10 |
+| Framework Adapters | 3 |
+| خلفيات فريدة | 11 |
+| Specialists | 33 |
+| Kernels | 5 |
+| Modules | 13/13 |
+| source | `env` |
