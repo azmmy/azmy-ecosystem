@@ -2,6 +2,19 @@
 
 > **AZMY Ecosystem** = واجهة التشغيل التفاعلية لـ **Backbone Agents** (المحرك).
 
+## Architecture Overview
+
+```mermaid
+graph TD
+    User[User Goal] --> Orchestrator[AZMY Orchestrator v3.0]
+    Orchestrator --> Architect[Architect]
+    Architect --> Compiler[Compiler - 11 Translators]
+    Compiler --> Judge[Judge - Quality 9/10]
+    Judge --> Output[Executable Python]
+    style Orchestrator fill:#2ea44f,stroke:#fff,color:#fff
+    style Judge fill:#d73a49,stroke:#fff,color:#fff
+```
+
 ## 🇸🇦 نظرة عامة | Overview
 
 **منظومة عزمي** إطار عمل لتوليد أنظمة الذكاء الاصطناعي متعددة الوكلاء (Multi-Agent) من أهداف باللغة العربية، يعمل بكفاءة على Termux/Android.
@@ -175,3 +188,15 @@ python3 prove_pillars_3_and_5.py
 - **Messaging API**: لا يوجد سطح API مفتوح لرصد رسائل الوكلاء من خارج `Orchestrator`.
 - **GitHub Delegation**: التفويض عبر Issues غير مربوط بالواجهة.
 - **Stats live**: أرقام `backbone-agents` (470/2623) تُعرض كبيانات ثابتة، وليست حيّة من المستودع بعد.
+
+## جودة مثبتة (Verified Quality)
+
+آخر تقييم (2026-12-17):
+
+    quality: 9/10
+      - syntax:       10/10
+      - structure:     9/10
+      - completeness:  9/10
+      - security:      8/10
+      - efficiency:    9/10
+
