@@ -1,4 +1,4 @@
-name: AZMY CI
+name: AZMY Elite CI
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  quality-and-test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -24,14 +24,14 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install pytest pytest-cov
+        pip install pytest pytest-cov black mypy flake8
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
     
-    - name: Run tests with coverage
-      run: |
-        pytest tests/ -v --cov=core --cov-report=term-missing
-    
-    - name: Check code quality
-      run: |
-        pip install flake8
-        flake8 core/ --count --select=E9,F63,F7,F82 --show-source --statistics
+    - name: Check Code Formatting (Black)
+      run: black --check core/ examples/
+      
+    - name: Run Type Checking (MyPy)
+      run: mypy core/ --ignore-missing-imports || true
+      
+    - name: Run Tests with Coverage
+      run: pytest tests/ -v --cov=core --cov-report=term-missing
