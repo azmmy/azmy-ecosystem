@@ -1,21 +1,79 @@
 {
   "found": true,
-  "path": "/data/data/com.termux/files/home/systems/backbone",
-  "files": 933,
-  "tests": 2607,
-  "translators": 12,
-  "compiler_modules": [
+  "root": "/data/data/com.termux/files/home/systems/backbone",
+  "source": "env",
+  "compilers": [
     "autogen",
     "crewai",
     "dspy",
     "edge",
     "haystack",
-    "langchain",
     "langgraph",
     "llamaindex",
     "pydantic_ai",
     "semantic_kernel",
-    "smolagents",
-    "test_generator"
-  ]
+    "smolagents"
+  ],
+  "framework_adapters": [
+    "crewai_compiler",
+    "langchain_compiler",
+    "llamaindex_compiler"
+  ],
+  "specialists": [
+    "arts_domain_agent",
+    "audio_agent",
+    "audit_release_agent",
+    "backbone_full_capabilities_studio",
+    "body_chemistry_agent",
+    "code_agent",
+    "commercial_marketing_agent",
+    "content_studio_agent",
+    "defense_domain_agent",
+    "digest_agent",
+    "domain_prototype_studio",
+    "education_domain_agent",
+    "environmental_domain_agent",
+    "library_forge_agent",
+    "logic_gates_agent",
+    "media_agents",
+    "medical_health_agent",
+    "multi_user_social_agent",
+    "multilingual_interface",
+    "niche_growth_agent",
+    "pdf_agent",
+    "project_template_studio",
+    "prompt_studio_agent",
+    "reverse_engineering_agent",
+    "social_engagement_agent",
+    "sports_domain_agent",
+    "task_image_output_viewer",
+    "task_output_guard",
+    "trading_agent",
+    "video_agent",
+    "video_script_studio_agent",
+    "vision_agent",
+    "web_discovery_studio"
+  ],
+  "kernels": [
+    "audit",
+    "brain",
+    "code",
+    "domain",
+    "vision"
+  ],
+  "modules": {
+    "compilers": true,
+    "framework_adapters": true,
+    "hardware_compilers": true,
+    "multimodal_compilers": true,
+    "workflow_compiler": true,
+    "workflow_engine": true,
+    "llm_integration": true,
+    "multi_agent": true,
+    "negotiation": true,
+    "orchestration": true,
+    "distributed": true,
+    "reverse_engine": true,
+    "kernels": true
+  }
 }

@@ -55,10 +55,11 @@ def test_stats_script_emits_json():
     out = REPO / "docs" / "backbone_stats.json"
     assert out.exists(), result.stdout
     data = json.loads(out.read_text(encoding="utf-8"))
-    assert {"found", "path", "files", "tests", "translators"} <= set(data)
+    assert {"found", "root", "source", "compilers", "framework_adapters",
+            "specialists", "kernels", "modules"} <= set(data)
     if data["found"]:
-        assert data["files"] > 0
-        assert data["translators"] > 0, "expected compiler modules to be detected"
+        assert len(data["compilers"]) > 0
+        assert len(data["kernels"]) == 5
 
 
 def test_readme_documents_backbone_mapping():
