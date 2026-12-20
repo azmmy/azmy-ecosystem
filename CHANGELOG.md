@@ -1,5 +1,19 @@
 # Changelog — azmy-ecosystem
 
+## v3.3.0 (2026-12-20)
+
+### Feat
+- `azmy.delegation.LocalTaskDelegation`: wraps
+  `backbone_agents.orchestration.TaskDelegator` + `AgentRegistry`
+  (register/unregister/create/delegate/complete/statistics)
+- Contracts in `azmy.delegation.contracts`:
+  `AgentSpec`, `DelegationTask`, `DelegationResult`, `DelegationContract`
+- Explicit `ImportError` when backbone_agents is absent — no silent fallback
+
+### Tests
+- **53 passed** (was 47): +5 unit (mocked) + 1 integration (real backbone on Termux)
+- CI: `black --check` expanded to also cover delegation + capabilities files
+
 ## v3.2.4 (2026-12-20)
 
 ### Fix

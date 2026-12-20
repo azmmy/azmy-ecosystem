@@ -24,7 +24,8 @@ Pending for v3.2.1: optional `backbone_real`, remove `mypy || true`, and audit `
 
 ## القيود المعروفة
 
-- الوحدات `delegation/` و`messaging/` و`swarms/` غير موجودة بعد في `src/azmy/` (مؤجلة لما بعد `v3.2.1` ضمن دورة `3.2.2`).
+- `delegation/` مُنفَّذة منذ v3.3.0: `LocalTaskDelegation` يغلّف `TaskDelegator` + `AgentRegistry`.
+- `messaging/` و`swarms/` لا تزالان مؤجلتين (بعد v3.3.0).
 
 - `backbone_real` غير متوفر في عدّاء CI النظيف.
 
