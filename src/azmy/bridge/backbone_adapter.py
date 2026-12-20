@@ -24,9 +24,10 @@ class FallbackBridge:
 
     def run_contract(self, contract: dict[str, Any]) -> dict[str, Any]:
         return {
-            "ok": True,
+            "ok": False,
             "mode": "fallback",
             "contract_id": contract.get("id", "unknown"),
+            "error": self._reason,
             "output": None,
         }
 

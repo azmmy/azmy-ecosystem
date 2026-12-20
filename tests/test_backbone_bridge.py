@@ -11,8 +11,11 @@ def test_fallback_bridge_contract(monkeypatch) -> None:
     assert st.mode == "fallback"
 
     res = bridge.run_contract({"id": "smoke-1"})
-    assert res["ok"] is True
+    assert res["ok"] is False
+    assert res["mode"] == "fallback"
     assert res["contract_id"] == "smoke-1"
+    assert "error" in res and isinstance(res["error"], str) and res["error"]
+    assert res.get("output") is None
 
 
 def test_loader_returns_bridge_instance() -> None:
