@@ -1,4 +1,5 @@
 """Tests for live capability detection + LocalBackboneBridge."""
+
 from __future__ import annotations
 
 import importlib.util

@@ -1,4 +1,5 @@
 """Live capability detection for Backbone (no hardcoded counts)."""
+
 from __future__ import annotations
 
 import importlib.util
@@ -9,10 +10,19 @@ from typing import Any
 
 _EXCLUDED = {"__init__", "base"}
 _MODULE_KEYS = (
-    "compilers", "framework_adapters", "hardware_compilers",
-    "multimodal_compilers", "workflow_compiler", "workflow_engine",
-    "llm_integration", "multi_agent", "negotiation",
-    "orchestration", "distributed", "reverse_engine", "kernels",
+    "compilers",
+    "framework_adapters",
+    "hardware_compilers",
+    "multimodal_compilers",
+    "workflow_compiler",
+    "workflow_engine",
+    "llm_integration",
+    "multi_agent",
+    "negotiation",
+    "orchestration",
+    "distributed",
+    "reverse_engine",
+    "kernels",
 )
 
 
@@ -82,7 +92,12 @@ def detect_capabilities() -> Capabilities:
     )
     modules = {k: (pkg / k).is_dir() for k in _MODULE_KEYS}
     return Capabilities(
-        found=True, root=str(root), source=source,
-        compilers=compilers, framework_adapters=adapters,
-        specialists=specialists, kernels=kernels, modules=modules,
+        found=True,
+        root=str(root),
+        source=source,
+        compilers=compilers,
+        framework_adapters=adapters,
+        specialists=specialists,
+        kernels=kernels,
+        modules=modules,
     )

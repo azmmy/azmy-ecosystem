@@ -97,12 +97,16 @@ class LocalBackboneBridge:
         if action in {"status", "capabilities", "list_capabilities"}:
             caps = detect_capabilities()
             return {
-                "ok": caps.found, "mode": "backbone_local",
-                "contract_id": cid, "capabilities": caps.to_dict(),
+                "ok": caps.found,
+                "mode": "backbone_local",
+                "contract_id": cid,
+                "capabilities": caps.to_dict(),
             }
         return {
-            "ok": False, "mode": "backbone_local",
-            "contract_id": cid, "error": f"unsupported action: {action}",
+            "ok": False,
+            "mode": "backbone_local",
+            "contract_id": cid,
+            "error": f"unsupported action: {action}",
         }
 
 
@@ -127,6 +131,4 @@ def load_backbone_bridge() -> BackboneBridge:
             binary=cli_bin, projects_dir=projects_dir, vault_dir=vault_dir
         )
 
-    return FallbackBridge(
-        reason="neither backbone package nor CLI available"
-    )
+    return FallbackBridge(reason="neither backbone package nor CLI available")
