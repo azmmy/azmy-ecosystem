@@ -12,4 +12,5 @@ try:
     from . import backbone_real as backbone
     BACKBONE_AVAILABLE = True
 except Exception:
+    backbone = None
     BACKBONE_AVAILABLE = False

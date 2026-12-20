@@ -139,7 +139,10 @@ class Orchestrator:
     def process(self, goal: str, compiler: str = "langgraph", output_dir: Optional[str] = None, pattern: str = "router", **kwargs) -> OrchestratorResult:
         start = time.time()
         try:
-            from azmy.backbone_real.compilers import REGISTRY
+            try:
+                from azmy.backbone_real.compilers import REGISTRY
+            except ImportError:
+                REGISTRY = {}
         except Exception as e:
             return OrchestratorResult(success=False, output=f"فشل: {e}", latency_ms=(time.time() - start) * 1000, agents=[])
         if compiler not in REGISTRY:
