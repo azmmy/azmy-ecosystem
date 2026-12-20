@@ -25,6 +25,6 @@ jobs:
       - name: Check formatting
         run: black --check src/azmy/bridge tests/test_backbone_bridge.py
       - name: Type check bridge
-        run: mypy --ignore-missing-imports --follow-imports=silent --explicit-package-bases --no-namespace-packages src/azmy/bridge/contracts.py src/azmy/bridge/backbone_adapter.py || true
+        run: mypy --ignore-missing-imports --follow-imports=silent --explicit-package-bases --no-namespace-packages src/azmy/bridge/contracts.py src/azmy/bridge/backbone_adapter.py
       - name: Run unit tests
         run: pytest tests/ -v --cov=azmy.bridge --cov-report=term-missing
