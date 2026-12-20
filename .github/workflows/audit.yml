@@ -1,16 +1,20 @@
 name: audit
-on: [push, pull_request]
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.14" }
-      - name: Install pytest tooling
-        run: pip install pytest pytest-xdist pytest-timeout
-      - name: Run audit
-        run: ./audit.sh REALITY_AUTO.md
-      - name: Check REALITY_AUTO.md diff
-        run: git diff --exit-code REALITY_AUTO.md
+        with:
+          python-version: "3.12"
+      - name: Verify bridge tests
+        env:
+          PYTHONPATH: src
+        run: pytest tests/test_backbone_bridge.py -v

@@ -34,7 +34,9 @@ class FallbackBridge:
 class CliBackboneBridge:
     """Thin read-only/status adapter over installed `backbone` CLI without sys.path hacks."""
 
-    def __init__(self, binary: str, projects_dir: str | None, vault_dir: str | None) -> None:
+    def __init__(
+        self, binary: str, projects_dir: str | None, vault_dir: str | None
+    ) -> None:
         self._binary = binary
         self._projects_dir = projects_dir
         self._vault_dir = vault_dir
@@ -88,6 +90,10 @@ def load_backbone_bridge() -> BackboneBridge:
 
     cli_bin = shutil.which("backbone")
     if cli_bin:
-        return CliBackboneBridge(binary=cli_bin, projects_dir=projects_dir, vault_dir=vault_dir)
+        return CliBackboneBridge(
+            binary=cli_bin, projects_dir=projects_dir, vault_dir=vault_dir
+        )
 
-    return FallbackBridge(reason="neither backbone_agents.bridge nor backbone CLI available")
+    return FallbackBridge(
+        reason="neither backbone_agents.bridge nor backbone CLI available"
+    )
