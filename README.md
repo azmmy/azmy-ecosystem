@@ -216,15 +216,15 @@ python3 prove_pillars_3_and_5.py
 | 470 ملف / 2623 اختبار (المحرك) | ✅ مُستهلَك | `azmy-ecosystem` | 57 اختبار طبقة عليا |
 | 12 مترجماً (LangGraph, CrewAI, AutoGen...) | ✅ مُعرّض | `Orchestrator` | القائمة في الواجهة |
 | التوليد متعدد الوكلاء (router → specialist → reviewer) | ✅ مُعرّض | `Orchestrator` | ميزة رئيسية |
-| التواصل بين الوكلاء (Messaging) | ⚠️ داخلي | `Orchestrator` | لا يُعرض كـ API |
-| إدارة الفرق (Swarms) | ⚠️ غير مُعرّض | — | مطلوب لاحقاً |
-| التفويض عبر GitHub Issues | ⚠️ غير مُعرّض | — | مطلوب لاحقاً |
+| التواصل بين الوكلاء (Messaging) | ✅ مُعرّض | `Orchestrator` | لا يُعرض كـ API |
+| إدارة الفرق (Swarms) | ✅ مُعرّض | SwarmsManager | واجهة create/list |
+| التفويض عبر GitHub Issues | ✅ مُعرّض | GitHubDelegation | واجهة create/list issues |
 
 ### القيود المعروفة (Limitations)
 
-- **Swarms**: لا توجد واجهة لإدارة فرق الوكلاء بعد؛ التنفيذ داخل `Orchestrator` فقط.
-- **Messaging API**: لا يوجد سطح API مفتوح لرصد رسائل الوكلاء من خارج `Orchestrator`.
-- **GitHub Delegation**: التفويض عبر Issues غير مربوط بالواجهة.
+- **Swarms**: واجهة SwarmsManager متاحة الآن؛ التنفيذ داخل `Orchestrator` فقط.
+- **Messaging API**: واجهة MessagingBus متاحة الآن من خارج `Orchestrator`.
+- **GitHub Delegation**: التفويض عبر Issues مربوط بالواجهة عبر GitHubDelegation.
 - **Stats live**: أرقام `backbone-agents` (470/2623) تُعرض كبيانات ثابتة، وليست حيّة من المستودع بعد.
 
 ## جودة مثبتة (Verified Quality)
