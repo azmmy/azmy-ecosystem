@@ -1,5 +1,18 @@
 # Changelog — azmy-ecosystem
 
+## v3.4.0 (2026-12-20)
+
+### Feat
+- `azmy.swarms.NegotiationSwarms`: wraps
+  `backbone_agents.negotiation.SecureNegotiationBus` + `ContractNetManager`
+  (register/unregister/announce_task/submit_bid/resolve)
+- Contracts in `azmy.swarms.contracts`:
+  `ContractorBid`, `SwarmOutcome`, `SwarmContract` Protocol
+- Explicit `ImportError` when backbone_agents is absent — no silent fallback
+
+### Tests
+- **59 passed** (was 53): +5 unit (mocked) + 1 integration (real backbone on Termux)
+
 ## v3.3.0 (2026-12-20)
 
 ### Feat

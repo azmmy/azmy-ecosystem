@@ -25,7 +25,8 @@ Pending for v3.2.1: optional `backbone_real`, remove `mypy || true`, and audit `
 ## القيود المعروفة
 
 - `delegation/` مُنفَّذة منذ v3.3.0: `LocalTaskDelegation` يغلّف `TaskDelegator` + `AgentRegistry`.
-- `messaging/` و`swarms/` لا تزالان مؤجلتين (بعد v3.3.0).
+- `swarms/` مُنفَّذة منذ v3.4.0: `NegotiationSwarms` يغلّف `SecureNegotiationBus` + `ContractNetManager`.
+- `messaging/` لا تزال مؤجلة (قرار تصميم: socket vs تجريد).
 
 - `backbone_real` غير متوفر في عدّاء CI النظيف.
 
