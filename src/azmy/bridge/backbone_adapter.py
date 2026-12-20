@@ -6,6 +6,7 @@ import shutil
 import subprocess
 from typing import Any
 
+from .capabilities import detect_capabilities
 from .contracts import BackboneBridge, BridgeStatus
 
 
@@ -77,9 +78,40 @@ class CliBackboneBridge:
         }
 
 
+class LocalBackboneBridge:
+    """Bridge to a local/symlinked Backbone package — real capability detection."""
+
+    def status(self) -> BridgeStatus:
+        caps = detect_capabilities()
+        return BridgeStatus(
+            available=caps.found,
+            mode="backbone_local",
+            projects_dir=caps.root,
+            vault_dir=None,
+            reason=None if caps.found else "backbone package not found",
+        )
+
+    def run_contract(self, contract: dict[str, Any]) -> dict[str, Any]:
+        action = contract.get("action", "status")
+        cid = contract.get("id", "unknown")
+        if action in {"status", "capabilities", "list_capabilities"}:
+            caps = detect_capabilities()
+            return {
+                "ok": caps.found, "mode": "backbone_local",
+                "contract_id": cid, "capabilities": caps.to_dict(),
+            }
+        return {
+            "ok": False, "mode": "backbone_local",
+            "contract_id": cid, "error": f"unsupported action: {action}",
+        }
+
+
 def load_backbone_bridge() -> BackboneBridge:
     projects_dir = os.getenv("BACKBONE_PROJECTS_DIR")
     vault_dir = os.getenv("BACKBONE_VAULT_DIR")
+
+    if detect_capabilities().found:
+        return LocalBackboneBridge()
 
     try:
         mod = importlib.import_module("backbone_agents.bridge")
@@ -96,5 +128,5 @@ def load_backbone_bridge() -> BackboneBridge:
         )
 
     return FallbackBridge(
-        reason="neither backbone_agents.bridge nor backbone CLI available"
+        reason="neither backbone package nor CLI available"
     )

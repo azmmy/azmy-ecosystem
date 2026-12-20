@@ -72,6 +72,10 @@ def test_cli_bridge_status_and_unsupported_action(monkeypatch) -> None:
 
 
 def test_loader_uses_backbone_agents_factory(monkeypatch) -> None:
+    # disable symlink/env detection so we can test the factory path
+    monkeypatch.setattr(
+        "azmy.bridge.capabilities._detect_root", lambda: (None, "none")
+    )
     import importlib
     import types
     from azmy.bridge import backbone_adapter
@@ -118,6 +122,9 @@ def test_loader_uses_backbone_agents_factory(monkeypatch) -> None:
 
 
 def test_loader_fallback_when_no_module_and_no_cli(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "azmy.bridge.capabilities._detect_root", lambda: (None, "none")
+    )
     import importlib
     import shutil
     from azmy.bridge.backbone_adapter import FallbackBridge, load_backbone_bridge
@@ -137,6 +144,6 @@ def test_loader_fallback_when_no_module_and_no_cli(monkeypatch) -> None:
     st = bridge.status()
     assert st.available is False
     assert st.mode == "fallback"
-    assert "neither backbone_agents.bridge nor backbone CLI available" in (
+    assert "neither backbone package nor CLI available" in (
         st.reason or ""
     )
