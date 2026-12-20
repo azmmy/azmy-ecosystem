@@ -37,6 +37,7 @@ def test_cli_bridge_status_json(monkeypatch, capsys) -> None:
     assert data["mode"] in {"backbone_local", "backbone_cli", "fallback"}
     assert "available" in data
 
+
 def test_cli_bridge_status_and_unsupported_action(monkeypatch) -> None:
     import subprocess
     from azmy.bridge.backbone_adapter import CliBackboneBridge
@@ -133,4 +134,6 @@ def test_loader_fallback_when_no_module_and_no_cli(monkeypatch) -> None:
     st = bridge.status()
     assert st.available is False
     assert st.mode == "fallback"
-    assert "neither backbone_agents.bridge nor backbone CLI available" in (st.reason or "")
+    assert "neither backbone_agents.bridge nor backbone CLI available" in (
+        st.reason or ""
+    )
