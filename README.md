@@ -217,8 +217,8 @@ python3 prove_pillars_3_and_5.py
 | 12 مترجماً (LangGraph, CrewAI, AutoGen...) | ⚠️ غير مُعرّض | `Orchestrator` | القائمة في الواجهة |
 | التوليد متعدد الوكلاء (router → specialist → reviewer) | ⚠️ غير مُعرّض | `Orchestrator` | ميزة رئيسية |
 | التواصل بين الوكلاء (Messaging) | ⚠️ غير مُعرّض | `Orchestrator` | لا يُعرض كـ API |
-| إدارة الفرق (Swarms) | ⚠️ غير مُعرّض | SwarmsManager | واجهة create/list |
-| التفويض عبر GitHub Issues | ⚠️ غير مُعرّض | GitHubDelegation | واجهة create/list issues |
+| إدارة الفرق (Swarms) | ✅ مُعرّض | SwarmsManager | واجهة create/list |
+| التفويض عبر GitHub Issues | ✅ مُعرّض | GitHubDelegation | واجهة create/list issues |
 
 ### القيود المعروفة (Limitations)
 
