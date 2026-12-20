@@ -98,7 +98,14 @@ def test_loader_uses_backbone_agents_factory(monkeypatch) -> None:
 
     monkeypatch.setenv("BACKBONE_PROJECTS_DIR", "/p")
     monkeypatch.setenv("BACKBONE_VAULT_DIR", "/v")
-    monkeypatch.setattr(importlib, "import_module", lambda name: mod)
+    orig_import = importlib.import_module
+
+    def fake_import(name: str):
+        if name == "backbone_agents.bridge":
+            return mod
+        return orig_import(name)
+
+    monkeypatch.setattr(importlib, "import_module", fake_import)
 
     bridge = backbone_adapter.load_backbone_bridge()
     st = bridge.status()
@@ -111,8 +118,12 @@ def test_loader_fallback_when_no_module_and_no_cli(monkeypatch) -> None:
     import shutil
     from azmy.bridge.backbone_adapter import FallbackBridge, load_backbone_bridge
 
+    orig_import = importlib.import_module
+
     def raise_missing(name: str):
-        raise ModuleNotFoundError(name)
+        if name == "backbone_agents.bridge":
+            raise ModuleNotFoundError(name)
+        return orig_import(name)
 
     monkeypatch.setattr(importlib, "import_module", raise_missing)
     monkeypatch.setattr(shutil, "which", lambda cmd: None)
