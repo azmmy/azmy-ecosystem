@@ -82,11 +82,36 @@ def show_status():
     print("=" * 58)
 
 
+
+def show_bridge_status(as_json: bool = False) -> None:
+    """عرض حالة الجسر الاختياري مع backbone عبر العقود والبيئة."""
+    import json
+    from dataclasses import asdict
+    from azmy.bridge import load_backbone_bridge
+
+    status = load_backbone_bridge().status()
+    payload = asdict(status)
+    if as_json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+
+    icon = "✅" if status.available else "⚠️"
+    print("=" * 58)
+    print(f"{icon} Backbone Bridge: {status.mode}")
+    print(f"   available   : {status.available}")
+    print(f"   projects_dir: {status.projects_dir or '-'}")
+    print(f"   vault_dir   : {status.vault_dir or '-'}")
+    if status.reason:
+        print(f"   reason      : {status.reason}")
+    print("=" * 58)
+
 def main():
     parser = argparse.ArgumentParser(description="AZMY Ecosystem CLI")
     parser.add_argument("--version", "-v", action="store_true", help="عرض الإصدار")
     parser.add_argument("--test", "-t", action="store_true", help="اختبار سريع")
     parser.add_argument("--status", "-s", action="store_true", help="حالة التكامل الكاملة")
+    parser.add_argument("--bridge-status", action="store_true", help="فحص حالة جسر backbone")
+    parser.add_argument("--json", action="store_true", help="إخراج JSON مع --bridge-status")
     args = parser.parse_args()
 
     if args.version:
@@ -96,6 +121,10 @@ def main():
 
     if args.status:
         show_status()
+        sys.exit(0)
+
+    if args.bridge_status:
+        show_bridge_status(as_json=args.json)
         sys.exit(0)
 
     if args.test:
