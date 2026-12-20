@@ -1,5 +1,21 @@
 # Changelog — azmy-ecosystem
 
+## v3.5.0 (2026-12-20)
+
+### Feat
+- `azmy.messaging.SecureChannelPair`: in-memory `socket.socketpair()` wrapped by
+  `backbone_agents.distributed.SecureChannel` (no network required)
+- `SocketChannelEndpoint`: send/receive `MessageEnvelope` over a socket
+- Contracts in `azmy.messaging.contracts`: `MessageEnvelope`, `MessageChannel` Protocol
+
+### Honest naming note
+- `SecureChannel` **signs** messages (integrity/authenticity) but does **not encrypt**
+  their content. This is documented in `azmy/messaging/contracts.py`. Do not use
+  this channel for confidentiality.
+
+### Tests
+- **66 passed** (was 59): +6 unit (mocked) + 1 integration (real socketpair + SecureChannel)
+
 ## v3.4.0 (2026-12-20)
 
 ### Feat
