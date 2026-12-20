@@ -3,6 +3,7 @@ on: [push, pull_request]
 jobs:
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -11,7 +12,5 @@ jobs:
         run: pip install pytest pytest-xdist pytest-timeout
       - name: Run audit
         run: ./audit.sh REALITY_AUTO.md
-      - name: README must match reality
-        run: |
-          git diff --exit-code REALITY_AUTO.md \
-            || (echo "README numbers out of date" && exit 1)
+      - name: Check REALITY_AUTO.md diff
+        run: git diff --exit-code REALITY_AUTO.md

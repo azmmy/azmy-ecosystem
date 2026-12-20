@@ -3,7 +3,6 @@ import os, sys
 from pathlib import Path
 from typing import Dict, Any, List
 
-sys.path.insert(0, str(Path.home() / "systems/backbone/src"))
 
 from backbone_agents.negotiation import SecureNegotiationBus
 from backbone_agents.distributed import SecureChannel

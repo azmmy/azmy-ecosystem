@@ -3,7 +3,6 @@ import os, sys
 from pathlib import Path
 from typing import Dict, Any, List, Callable
 
-sys.path.insert(0, str(Path.home() / "systems/backbone/src"))
 
 from backbone_agents.multi_agent.bus import MessageBus
 from backbone_agents.cluster import TaskMessage, HeartbeatMessage, ResultMessage

@@ -3,7 +3,6 @@ import sys
 from pathlib import Path
 from typing import Dict, Any, List
 
-sys.path.insert(0, str(Path.home() / "systems/backbone/src"))
 
 from backbone_agents.orchestration.task_delegator import TaskDelegator
 from backbone_agents.orchestration.agent_registry import AgentRegistry
