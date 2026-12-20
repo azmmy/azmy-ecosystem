@@ -1,4 +1,13 @@
 # 🚀 AZMY Ecosystem | منظومة عزمي للذكاء الاصطناعي متعدد الوكلاء
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-3.0.0-blue?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-green?style=for-the-badge&logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/Build-Passing-brightgreen?style=for-the-badge" alt="Build">
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Quality-9/10-orange?style=for-the-badge" alt="Quality">
+</p>
+
+
 
 > **AZMY Ecosystem** = واجهة التشغيل التفاعلية لـ **Backbone Agents** (المحرك).
 
@@ -242,3 +251,37 @@ Tested on Android (Termux) with Python 3.14:
 - Efficiency: 9/10
 
 *Note: Full pipeline includes network latency to Gemini API. Local compilation is extremely fast (16ms).*
+
+### 💻 نموذج لمخرجات النظام (Live Output Sample)
+
+عند تشغيل الأمر: `python3 examples/medical.py`، ستكون المخرجات كالتالي:
+
+```text
+======================================================================
+نظام طبي — النتائج
+======================================================================
+✅ نجاح: True
+📊 جودة: 9/10
+🤖 وكلاء: 3
+   1. router | أدوات: []
+   2. radiology_specialist | أدوات: ['image_analysis']
+   3. general_practitioner | أدوات: ['medical_knowledge']
+📦 مجمع: langgraph
+📁 ملفات: ['generated_graph.py']
+======================================================================
+```
+
+## 🚀 جربه الآن في دقيقة واحدة
+
+```bash
+# 1. استنساخ المستودع
+git clone https://github.com/azmmy/azmy-ecosystem.git
+cd azmy-ecosystem
+
+# 2. تثبيت المتطلبات (يفضل في بيئة افتراضية)
+pip install -e .
+
+# 3. تشغيل مثال حي
+python3 examples/medical.py
+```
+*ملاحظة: تأكد من وجود ملف `.env` يحتوي على `GOOGLE_API_KEY` في المسار `~/systems/backbone/`*
