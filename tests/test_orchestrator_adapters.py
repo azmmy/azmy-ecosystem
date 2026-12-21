@@ -80,3 +80,54 @@ def test_orchestrator_process_inspect_workflow_flag(monkeypatch, tmp_path) -> No
     assert wf is not None
     assert wf["scan"]["source"] == "graph.py"
     assert wf["refined"]["language"] == "python"
+
+
+class _FakeWorkflowWithSecrets:
+    def scan_secrets(self, code: str, source: str = "<mem>"):
+        return {
+            "ok": True,
+            "source": source,
+            "findings": [{"type": "generic_token", "line": 1}],
+        }
+
+    def refine_code(self, code: str, language: str = "python"):
+        return {"ok": True, "language": language, "code": code.strip()}
+
+
+def test_orchestrator_process_fail_on_workflow_secrets(monkeypatch, tmp_path) -> None:
+    import sys
+    import types
+
+    generated_file = tmp_path / "gen.py"
+    generated_file.write_text("x = 1\n", encoding="utf-8")
+
+    class _DummyPlugin:
+        def compile(self, contract, output_dir):
+            return [str(generated_file)]
+
+    fake_mod = types.ModuleType("azmy.backbone_real.compilers")
+    fake_mod.REGISTRY = {"langgraph": _DummyPlugin()}
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.compilers", fake_mod)
+
+    orch = Orchestrator(workflow_adapter=_FakeWorkflowWithSecrets())
+    monkeypatch.setattr(
+        orch,
+        "_validate_generated_code",
+        lambda files: {"ast_valid": True, "errors": []},
+    )
+
+    res_default = orch.process(
+        "token = 'abc'",
+        output_dir=str(tmp_path),
+        inspect_workflow=True,
+    )
+    assert res_default.validation_passed is True
+
+    res_strict = orch.process(
+        "token = 'abc'",
+        output_dir=str(tmp_path),
+        inspect_workflow=True,
+        fail_on_workflow_secrets=True,
+    )
+    assert res_strict.validation_passed is False
+    assert res_strict.validation_report["workflow_inspection"]["scan"]["findings"]

@@ -211,6 +211,30 @@ class Orchestrator:
             )
         return report
 
+    @staticmethod
+    def _has_workflow_findings(report: Optional[dict]) -> bool:
+        if not isinstance(report, dict):
+            return False
+        wf = report.get("workflow_inspection")
+        if not isinstance(wf, dict):
+            return False
+        scan = wf.get("scan")
+        if not isinstance(scan, dict):
+            return False
+        findings = scan.get("findings")
+        return bool(findings)
+
+    def _resolve_validation_passed(
+        self,
+        base_passed: bool,
+        report: Optional[dict],
+        *,
+        fail_on_workflow_secrets: bool,
+    ) -> bool:
+        if fail_on_workflow_secrets and self._has_workflow_findings(report):
+            return False
+        return bool(base_passed)
+
     def process(
         self,
         goal: str,
@@ -220,6 +244,7 @@ class Orchestrator:
         inspect_workflow: bool = False,
         workflow_source: str = "<orchestrator>",
         workflow_language: str = "python",
+        fail_on_workflow_secrets: bool = False,
         **kwargs,
     ) -> OrchestratorResult:
         start = time.time()
@@ -265,6 +290,13 @@ class Orchestrator:
             generated = plugin.compile(contract, output_dir)
             validation = self._validate_generated_code(generated)
             agents_list = [a["role_id"] for a in contract["agents"]]
+            _validation_report = self._build_validation_report(
+                validation,
+                goal=goal,
+                inspect_workflow=inspect_workflow,
+                workflow_source=workflow_source,
+                workflow_language=workflow_language,
+            )
             return OrchestratorResult(
                 success=True,
                 output=f"✅ تم التوليد بنجاح عبر {compiler}. الملفات: {len(generated)} ملف/ملفات",
@@ -273,14 +305,12 @@ class Orchestrator:
                 generated_files=list(generated) if generated else [],
                 compiler_used=compiler,
                 domain=contract["project_metadata"]["domain"],
-                validation_passed=validation["ast_valid"],
-                validation_report=self._build_validation_report(
-                    validation,
-                    goal=goal,
-                    inspect_workflow=inspect_workflow,
-                    workflow_source=workflow_source,
-                    workflow_language=workflow_language,
+                validation_passed=self._resolve_validation_passed(
+                    validation["ast_valid"],
+                    _validation_report,
+                    fail_on_workflow_secrets=fail_on_workflow_secrets,
                 ),
+                validation_report=_validation_report,
             )
         except Exception as e:
             return OrchestratorResult(
