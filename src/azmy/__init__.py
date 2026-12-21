@@ -1,4 +1,5 @@
 """AZMY Ecosystem — الواجهة التفاعلية لمنظومة عزمي."""
+
 from importlib.metadata import version as _pkg_version, PackageNotFoundError as _PNE
 
 # الإصدار الديناميكي: يقرأ من الحزمة المثبتة (pyproject.toml = الحقيقة)
@@ -10,6 +11,7 @@ except _PNE:
 # ربط الـ Backbone عند توفره (عزل كامل)
 try:
     from . import backbone_real as backbone
+
     BACKBONE_AVAILABLE = True
 except Exception:
     backbone = None

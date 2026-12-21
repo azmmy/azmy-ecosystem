@@ -2,6 +2,7 @@
 
 Tests full flow: Arabic goal → Orchestrator → Backbone Compiler → Generated Code.
 """
+
 import ast
 import sys
 from pathlib import Path
@@ -15,8 +16,7 @@ from azmy.orchestrator import Orchestrator
 
 # skip كل الاختبارات في هذا الملف إذا لم يكن Backbone متاحاً
 pytestmark = pytest.mark.skipif(
-    not BACKBONE_AVAILABLE,
-    reason='Backbone not available (needs local symlink)'
+    not BACKBONE_AVAILABLE, reason="Backbone not available (needs local symlink)"
 )
 
 
@@ -26,7 +26,9 @@ class TestCompilersE2E:
     def test_langgraph_medical_e2e(self, tmp_path):
         """Medical goal → LangGraph compiler → valid Python."""
         orch = Orchestrator()
-        result = orch.process(goal="تحليل أشعة صدر لمريض", compiler="langgraph", output_dir=str(tmp_path))
+        result = orch.process(
+            goal="تحليل أشعة صدر لمريض", compiler="langgraph", output_dir=str(tmp_path)
+        )
         assert result.success is True
         assert result.compiler_used == "langgraph"
         assert len(result.generated_files) == 1
@@ -35,7 +37,11 @@ class TestCompilersE2E:
     def test_pydantic_ai_legal_e2e(self, tmp_path):
         """Legal goal → Pydantic AI compiler."""
         orch = Orchestrator()
-        result = orch.process(goal="مراجعة عقد إيجار تجاري", compiler="pydantic_ai", output_dir=str(tmp_path))
+        result = orch.process(
+            goal="مراجعة عقد إيجار تجاري",
+            compiler="pydantic_ai",
+            output_dir=str(tmp_path),
+        )
         assert result.success is True
         assert result.compiler_used == "pydantic_ai"
         assert len(result.generated_files) == 1
@@ -43,7 +49,9 @@ class TestCompilersE2E:
     def test_crewai_content_e2e(self, tmp_path):
         """Content creation goal → CrewAI compiler."""
         orch = Orchestrator()
-        result = orch.process(goal="توليد سكريبت فيديو ريلز", compiler="crewai", output_dir=str(tmp_path))
+        result = orch.process(
+            goal="توليد سكريبت فيديو ريلز", compiler="crewai", output_dir=str(tmp_path)
+        )
         assert result.success is True
         assert result.compiler_used == "crewai"
         assert len(result.generated_files) == 1
@@ -51,7 +59,11 @@ class TestCompilersE2E:
     def test_autogen_education_e2e(self, tmp_path):
         """Education goal → AutoGen compiler."""
         orch = Orchestrator()
-        result = orch.process(goal="بناء منهج تعليمي للرياضيات", compiler="autogen", output_dir=str(tmp_path))
+        result = orch.process(
+            goal="بناء منهج تعليمي للرياضيات",
+            compiler="autogen",
+            output_dir=str(tmp_path),
+        )
         assert result.success is True
         assert result.compiler_used == "autogen"
         assert len(result.generated_files) == 1
@@ -59,7 +71,9 @@ class TestCompilersE2E:
     def test_edge_financial_e2e(self, tmp_path):
         """Financial goal → Edge compiler."""
         orch = Orchestrator()
-        result = orch.process(goal="تحليل استثماري لمحفظة أسهم", compiler="edge", output_dir=str(tmp_path))
+        result = orch.process(
+            goal="تحليل استثماري لمحفظة أسهم", compiler="edge", output_dir=str(tmp_path)
+        )
         assert result.success is True
         assert result.compiler_used == "edge"
         assert len(result.generated_files) == 1
@@ -67,7 +81,9 @@ class TestCompilersE2E:
     def test_llamaindex_research_e2e(self, tmp_path):
         """Research goal → LlamaIndex compiler."""
         orch = Orchestrator()
-        result = orch.process(goal="بحث في قواعد المعرفة", compiler="llamaindex", output_dir=str(tmp_path))
+        result = orch.process(
+            goal="بحث في قواعد المعرفة", compiler="llamaindex", output_dir=str(tmp_path)
+        )
         assert result.success is True
         assert result.compiler_used == "llamaindex"
         assert len(result.generated_files) == 1
@@ -75,7 +91,9 @@ class TestCompilersE2E:
     def test_smolagents_general_e2e(self, tmp_path):
         """General goal → SmolAgents compiler."""
         orch = Orchestrator()
-        result = orch.process(goal="مهمة عامة", compiler="smolagents", output_dir=str(tmp_path))
+        result = orch.process(
+            goal="مهمة عامة", compiler="smolagents", output_dir=str(tmp_path)
+        )
         assert result.success is True
         assert result.compiler_used == "smolagents"
         assert len(result.generated_files) == 1

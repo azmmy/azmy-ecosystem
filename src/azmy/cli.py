@@ -1,4 +1,5 @@
 """أداة سطر الأوامر — الإصدار ديناميكي + حالة التكامل الكاملة."""
+
 import sys
 import argparse
 from azmy import __version__, BACKBONE_AVAILABLE
@@ -15,23 +16,27 @@ def show_status():
     print("\n🧠 النوى العربية (5):")
     cores = []
     for name, mod in [
-        ("BrainCore", "brain"), ("VisionCore", "vision"),
-        ("CodeCore", "code"), ("AuditCore", "audit"),
-        ("DomainCore", "domain")
+        ("BrainCore", "brain"),
+        ("VisionCore", "vision"),
+        ("CodeCore", "code"),
+        ("AuditCore", "audit"),
+        ("DomainCore", "domain"),
     ]:
         try:
             m = __import__(f"azmy.cores.{mod}", fromlist=[name])
             cls = getattr(m, name)
             inst = cls()
-            if hasattr(inst, '_lazy_load'):
+            if hasattr(inst, "_lazy_load"):
                 inst._lazy_load()
             # فحص جميع السمات المحتملة
-            linked = (getattr(inst, '_kernel', None) or 
-                      getattr(inst, '_gateway', None) or 
-                      getattr(inst, '_generator', None) or 
-                      getattr(inst, '_logger', None) or
-                      getattr(inst, '_domain', None) or
-                      getattr(inst, '_dispatcher', None))
+            linked = (
+                getattr(inst, "_kernel", None)
+                or getattr(inst, "_gateway", None)
+                or getattr(inst, "_generator", None)
+                or getattr(inst, "_logger", None)
+                or getattr(inst, "_domain", None)
+                or getattr(inst, "_dispatcher", None)
+            )
             icon = "✅" if linked else "⚠️"
             print(f"   {icon} {name}")
             cores.append(bool(linked))
@@ -44,7 +49,11 @@ def show_status():
     agent_list = [
         ("VisionAgent", "vision_agent_adapter", "VisionAgentAdapter"),
         ("CodeAgent", "code_agent_adapter", "CodeAgentAdapter"),
-        ("AuditReleaseAgent", "audit_release_agent_adapter", "AuditReleaseAgentAdapter"),
+        (
+            "AuditReleaseAgent",
+            "audit_release_agent_adapter",
+            "AuditReleaseAgentAdapter",
+        ),
         ("HealthMonitorAgent", "health_monitor_adapter", "HealthMonitorAdapter"),
         ("AgentContract", "agent_contract_adapter", "AgentContractAdapter"),
     ]
@@ -52,9 +61,12 @@ def show_status():
         try:
             m = __import__(f"azmy.adapters.{mod}", fromlist=[cls])
             inst = getattr(m, cls)()
-            if hasattr(inst, '_lazy_load'):
+            if hasattr(inst, "_lazy_load"):
                 inst._lazy_load()
-            linked = getattr(inst, '_agent', None) is not None or getattr(inst, '_contract', None) is not None
+            linked = (
+                getattr(inst, "_agent", None) is not None
+                or getattr(inst, "_contract", None) is not None
+            )
             icon = "✅" if linked else "⚠️"
             print(f"   {icon} {display_name}")
             agents.append(bool(linked))
@@ -65,9 +77,17 @@ def show_status():
     print("\n🔌 المترجمات المدعومة:")
     try:
         from azmy import backbone_real
-        compilers = [f.name.replace('.py', '') for f in __import__('pathlib').Path(
-            str(__import__('pathlib').Path(backbone_real.__file__).parent) + '/compilers'
-        ).glob('*.py') if f.name != '__init__.py']
+
+        compilers = [
+            f.name.replace(".py", "")
+            for f in __import__("pathlib")
+            .Path(
+                str(__import__("pathlib").Path(backbone_real.__file__).parent)
+                + "/compilers"
+            )
+            .glob("*.py")
+            if f.name != "__init__.py"
+        ]
         print(f"   📦 {len(compilers)} مترجم: {', '.join(compilers[:6])}...")
     except Exception:
         print("   ⚠️  تعذر قراءة المترجمات")
@@ -80,7 +100,6 @@ def show_status():
     print(f"🌐 PyPI: pip install azmy-ecosystem")
     print(f"🏆 GitHub: github.com/azmmy/azmy-ecosystem")
     print("=" * 58)
-
 
 
 def show_bridge_status(as_json: bool = False) -> None:
@@ -105,13 +124,20 @@ def show_bridge_status(as_json: bool = False) -> None:
         print(f"   reason      : {status.reason}")
     print("=" * 58)
 
+
 def main():
     parser = argparse.ArgumentParser(description="AZMY Ecosystem CLI")
     parser.add_argument("--version", "-v", action="store_true", help="عرض الإصدار")
     parser.add_argument("--test", "-t", action="store_true", help="اختبار سريع")
-    parser.add_argument("--status", "-s", action="store_true", help="حالة التكامل الكاملة")
-    parser.add_argument("--bridge-status", action="store_true", help="فحص حالة جسر backbone")
-    parser.add_argument("--json", action="store_true", help="إخراج JSON مع --bridge-status")
+    parser.add_argument(
+        "--status", "-s", action="store_true", help="حالة التكامل الكاملة"
+    )
+    parser.add_argument(
+        "--bridge-status", action="store_true", help="فحص حالة جسر backbone"
+    )
+    parser.add_argument(
+        "--json", action="store_true", help="إخراج JSON مع --bridge-status"
+    )
     args = parser.parse_args()
 
     if args.version:
@@ -130,6 +156,7 @@ def main():
     if args.test:
         print("🧪 جاري تشغيل اختبار سريع...")
         from azmy.adapters.content_creator import VideoScriptStudioAgent
+
         agent = VideoScriptStudioAgent()
         result = agent.process(topic="اختبار CLI", duration="30s")
         print(f"✅ نجح الاختبار: {result.metadata['topic']}")

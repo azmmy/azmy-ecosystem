@@ -1,4 +1,5 @@
 """نواة توليد الكود — مرتبطة بـ code_generation من Backbone."""
+
 from typing import Dict, Any
 
 
@@ -13,6 +14,7 @@ class CodeCore:
             return
         try:
             from azmy.backbone_real.code_generation import code_generator
+
             self._generator = code_generator
         except Exception:
             self._generator = None
@@ -23,14 +25,14 @@ class CodeCore:
         self._lazy_load()
         if not spec:
             raise ValueError("spec مطلوب")
-        
+
         # إذا كان generator متاحاً، استخدمه
-        if self._generator and hasattr(self._generator, 'generate'):
+        if self._generator and hasattr(self._generator, "generate"):
             try:
                 return self._generator.generate(spec, language)
             except Exception:
                 pass
-        
+
         return f"# {spec}\ndef generated_function():\n    return 'done'"
 
     def analyze_code(self, code: str) -> Dict[str, Any]:

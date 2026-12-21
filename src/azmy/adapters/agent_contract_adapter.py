@@ -1,4 +1,5 @@
 """AgentContract Adapter — ربط حقيقي مع Backbone."""
+
 from typing import Dict, Any, Optional
 
 
@@ -16,6 +17,7 @@ class AgentContractAdapter:
             return
         try:
             from azmy.backbone_real.agent_tools.agent_contract import AgentContract
+
             self._contract = AgentContract(tool_name="test")
             self._load_error = None
             self.backbone_linked = True

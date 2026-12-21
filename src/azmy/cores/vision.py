@@ -1,10 +1,12 @@
 """نواة تحليل الصور — مرتبطة بـ multimodal من Backbone."""
+
 from typing import Dict, Any
 from pathlib import Path
 
 
 class SecurityError(Exception):
     """خطأ أمني في تحليل الصور."""
+
     pass
 
 
@@ -23,6 +25,7 @@ class VisionCore:
             return
         try:
             from azmy.backbone_real.multimodal import ingestion_gateway
+
             self._gateway = ingestion_gateway
         except Exception:
             self._gateway = None
@@ -36,19 +39,19 @@ class VisionCore:
             raise SecurityError(f"File type not allowed: {ext}")
         if ext not in self.ALLOWED:
             raise SecurityError(f"Unknown file type: {ext}")
-        
+
         result = {
             "description": "تحليل صورة آمنة",
             "objects": [],
             "safety_check": True,
         }
-        
+
         # إذا كان gateway متاحاً، استخدمه
-        if self._gateway and hasattr(self._gateway, 'analyze'):
+        if self._gateway and hasattr(self._gateway, "analyze"):
             try:
                 result = self._gateway.analyze(image_path)
             except Exception:
                 pass
-        
+
         result["backbone_linked"] = self._gateway is not None
         return result

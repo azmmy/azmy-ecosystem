@@ -1,4 +1,5 @@
 """Smoke tests proving AZMY <-> backbone-agents wiring."""
+
 from __future__ import annotations
 import json
 import os
@@ -35,28 +36,39 @@ def backbone_root():
 
 def test_backbone_has_translators(backbone_root: Path):
     comp_dirs = [
-        d for d in backbone_root.rglob("*")
-        if d.is_dir() and d.name in COMPILER_DIRS
+        d for d in backbone_root.rglob("*") if d.is_dir() and d.name in COMPILER_DIRS
     ]
     fallback = list(backbone_root.rglob("*translator*.py"))
     assert comp_dirs or fallback, f"no compilers/translators under {backbone_root}"
 
 
 def test_backbone_has_tests(backbone_root: Path):
-    assert list(backbone_root.rglob("test_*.py")), \
-        f"no test files under {backbone_root}"
+    assert list(
+        backbone_root.rglob("test_*.py")
+    ), f"no test files under {backbone_root}"
 
 
 def test_stats_script_emits_json():
     result = subprocess.run(
         [sys.executable, "scripts/backbone_stats.py"],
-        cwd=REPO, capture_output=True, text=True, check=True,
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=True,
     )
     out = REPO / "docs" / "backbone_stats.json"
     assert out.exists(), result.stdout
     data = json.loads(out.read_text(encoding="utf-8"))
-    assert {"found", "root", "source", "compilers", "framework_adapters",
-            "specialists", "kernels", "modules"} <= set(data)
+    assert {
+        "found",
+        "root",
+        "source",
+        "compilers",
+        "framework_adapters",
+        "specialists",
+        "kernels",
+        "modules",
+    } <= set(data)
     if data["found"]:
         assert len(data["compilers"]) > 0
         assert len(data["kernels"]) == 5

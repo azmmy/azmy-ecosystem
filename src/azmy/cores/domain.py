@@ -1,4 +1,5 @@
 """نواة الفهم السياقي والمجال — مرتبطة بـ domain_dispatcher من Backbone."""
+
 from typing import Dict, Any, List
 
 
@@ -15,6 +16,7 @@ class DomainCore:
             return
         try:
             from azmy.backbone_real.domain import domain_dispatcher, domain_scaffold
+
             self._dispatcher = domain_dispatcher
             self._scaffold = domain_scaffold
         except Exception:
@@ -27,7 +29,7 @@ class DomainCore:
         self._lazy_load()
         if not text:
             raise ValueError("text مطلوب")
-        
+
         result = {
             "entities": ["كيان_عام"],
             "relationships": [],
@@ -35,15 +37,15 @@ class DomainCore:
             "raw_text": text,
             "backbone_linked": self._dispatcher is not None,
         }
-        
+
         # إذا كان dispatcher متاحاً، استخدمه
-        if self._dispatcher and hasattr(self._dispatcher, 'dispatch'):
+        if self._dispatcher and hasattr(self._dispatcher, "dispatch"):
             try:
                 result = self._dispatcher.dispatch(text, domain)
-                result['backbone_linked'] = True
+                result["backbone_linked"] = True
             except Exception:
                 pass
-        
+
         return result
 
     def get_domain_info(self) -> Dict[str, Any]:

@@ -1,6 +1,8 @@
 """Dry-run validation tests for Orchestrator."""
+
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import pytest
 from azmy import BACKBONE_AVAILABLE
@@ -12,7 +14,9 @@ pytestmark = pytest.mark.skipif(not BACKBONE_AVAILABLE, reason="Backbone not ava
 class TestDryRunValidation:
     def test_validation_passes_for_langgraph(self, tmp_path):
         orch = Orchestrator()
-        result = orch.process(goal="تحليل أشعة صدر", compiler="langgraph", output_dir=str(tmp_path))
+        result = orch.process(
+            goal="تحليل أشعة صدر", compiler="langgraph", output_dir=str(tmp_path)
+        )
         assert result.success is True
         assert result.validation_passed is True
         assert result.validation_report["ast_valid"] is True

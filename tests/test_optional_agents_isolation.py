@@ -96,7 +96,9 @@ def test_real_backbone_agent_isolated_skip_and_contract(
             pytest.importorskip("azmy.backbone_real")
         return
 
-    from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
+    from azmy.backbone_real.agents.monitoring.health_monitor_agent import (
+        HealthMonitorAgent,
+    )
 
     monkeypatch.setattr(
         HealthMonitorAgent,
@@ -121,9 +123,9 @@ def test_multi_agent_registry_skips_missing_dependencies(
     monkeypatch.setattr(
         importlib.util,
         "find_spec",
-        lambda name: None
-        if name.startswith(("azmy.learning", "azmy.runtime"))
-        else object(),
+        lambda name: (
+            None if name.startswith(("azmy.learning", "azmy.runtime")) else object()
+        ),
     )
 
     available = [

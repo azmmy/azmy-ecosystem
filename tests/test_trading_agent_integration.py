@@ -12,7 +12,9 @@ from azmy.bridge import backbone_adapter
 
 def _import_optional_trading_agent() -> Any | None:
     """يحاول استيراد trading_agent من backbone_real دون كسر CI عند غيابه."""
-    pytest.importorskip("azmy.backbone_real", reason="backbone_real not installed in clean CI")
+    pytest.importorskip(
+        "azmy.backbone_real", reason="backbone_real not installed in clean CI"
+    )
     for module_path in (
         "azmy.backbone_real.agents.trading_agent",
         "azmy.backbone_real.agents.specialists.trading_agent",

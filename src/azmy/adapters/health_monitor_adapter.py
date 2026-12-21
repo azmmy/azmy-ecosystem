@@ -1,4 +1,5 @@
 """HealthMonitorAgent Adapter — ربط حقيقي مع Backbone."""
+
 from typing import Dict, Any, Optional
 
 
@@ -15,7 +16,10 @@ class HealthMonitorAdapter:
         if self._loaded:
             return
         try:
-            from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
+            from azmy.backbone_real.agents.monitoring.health_monitor_agent import (
+                HealthMonitorAgent,
+            )
+
             self._agent = HealthMonitorAgent()
             self._load_error = None
             self.backbone_linked = True

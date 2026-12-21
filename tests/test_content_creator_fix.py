@@ -34,7 +34,10 @@ def _assert_script_result_contract(
     for key in REQUIRED_METADATA_KEYS:
         assert key in result.metadata
     assert result.metadata["topic"] == expected_topic
-    assert isinstance(result.metadata["provider"], str) and result.metadata["provider"].strip()
+    assert (
+        isinstance(result.metadata["provider"], str)
+        and result.metadata["provider"].strip()
+    )
 
 
 def test_process_method_exists() -> None:
@@ -44,7 +47,9 @@ def test_process_method_exists() -> None:
 
 def test_process_execution_and_script_result_contract() -> None:
     agent = VideoScriptStudioAgent()
-    result = agent.process(topic="مستقبل الذكاء الاصطناعي", tone="حماسي", duration="60s")
+    result = agent.process(
+        topic="مستقبل الذكاء الاصطناعي", tone="حماسي", duration="60s"
+    )
     _assert_script_result_contract(
         result,
         expected_topic="مستقبل الذكاء الاصطناعي",

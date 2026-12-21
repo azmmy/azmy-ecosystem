@@ -1,15 +1,23 @@
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from azmy.cores import BrainCore, VisionCore, CodeCore, AuditCore, DomainCore, SecurityError
+from azmy.cores import (
+    BrainCore,
+    VisionCore,
+    CodeCore,
+    AuditCore,
+    DomainCore,
+    SecurityError,
+)
 
 
 def test_brain_core():
     brain = BrainCore()
     r = brain.reason("تحليل حالة مريض في العناية المركزة")
     assert r["confidence"] > 0.5
-    assert any('\u0600' <= c <= '\u06FF' for c in r["reasoning"])
+    assert any("\u0600" <= c <= "\u06ff" for c in r["reasoning"])
     print(f"   🧠 BrainCore: backbone_linked={r['backbone_linked']}")
 
 

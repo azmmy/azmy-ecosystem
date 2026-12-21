@@ -1,4 +1,5 @@
 """نواة التدقيق — مرتبطة بـ security/audit_logger من Backbone."""
+
 from typing import Dict, Any
 
 
@@ -13,6 +14,7 @@ class AuditCore:
             return
         try:
             from azmy.backbone_real.security import audit_logger
+
             self._logger = audit_logger
         except Exception:
             self._logger = None
@@ -31,13 +33,13 @@ class AuditCore:
             "confidence": 0.95,
             "evidence": ["النص متسق"],
         }
-        
+
         # إذا كان logger متاحاً، استخدمه
-        if self._logger and hasattr(self._logger, 'verify'):
+        if self._logger and hasattr(self._logger, "verify"):
             try:
                 result = self._logger.verify(text)
             except Exception:
                 pass
-        
+
         result["backbone_linked"] = self._logger is not None
         return result
