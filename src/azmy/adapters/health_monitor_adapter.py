@@ -1,26 +1,40 @@
 """HealthMonitorAgent Adapter — ربط حقيقي مع Backbone."""
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 
 class HealthMonitorAdapter:
     """محول لـ HealthMonitorAgent من Backbone مع Lazy Loading."""
-    
+
     def __init__(self):
         self._agent = None
         self._loaded = False
-    
-    def _lazy_load(self):
+        self._load_error: Optional[str] = None
+        self.backbone_linked: bool = False
+
+    def _lazy_load(self) -> None:
         if self._loaded:
             return
         try:
             from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
             self._agent = HealthMonitorAgent()
-        except Exception:
+            self._load_error = None
+            self.backbone_linked = True
+        except Exception as exc:
             self._agent = None
+            self._load_error = str(exc)
+            self.backbone_linked = False
         self._loaded = True
-    
+
     def check_system(self) -> Dict[str, Any]:
         self._lazy_load()
         if self._agent:
-            return self._agent.check_system()
-        return {"healthy": False, "fallback": True}
+            result = self._agent.check_system()
+            if isinstance(result, dict):
+                result.setdefault("backbone_linked", self.backbone_linked)
+            return result
+        return {
+            "healthy": False,
+            "fallback": True,
+            "backbone_linked": self.backbone_linked,
+            "error": self._load_error,
+        }
