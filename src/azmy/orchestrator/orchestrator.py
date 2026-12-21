@@ -2,7 +2,7 @@
 
 import time
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, List, Optional
 
 
 class OrchestratorResult:
@@ -51,9 +51,17 @@ class Orchestrator:
         "general": "specialist",
     }
 
-    def __init__(self, provider: str = "gemini", api_key: Optional[str] = None):
+    def __init__(
+        self,
+        provider: str = "gemini",
+        api_key: Optional[str] = None,
+        workflow_adapter: Optional[Any] = None,
+        kernels_adapter: Optional[Any] = None,
+    ):
         self.provider = provider
         self.api_key = api_key
+        self.workflow_adapter = workflow_adapter
+        self.kernels_adapter = kernels_adapter
 
     def _detect_domain(self, goal: str) -> str:
         best, best_score = "general", 0
@@ -138,6 +146,52 @@ class Orchestrator:
                     except (ImportError, ValueError):
                         report["warnings"].append(f"import error: {top}")
         return report
+
+    def _resolve_workflow_adapter(self) -> Optional[Any]:
+        if self.workflow_adapter is not None:
+            return self.workflow_adapter
+        try:
+            from azmy.workflow import BackboneWorkflowAdapter
+
+            return BackboneWorkflowAdapter()
+        except Exception:
+            return None
+
+    def _resolve_kernels_adapter(self) -> Optional[Any]:
+        if self.kernels_adapter is not None:
+            return self.kernels_adapter
+        try:
+            from azmy.kernels import BackboneKernelsAdapter
+
+            return BackboneKernelsAdapter()
+        except Exception:
+            return None
+
+    def inspect_code_workflow(
+        self,
+        code: str,
+        source: str = "<orchestrator>",
+        language: str = "python",
+        adapter: Optional[Any] = None,
+    ) -> Optional[dict[str, Any]]:
+        wf = adapter or self._resolve_workflow_adapter()
+        if wf is None:
+            return None
+        scan = wf.scan_secrets(code, source=source)
+        refined = wf.refine_code(code, language=language)
+        return {"scan": scan, "refined": refined}
+
+    def check_kernels_status(
+        self,
+        adapter: Optional[Any] = None,
+    ) -> Optional[dict[str, Any]]:
+        kernels = adapter or self._resolve_kernels_adapter()
+        if kernels is None:
+            return None
+        return {
+            "audit": kernels.audit_status(),
+            "brain": kernels.brain_status(),
+        }
 
     def process(
         self,
