@@ -193,12 +193,33 @@ class Orchestrator:
             "brain": kernels.brain_status(),
         }
 
+    def _build_validation_report(
+        self,
+        base_report: Optional[dict],
+        *,
+        goal: str,
+        inspect_workflow: bool,
+        workflow_source: str,
+        workflow_language: str,
+    ) -> dict:
+        report = dict(base_report) if isinstance(base_report, dict) else {}
+        if inspect_workflow:
+            report["workflow_inspection"] = self.inspect_code_workflow(
+                code=goal,
+                source=workflow_source,
+                language=workflow_language,
+            )
+        return report
+
     def process(
         self,
         goal: str,
         compiler: str = "langgraph",
         output_dir: Optional[str] = None,
         pattern: str = "router",
+        inspect_workflow: bool = False,
+        workflow_source: str = "<orchestrator>",
+        workflow_language: str = "python",
         **kwargs,
     ) -> OrchestratorResult:
         start = time.time()
@@ -213,6 +234,13 @@ class Orchestrator:
                 output=f"فشل: {e}",
                 latency_ms=(time.time() - start) * 1000,
                 agents=[],
+                validation_report=self._build_validation_report(
+                    None,
+                    goal=goal,
+                    inspect_workflow=inspect_workflow,
+                    workflow_source=workflow_source,
+                    workflow_language=workflow_language,
+                ),
             )
         if compiler not in REGISTRY:
             return OrchestratorResult(
@@ -220,6 +248,13 @@ class Orchestrator:
                 output=f"المترجم {compiler} غير متاح.",
                 latency_ms=(time.time() - start) * 1000,
                 agents=[],
+                validation_report=self._build_validation_report(
+                    None,
+                    goal=goal,
+                    inspect_workflow=inspect_workflow,
+                    workflow_source=workflow_source,
+                    workflow_language=workflow_language,
+                ),
             )
         contract = self._build_contract(goal, pattern=pattern)
         if output_dir is None:
@@ -228,7 +263,6 @@ class Orchestrator:
         try:
             plugin = REGISTRY[compiler]
             generated = plugin.compile(contract, output_dir)
-            validation = self._validate_generated_code(generated)
             validation = self._validate_generated_code(generated)
             agents_list = [a["role_id"] for a in contract["agents"]]
             return OrchestratorResult(
@@ -240,7 +274,13 @@ class Orchestrator:
                 compiler_used=compiler,
                 domain=contract["project_metadata"]["domain"],
                 validation_passed=validation["ast_valid"],
-                validation_report=validation,
+                validation_report=self._build_validation_report(
+                    validation,
+                    goal=goal,
+                    inspect_workflow=inspect_workflow,
+                    workflow_source=workflow_source,
+                    workflow_language=workflow_language,
+                ),
             )
         except Exception as e:
             return OrchestratorResult(
@@ -249,4 +289,11 @@ class Orchestrator:
                 latency_ms=(time.time() - start) * 1000,
                 agents=[],
                 compiler_used=compiler,
+                validation_report=self._build_validation_report(
+                    None,
+                    goal=goal,
+                    inspect_workflow=inspect_workflow,
+                    workflow_source=workflow_source,
+                    workflow_language=workflow_language,
+                ),
             )

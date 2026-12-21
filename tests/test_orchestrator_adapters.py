@@ -42,3 +42,41 @@ def test_orchestrator_adapters_graceful_fallback(monkeypatch) -> None:
 
     assert orch.inspect_code_workflow("x = 1") is None
     assert orch.check_kernels_status() is None
+
+
+def test_orchestrator_process_inspect_workflow_flag(monkeypatch, tmp_path) -> None:
+    import sys
+    import types
+
+    generated_file = tmp_path / "gen.py"
+    generated_file.write_text("x = 1\n", encoding="utf-8")
+
+    class _DummyPlugin:
+        def compile(self, contract, output_dir):
+            return [str(generated_file)]
+
+    fake_mod = types.ModuleType("azmy.backbone_real.compilers")
+    fake_mod.REGISTRY = {"langgraph": _DummyPlugin()}
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.compilers", fake_mod)
+
+    orch = Orchestrator(workflow_adapter=_FakeWorkflow())
+    monkeypatch.setattr(
+        orch,
+        "_validate_generated_code",
+        lambda files: {"ast_valid": True, "errors": []},
+    )
+
+    res_off = orch.process("build graph", output_dir=str(tmp_path))
+    assert "workflow_inspection" not in (res_off.validation_report or {})
+
+    res_on = orch.process(
+        "build graph",
+        output_dir=str(tmp_path),
+        inspect_workflow=True,
+        workflow_source="graph.py",
+        workflow_language="python",
+    )
+    wf = (res_on.validation_report or {}).get("workflow_inspection")
+    assert wf is not None
+    assert wf["scan"]["source"] == "graph.py"
+    assert wf["refined"]["language"] == "python"
