@@ -12,13 +12,17 @@ def test_src_azmy_compilers_remains_empty_namespace_stub() -> None:
     compilers_dir = repo_root / "src" / "azmy" / "compilers"
 
     assert compilers_dir.is_dir()
-    entries = sorted(p.name for p in compilers_dir.iterdir())
+    entries = sorted(p.name for p in compilers_dir.iterdir() if p.name != "__pycache__")
     assert entries == ["__init__.py"], f"unexpected entries: {entries}"
     assert (compilers_dir / "__init__.py").stat().st_size == 0
 
 
 def test_backbone_real_compilers_is_actual_reference() -> None:
-    spec = importlib.util.find_spec("azmy.backbone_real.compilers")
+    try:
+        spec = importlib.util.find_spec("azmy.backbone_real.compilers")
+    except ModuleNotFoundError as exc:
+        pytest.skip(f"optional reference package absent: {exc}")
+
     if spec is None:
         pytest.skip("optional reference package absent: azmy.backbone_real.compilers")
 
