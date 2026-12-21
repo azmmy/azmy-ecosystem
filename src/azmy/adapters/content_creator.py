@@ -33,3 +33,65 @@ class VideoScriptStudioAgent:
         import warnings
         warnings.warn("run() deprecated, use process() instead", DeprecationWarning, stacklevel=2)
         return self.process(*args, **kwargs)
+
+
+import importlib
+
+
+@dataclass(frozen=True)
+class NormalizedScriptContract:
+    source_adapter: str
+    status: str
+    success: bool
+    output: str
+    metadata: dict[str, Any]
+    bridge_status_name: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "source_adapter": self.source_adapter,
+            "status": self.status,
+            "success": self.success,
+            "output": self.output,
+            "metadata": dict(self.metadata),
+            "bridge_status": self.bridge_status_name,
+        }
+
+
+def _resolve_optional_bridge_status(success: bool) -> str | None:
+    for module_path in ("azmy.bridge.contracts", "azmy.backbone_real.bridge.contracts"):
+        try:
+            mod = importlib.import_module(module_path)
+        except Exception:
+            continue
+        bridge_status = getattr(mod, "BridgeStatus", None)
+        if bridge_status is not None:
+            candidate = "READY" if success else "FAILED"
+            member = getattr(bridge_status, candidate, None)
+            return getattr(member, "value", None) or getattr(member, "name", candidate)
+    return None
+
+
+def normalize_script_result_for_delegation(
+    result: Any,
+    *,
+    source_adapter: str = "content_creator",
+    agent_id: str = "video_script_studio",
+) -> NormalizedScriptContract:
+    if result is None:
+        raise ValueError("لا يمكن تطبيع نتيجة فارغة (None)")
+    success = bool(getattr(result, "success", False))
+    raw_content = getattr(result, "content", "")
+    output = raw_content if isinstance(raw_content, str) else str(raw_content)
+    raw_metadata = getattr(result, "metadata", {})
+    metadata: dict[str, Any] = dict(raw_metadata) if isinstance(raw_metadata, dict) else {}
+    metadata.setdefault("agent_id", agent_id)
+    metadata.setdefault("contract_version", "1.0")
+    return NormalizedScriptContract(
+        source_adapter=source_adapter,
+        status="completed" if success else "failed",
+        success=success,
+        output=output,
+        metadata=metadata,
+        bridge_status_name=_resolve_optional_bridge_status(success),
+    )
