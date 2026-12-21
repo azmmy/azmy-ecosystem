@@ -1,5 +1,17 @@
 # Changelog — azmy-ecosystem
 
+## [3.12.0] - 2026-12-21
+
+### Added
+- تغليف وتوحيد محولات `dspy` (`DSPyCompiler`) و`haystack` (`HaystackCompiler`) و`semantic_kernel` (`SemanticKernelCompiler`) كفئات ترث من `BaseCompiler` وتسجيلها في `_auto_register()` (`_plugins`) ليرتفع السجل النشط في `REGISTRY` إلى 10 مترجمات.
+
+### Changed
+- مواءمة إرجاع `compile()` في المحولات الثلاثة لإعادة قائمة مسارات الملفات المولّدة (`[Path]`) بما يتوافق مع `Orchestrator.process()` والتحقق من الكود المولّد.
+- تحديث `tests/test_compiler_registry_contract.py` و`tests/integration/test_e2e_full_pipeline.py` لمطابقة السجل الموحّد (10 مترجمات).
+
+### Verified
+- اجتياز كامل مجموعة الاختبارات عبر `pytest` (**83 passed**)، بما في ذلك اختبارات E2E لجميع المترجمات العشرة، واجتياز فحوصات `flake8` / `pre-commit` على ملفات المترجمات الملتزم بها في `backbone` (`ef6d42f`).
+
 ## [3.11.0] - 2026-12-21
 - Extended `Orchestrator.check_kernels_status()` to optionally cover `vision`, `code`, and `domain` kernels alongside `audit` and `brain`.
 - Added `tests/test_compiler_registry_contract.py` locking `REGISTRY` (7 plugins) vs. standalone functional generators (`dspy`, `haystack`, `semantic_kernel`).
