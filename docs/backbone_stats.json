@@ -72,8 +72,7 @@
     "negotiation": true,
     "orchestration": true,
     "distributed": true,
-    "reverse_engine": true,
-    "kernels": true
+    "reverse_engine": true
   },
   "wrapped_modules": [
     "delegation",
@@ -89,7 +88,6 @@
     "workflow_compiler",
     "llm_integration",
     "multi_agent",
-    "reverse_engine",
-    "kernels"
+    "reverse_engine"
   ]
 }

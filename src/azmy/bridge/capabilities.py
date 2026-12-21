@@ -21,7 +21,6 @@ _MODULE_KEYS = (
     "orchestration",
     "distributed",
     "reverse_engine",
-    "kernels",
 )
 
 
@@ -111,6 +110,5 @@ def detect_capabilities() -> Capabilities:
             "llm_integration",
             "multi_agent",
             "reverse_engine",
-            "kernels",
         ],
     )
