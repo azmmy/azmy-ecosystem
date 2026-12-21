@@ -88,3 +88,23 @@ def test_real_backbone_capabilities() -> None:
     assert len(caps.specialists) >= 20
     assert len(caps.kernels) == 5
     assert caps.modules["multi_agent"] is True
+
+
+def test_capabilities_detects_workflow_engine():
+    """unit — workflow_engine موجود في _MODULE_KEYS ويُكتشف."""
+    from azmy.bridge.capabilities import detect_capabilities
+    c = detect_capabilities()
+    if not c.found:
+        pytest.skip("backbone not present")
+    assert "workflow_engine" in c.modules
+    assert c.modules["workflow_engine"] is True
+    assert len(c.modules) == 12  # كان 11، +workflow_engine
+
+
+def test_capabilities_module_keys_are_all_present_on_disk():
+    """integration — كل مفتاح في modules يشير إلى مجلد موجود."""
+    from azmy.bridge.capabilities import detect_capabilities
+    c = detect_capabilities()
+    if not c.found:
+        pytest.skip("backbone not present")
+    assert all(c.modules.values()), f"مفاتيح فاشلة: {[k for k,v in c.modules.items() if not v]}"

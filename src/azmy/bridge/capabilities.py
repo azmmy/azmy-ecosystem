@@ -15,6 +15,7 @@ _MODULE_KEYS = (
     "hardware_compilers",
     "multimodal_compilers",
     "workflow_compiler",
+    "workflow_engine",
     "llm_integration",
     "multi_agent",
     "negotiation",
