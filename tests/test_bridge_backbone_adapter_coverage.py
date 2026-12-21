@@ -50,3 +50,31 @@ def test_load_backbone_bridge_falls_back_to_cli_bridge(
         "projects_dir": "/tmp/projects",
         "vault_dir": "/tmp/vault",
     }
+
+
+def test_load_backbone_bridge_falls_back_to_fallback_bridge(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        backbone_adapter,
+        "detect_capabilities",
+        lambda: SimpleNamespace(found=False),
+    )
+
+    def _missing_module(_name: str):
+        raise ModuleNotFoundError("backbone_agents.bridge absent")
+
+    monkeypatch.setattr(importlib, "import_module", _missing_module)
+    monkeypatch.setattr(shutil, "which", lambda _cmd: None)
+
+    captured: dict[str, object] = {}
+
+    class FakeFallbackBridge:
+        def __init__(self, *, reason: str) -> None:
+            captured["reason"] = reason
+
+    monkeypatch.setattr(backbone_adapter, "FallbackBridge", FakeFallbackBridge)
+
+    bridge = backbone_adapter.load_backbone_bridge()
+    assert isinstance(bridge, FakeFallbackBridge)
+    assert captured["reason"] == "neither backbone package nor CLI available"
