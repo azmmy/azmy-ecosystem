@@ -1,5 +1,10 @@
 # Changelog — azmy-ecosystem
 
+## [3.11.0] - 2026-12-21
+- Extended `Orchestrator.check_kernels_status()` to optionally cover `vision`, `code`, and `domain` kernels alongside `audit` and `brain`.
+- Added `tests/test_compiler_registry_contract.py` locking `REGISTRY` (7 plugins) vs. standalone functional generators (`dspy`, `haystack`, `semantic_kernel`).
+- Verified 83 passing tests and regenerated `docs/backbone_stats.json`.
+
 ## v3.5.0 (2026-12-20)
 
 ### Feat
