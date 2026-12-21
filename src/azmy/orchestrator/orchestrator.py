@@ -139,50 +139,6 @@ class Orchestrator:
                         report["warnings"].append(f"import error: {top}")
         return report
 
-    def _validate_generated_code(self, files):
-        """Dry-run validation: AST + import availability."""
-        import ast as _ast
-        import importlib.util as _il
-
-        report = {
-            "ast_valid": True,
-            "imports_ok": True,
-            "files_checked": 0,
-            "errors": [],
-            "warnings": [],
-        }
-        for f in files or []:
-            pf = Path(f)
-            if not pf.exists():
-                report["errors"].append(f"missing: {pf.name}")
-                continue
-            report["files_checked"] += 1
-            try:
-                tree = _ast.parse(pf.read_text(encoding="utf-8"))
-            except SyntaxError as e:
-                report["ast_valid"] = False
-                report["errors"].append(f"SyntaxError: {e}")
-                continue
-            for node in _ast.walk(tree):
-                if isinstance(node, _ast.Import):
-                    for alias in node.names:
-                        top = alias.name.split(".")[0]
-                        try:
-                            if _il.find_spec(top) is None:
-                                report["imports_ok"] = False
-                                report["warnings"].append(f"missing import: {top}")
-                        except (ImportError, ValueError):
-                            report["warnings"].append(f"import error: {top}")
-                elif isinstance(node, _ast.ImportFrom) and node.module:
-                    top = node.module.split(".")[0]
-                    try:
-                        if _il.find_spec(top) is None:
-                            report["imports_ok"] = False
-                            report["warnings"].append(f"missing import: {top}")
-                    except (ImportError, ValueError):
-                        report["warnings"].append(f"import error: {top}")
-        return report
-
     def process(
         self,
         goal: str,
