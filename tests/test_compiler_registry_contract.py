@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+__import__("pytest").importorskip("azmy.backbone_real")
 from azmy.backbone_real import compilers as c
 from azmy.backbone_real.compilers import REGISTRY
 

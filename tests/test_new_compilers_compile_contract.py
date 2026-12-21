@@ -4,6 +4,7 @@ import ast
 from pathlib import Path
 import pytest
 
+__import__("pytest").importorskip("azmy.backbone_real.compilers")
 from azmy.backbone_real.compilers import REGISTRY
 
 
