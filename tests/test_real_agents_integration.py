@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from azmy.adapters import VisionAgentAdapter, CodeAgentAdapter, AuditReleaseAgentAdapter
+from azmy.adapters import VisionAgentAdapter, CodeAgentAdapter, AuditReleaseAgentAdapter, AudioAgentAdapter
 
 
 def test_vision_agent_real():
@@ -55,3 +55,15 @@ def test_all_three_agents_unified_interface():
         assert callable(agent.process), f"process() يجب أن تكون callable"
     
     print(f"\n✅ جميع الوكلاء الـ 3 تستخدم واجهة process() الموحدة")
+
+
+def test_audio_agent_real():
+    """اختبار AudioAgent الحقيقي من Backbone."""
+    agent = AudioAgentAdapter()
+    result = agent.process("test_audio.wav", task="analyze")
+
+    assert result is not None
+    assert "backbone_linked" in result
+    print(f"\n🎧 AudioAgent: backbone_linked={result['backbone_linked']}")
+    if result.get("backbone_linked"):
+        print("   ✅ يستورد فعلياً من backbone_real.agents.specialists.audio_agent")
