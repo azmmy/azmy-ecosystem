@@ -75,5 +75,22 @@
     "distributed": true,
     "reverse_engine": true,
     "kernels": true
-  }
+  },
+  "wrapped_modules": [
+    "delegation",
+    "swarms",
+    "messaging"
+  ],
+  "unwrapped_backbone_modules": [
+    "compilers",
+    "framework_adapters",
+    "hardware_compilers",
+    "multimodal_compilers",
+    "workflow_compiler",
+    "workflow_engine",
+    "llm_integration",
+    "multi_agent",
+    "reverse_engine",
+    "kernels"
+  ]
 }

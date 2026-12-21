@@ -36,6 +36,8 @@ class Capabilities:
     specialists: list[str] = field(default_factory=list)
     kernels: list[str] = field(default_factory=list)
     modules: dict[str, bool] = field(default_factory=dict)
+    wrapped_modules: list[str] = field(default_factory=list)
+    unwrapped_backbone_modules: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -100,4 +102,17 @@ def detect_capabilities() -> Capabilities:
         specialists=specialists,
         kernels=kernels,
         modules=modules,
+        wrapped_modules=["delegation", "swarms", "messaging"],
+        unwrapped_backbone_modules=[
+            "compilers",
+            "framework_adapters",
+            "hardware_compilers",
+            "multimodal_compilers",
+            "workflow_compiler",
+            "workflow_engine",
+            "llm_integration",
+            "multi_agent",
+            "reverse_engine",
+            "kernels",
+        ],
     )
