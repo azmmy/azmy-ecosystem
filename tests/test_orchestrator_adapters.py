@@ -131,3 +131,51 @@ def test_orchestrator_process_fail_on_workflow_secrets(monkeypatch, tmp_path) ->
     )
     assert res_strict.validation_passed is False
     assert res_strict.validation_report["workflow_inspection"]["scan"]["findings"]
+
+
+class _FakeArabicKernels:
+    def __init__(self) -> None:
+        self._kernels = {
+            "brain": {"status": "ready", "kernel": "Brain", "lang": "ar"},
+            "vision": {"status": "ready", "kernel": "Vision", "lang": "ar"},
+            "code": {"status": "ready", "kernel": "Code", "lang": "ar"},
+            "audit": {"status": "ready", "kernel": "Audit", "lang": "ar"},
+            "domain": {"status": "ready", "kernel": "Domain", "lang": "ar"},
+        }
+
+    def brain_status(self) -> dict:
+        return self._kernels["brain"]
+
+    def vision_status(self) -> dict:
+        return self._kernels["vision"]
+
+    def code_status(self) -> dict:
+        return self._kernels["code"]
+
+    def audit_status(self) -> dict:
+        return self._kernels["audit"]
+
+    def domain_status(self) -> dict:
+        return self._kernels["domain"]
+
+    def kernels_status(self) -> dict:
+        return dict(self._kernels)
+
+
+def test_orchestrator_arabic_kernels_status() -> None:
+    kernels = _FakeArabicKernels()
+    orch = Orchestrator(kernels_adapter=kernels)
+
+    status = orch.check_kernels_status()
+    expected_keys = ("brain", "vision", "code", "audit", "domain")
+
+    for key in expected_keys:
+        assert key in status
+        assert status[key]["status"] == "ready"
+        assert status[key]["lang"] == "ar"
+
+    assert kernels.brain_status()["kernel"] == "Brain"
+    assert kernels.vision_status()["kernel"] == "Vision"
+    assert kernels.code_status()["kernel"] == "Code"
+    assert kernels.audit_status()["kernel"] == "Audit"
+    assert kernels.domain_status()["kernel"] == "Domain"

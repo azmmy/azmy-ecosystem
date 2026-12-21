@@ -188,10 +188,15 @@ class Orchestrator:
         kernels = adapter or self._resolve_kernels_adapter()
         if kernels is None:
             return None
-        return {
+        status: dict[str, Any] = {
             "audit": kernels.audit_status(),
             "brain": kernels.brain_status(),
         }
+        for name in ("vision", "code", "domain"):
+            fn = getattr(kernels, f"{name}_status", None)
+            if callable(fn):
+                status[name] = fn()
+        return status
 
     def _build_validation_report(
         self,
