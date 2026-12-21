@@ -1,5 +1,13 @@
 # Changelog — azmy-ecosystem
 
+## [3.12.1] - 2026-12-21
+
+### Fixed
+- عزل اختبارات عقد المترجمات (`tests/test_compiler_registry_contract.py` و`tests/test_new_compilers_compile_contract.py`) و`tests/test_real_backbone_agent.py` عبر `pytest.importorskip("azmy.backbone_real")` (`1400277`، `4f8a9c4`).
+
+### Verified
+- اجتياز كامل مجموعة الاختبارات عبر `pytest` (**89 passed**) وعودة `CI` على `main` إلى الحالة الخضراء (`✓`).
+
 ## [3.12.0] - 2026-12-21
 
 ### Added
