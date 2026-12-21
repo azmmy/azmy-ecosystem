@@ -67,6 +67,7 @@
     "hardware_compilers": true,
     "multimodal_compilers": true,
     "workflow_compiler": true,
+    "workflow_engine": true,
     "llm_integration": true,
     "multi_agent": true,
     "negotiation": true,

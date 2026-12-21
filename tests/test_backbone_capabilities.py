@@ -93,6 +93,7 @@ def test_real_backbone_capabilities() -> None:
 def test_capabilities_detects_workflow_engine():
     """unit — workflow_engine موجود في _MODULE_KEYS ويُكتشف."""
     from azmy.bridge.capabilities import detect_capabilities
+
     c = detect_capabilities()
     if not c.found:
         pytest.skip("backbone not present")
@@ -104,7 +105,10 @@ def test_capabilities_detects_workflow_engine():
 def test_capabilities_module_keys_are_all_present_on_disk():
     """integration — كل مفتاح في modules يشير إلى مجلد موجود."""
     from azmy.bridge.capabilities import detect_capabilities
+
     c = detect_capabilities()
     if not c.found:
         pytest.skip("backbone not present")
-    assert all(c.modules.values()), f"مفاتيح فاشلة: {[k for k,v in c.modules.items() if not v]}"
+    assert all(
+        c.modules.values()
+    ), f"مفاتيح فاشلة: {[k for k,v in c.modules.items() if not v]}"
