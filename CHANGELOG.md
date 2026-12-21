@@ -9,8 +9,11 @@
 - مواءمة إرجاع `compile()` في المحولات الثلاثة لإعادة قائمة مسارات الملفات المولّدة (`[Path]`) بما يتوافق مع `Orchestrator.process()` والتحقق من الكود المولّد.
 - تحديث `tests/test_compiler_registry_contract.py` و`tests/integration/test_e2e_full_pipeline.py` لمطابقة السجل الموحّد (10 مترجمات).
 
+### Fixed
+- إصلاح مولّدات `haystack` و`semantic_kernel` في `backbone` (`46230aa`) لإخراج شيفرة بايثون صالحة للتحليل النحوي (`ast.parse`) دون فواصل يتيمة أو كتل ناقصة الإزاحة.
+
 ### Verified
-- اجتياز كامل مجموعة الاختبارات عبر `pytest` (**83 passed**)، بما في ذلك اختبارات E2E لجميع المترجمات العشرة، واجتياز فحوصات `flake8` / `pre-commit` على ملفات المترجمات الملتزم بها في `backbone` (`ef6d42f`).
+- اجتياز كامل مجموعة الاختبارات عبر `pytest` (**89 passed**)، بما في ذلك اختبارات E2E لجميع المترجمات العشرة واختبارات عقد `compile()` في `tests/test_new_compilers_compile_contract.py` (`19dd202`)، واجتياز فحوصات `flake8` / `pre-commit` على ملفات المترجمات في `backbone` (`ef6d42f`، `46230aa`).
 
 ## [3.11.0] - 2026-12-21
 - Extended `Orchestrator.check_kernels_status()` to optionally cover `vision`, `code`, and `domain` kernels alongside `audit` and `brain`.
