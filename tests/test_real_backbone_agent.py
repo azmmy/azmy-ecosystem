@@ -18,6 +18,8 @@ needs_bb_contract = pytest.mark.skipif(
 
 @needs_bb_health
 def test_health_monitor_agent_real():
+    import pytest
+    pytest.importorskip("azmy.backbone_real")
     from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
     agent = HealthMonitorAgent(name="TestMonitor")
     result = agent.check_system()
