@@ -84,8 +84,8 @@ class TestCompilersE2E:
 class TestAllCompilersE2E:
     """Test all 7 compilers in one run."""
 
-    def test_all_seven_compilers_work(self, tmp_path):
-        """All 7 registered compilers work with default pattern."""
+    def test_all_registered_compilers_work(self, tmp_path):
+        """All registered compilers work with default pattern."""
         from azmy.backbone_real.compilers import REGISTRY
 
         orch = Orchestrator()
@@ -103,7 +103,7 @@ class TestAllCompilersE2E:
                 "files": len(result.generated_files),
             }
 
-        assert len(results) == 7
+        assert len(results) == len(REGISTRY)
         for name, info in results.items():
             assert info["success"] is True, f"{name} failed"
             assert info["files"] >= 1, f"{name} produced no files"
