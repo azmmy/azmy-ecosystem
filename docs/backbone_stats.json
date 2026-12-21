@@ -67,7 +67,6 @@
     "hardware_compilers": true,
     "multimodal_compilers": true,
     "workflow_compiler": true,
-    "workflow_engine": true,
     "llm_integration": true,
     "multi_agent": true,
     "negotiation": true,
@@ -79,7 +78,8 @@
   "wrapped_modules": [
     "delegation",
     "swarms",
-    "messaging"
+    "messaging",
+    "workflow"
   ],
   "unwrapped_backbone_modules": [
     "compilers",
@@ -87,7 +87,6 @@
     "hardware_compilers",
     "multimodal_compilers",
     "workflow_compiler",
-    "workflow_engine",
     "llm_integration",
     "multi_agent",
     "reverse_engine",
