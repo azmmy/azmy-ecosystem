@@ -79,10 +79,12 @@
     "delegation",
     "swarms",
     "messaging",
-    "workflow"
+    "workflow",
+    "llm_integration"
   ],
   "wrapped_backbone_modules": [
     "distributed",
+    "llm_integration",
     "negotiation",
     "orchestration",
     "workflow_engine"
@@ -93,7 +95,6 @@
     "hardware_compilers",
     "multimodal_compilers",
     "workflow_compiler",
-    "llm_integration",
     "multi_agent",
     "reverse_engine"
   ]

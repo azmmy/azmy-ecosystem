@@ -135,6 +135,7 @@ def test_wrapped_backbone_modules_maps_from_wrappers():
         "swarms": "negotiation",
         "messaging": "distributed",
         "workflow": "workflow_engine",
+        "llm_integration": "llm_integration",
     }
     for azmy_name, backbone_name in mapping.items():
         if azmy_name in c.wrapped_modules:

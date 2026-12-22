@@ -29,6 +29,7 @@ _WRAPPER_TO_BACKBONE: dict[str, list[str]] = {
     "swarms": ["negotiation"],
     "messaging": ["distributed"],
     "workflow": ["workflow_engine"],
+    "llm_integration": ["llm_integration"],
 }
 
 
@@ -100,7 +101,7 @@ def detect_capabilities() -> Capabilities:
         else []
     )
     modules = {k: (pkg / k).is_dir() for k in _MODULE_KEYS}
-    wrapped = ["delegation", "swarms", "messaging", "workflow"]
+    wrapped = ["delegation", "swarms", "messaging", "workflow", "llm_integration"]
     wrapped_backbone: list[str] = []
     for azmy_name in wrapped:
         wrapped_backbone.extend(_WRAPPER_TO_BACKBONE.get(azmy_name, []))
@@ -123,7 +124,6 @@ def detect_capabilities() -> Capabilities:
             "hardware_compilers",
             "multimodal_compilers",
             "workflow_compiler",
-            "llm_integration",
             "multi_agent",
             "reverse_engine",
         ],

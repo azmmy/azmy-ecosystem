@@ -1,3 +1,41 @@
+## [3.15.0] - 2026-12-22
+
+### Added
+- `azmy.llm_integration` — lazy wrapper around
+  `backbone_agents.llm_integration.LLMOrchestrator` (single public
+  entry point; internal components `PromptGuard`, `RateLimiter`,
+  `SecureLLMClient`, `ResponseValidator` are used by backbone itself
+  and not wrapped directly).
+  - `LLMIntegrationAdapter(api_endpoint, api_key, max_requests_per_minute=10)`
+    — all three constructor args required
+  - `query(request: LLMRequest) -> LLMResponse` — never raises,
+    returns `LLMResponse(ok=False, error=...)` on failure
+  - `LLMRequest(task_description, context_extras, agent_id)` —
+    `task_description` is the primary field; maps to
+    `PromptGuard.ALLOWED_DATA_TYPES` key; `context_extras` get
+    `context_` prefix
+- `tests/test_llm_integration.py` — 7 unit tests (offline, mocked at
+  `LLMOrchestrator.query`)
+- `tests/integration/test_llm_integration_e2e.py` — 1 integration
+  test through real backbone (fake endpoint fails fast)
+
+### Changed
+- `detect_capabilities()`: `llm_integration` moved from
+  `unwrapped_backbone_modules` (8 → 7) to `wrapped_modules` (4 → 5)
+  and `wrapped_backbone_modules` (4 → 5)
+- `_WRAPPER_TO_BACKBONE`: added `"llm_integration": ["llm_integration"]`
+- `_MODULE_KEYS`: 12/12 preserved
+- `pyproject.toml`: version 3.14.3 → 3.15.0
+
+### Notes
+- Prior WIP (stashed) was incompatible with backbone:
+  - `LLMOrchestrator()` missing required `api_endpoint`, `api_key`
+  - `orch.generate(prompt)` — method is `query(agent_id, prompt_data)`
+  - `{"prompt": ...}` — rejected by `PromptGuard` (allowed keys are
+    `ALLOWED_DATA_TYPES` or `context_*`)
+  - `FakeOrch.generate()` in tests — mocked a fabricated interface
+- This release rewrites the wrapper from scratch with the real API.
+
 ## [3.14.3] - 2026-12-22
 
 ### Fixed
