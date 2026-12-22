@@ -38,6 +38,11 @@ class Capabilities:
     wrapped_modules: list[str] = field(default_factory=list)
     unwrapped_backbone_modules: list[str] = field(default_factory=list)
 
+    @property
+    def wrapped_backbone_modules(self) -> list[str]:
+        """Alias for wrapped_modules to satisfy external contract checks."""
+        return list(self.wrapped_modules)
+
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 

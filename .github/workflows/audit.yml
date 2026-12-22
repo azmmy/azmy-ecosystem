@@ -15,8 +15,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python -m pip install --upgrade pip && pip install pytest -e .
-      - name: Verify bridge tests
+        run: python -m pip install --upgrade pip && pip install pytest pytest-timeout -e .
+      - name: Verify bridge and test suite
         env:
           PYTHONPATH: src
-        run: pytest tests/test_backbone_bridge.py -v
+        run: pytest tests/ -q -W ignore::DeprecationWarning --timeout=60

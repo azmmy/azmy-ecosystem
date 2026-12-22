@@ -112,3 +112,16 @@ def test_capabilities_module_keys_are_all_present_on_disk():
     assert all(
         c.modules.values()
     ), f"مفاتيح فاشلة: {[k for k,v in c.modules.items() if not v]}"
+
+
+def test_wrapped_backbone_modules_alias():
+    from azmy.bridge.capabilities import Capabilities
+
+    caps = Capabilities(
+        found=True,
+        root="/tmp",
+        source="test",
+        wrapped_modules=["delegation", "workflow"],
+    )
+    assert caps.wrapped_backbone_modules == ["delegation", "workflow"]
+    assert caps.wrapped_backbone_modules is not caps.wrapped_modules

@@ -1,3 +1,13 @@
+## [3.14.0] - 2026-12-22
+
+### Changed
+- `280005f` ci(release): set PYTHONPATH=src for subprocess tests
+- `baae7ac` ci(release): verify tests and formatting before PyPI publish
+- `02d3de8` ci: expand black coverage and enforce 100% bridge coverage
+- `7c3768b` style: apply black to all src/azmy and tests
+- `b81fc0e` style(tests): apply black formatting to test_backbone_capabilities
+- `57320e8` fix(capabilities): detect workflow_engine (11 → 12 modules)
+
 # Changelog — azmy-ecosystem
 
 ## [3.12.1] - 2026-12-21
