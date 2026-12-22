@@ -81,6 +81,12 @@
     "messaging",
     "workflow"
   ],
+  "wrapped_backbone_modules": [
+    "distributed",
+    "negotiation",
+    "orchestration",
+    "workflow_engine"
+  ],
   "unwrapped_backbone_modules": [
     "compilers",
     "framework_adapters",

@@ -24,6 +24,13 @@ _MODULE_KEYS = (
     "reverse_engine",
 )
 
+_WRAPPER_TO_BACKBONE: dict[str, list[str]] = {
+    "delegation": ["orchestration"],
+    "swarms": ["negotiation"],
+    "messaging": ["distributed"],
+    "workflow": ["workflow_engine"],
+}
+
 
 @dataclass(frozen=True)
 class Capabilities:
@@ -36,12 +43,8 @@ class Capabilities:
     kernels: list[str] = field(default_factory=list)
     modules: dict[str, bool] = field(default_factory=dict)
     wrapped_modules: list[str] = field(default_factory=list)
+    wrapped_backbone_modules: list[str] = field(default_factory=list)
     unwrapped_backbone_modules: list[str] = field(default_factory=list)
-
-    @property
-    def wrapped_backbone_modules(self) -> list[str]:
-        """Alias for wrapped_modules to satisfy external contract checks."""
-        return list(self.wrapped_modules)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -97,6 +100,12 @@ def detect_capabilities() -> Capabilities:
         else []
     )
     modules = {k: (pkg / k).is_dir() for k in _MODULE_KEYS}
+    wrapped = ["delegation", "swarms", "messaging", "workflow"]
+    wrapped_backbone: list[str] = []
+    for azmy_name in wrapped:
+        wrapped_backbone.extend(_WRAPPER_TO_BACKBONE.get(azmy_name, []))
+    wrapped_backbone = sorted(set(wrapped_backbone))
+
     return Capabilities(
         found=True,
         root=str(root),
@@ -106,7 +115,8 @@ def detect_capabilities() -> Capabilities:
         specialists=specialists,
         kernels=kernels,
         modules=modules,
-        wrapped_modules=["delegation", "swarms", "messaging", "workflow"],
+        wrapped_modules=wrapped,
+        wrapped_backbone_modules=wrapped_backbone,
         unwrapped_backbone_modules=[
             "compilers",
             "framework_adapters",

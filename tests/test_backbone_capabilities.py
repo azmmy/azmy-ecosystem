@@ -114,14 +114,31 @@ def test_capabilities_module_keys_are_all_present_on_disk():
     ), f"مفاتيح فاشلة: {[k for k,v in c.modules.items() if not v]}"
 
 
-def test_wrapped_backbone_modules_alias():
+def test_wrapped_backbone_modules_is_field():
+    """Unit: wrapped_backbone_modules is a real field, not a property alias."""
     from azmy.bridge.capabilities import Capabilities
 
-    caps = Capabilities(
-        found=True,
-        root="/tmp",
-        source="test",
-        wrapped_modules=["delegation", "workflow"],
-    )
-    assert caps.wrapped_backbone_modules == ["delegation", "workflow"]
-    assert caps.wrapped_backbone_modules is not caps.wrapped_modules
+    caps = Capabilities(found=False, root=None, source="test")
+    assert caps.wrapped_backbone_modules == []
+    assert "wrapped_backbone_modules" in caps.to_dict()
+
+
+def test_wrapped_backbone_modules_maps_from_wrappers():
+    """Integration: mapping from azmy wrappers to backbone module names."""
+    from azmy.bridge.capabilities import detect_capabilities
+
+    c = detect_capabilities()
+    if not c.found:
+        pytest.skip("backbone not present")
+    mapping = {
+        "delegation": "orchestration",
+        "swarms": "negotiation",
+        "messaging": "distributed",
+        "workflow": "workflow_engine",
+    }
+    for azmy_name, backbone_name in mapping.items():
+        if azmy_name in c.wrapped_modules:
+            assert (
+                backbone_name in c.wrapped_backbone_modules
+            ), f"{azmy_name} wrapped but {backbone_name} not in wrapped_backbone_modules"
+    assert len(c.wrapped_backbone_modules) == len(set(c.wrapped_backbone_modules))

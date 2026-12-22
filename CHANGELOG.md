@@ -1,14 +1,55 @@
-## [3.14.0] - 2026-12-22
+## [3.14.2] - 2026-12-22
+
+### Added
+- `Capabilities.wrapped_backbone_modules` — real field (not a property)
+  mapping azmy wrapper names to backbone module names:
+  `delegation → orchestration`, `swarms → negotiation`,
+  `messaging → distributed`, `workflow → workflow_engine`.
+  Appears in `to_dict()`. Closes gap #2 completely.
+
+### Fixed
+- `CHANGELOG.md` — v3.14.0 entry was mixing commits from v3.13.2 to v3.14.1;
+  split per actual release tag now.
+
+## [3.14.1] - 2026-12-22
+
+### Fixed
+- `release.yml`: add `PYTHONPATH: src` at workflow level. Fixes
+  `test_stats_script_emits_json` subprocess failure in `build-and-verify`.
+  (Diagnosed empirically: uninstalling `-e install` reproduces the
+  failure without `PYTHONPATH`; adding it alone is sufficient.)
+- `audit.yml`: expanded from bridge-only to full test suite with
+  `pytest-timeout` (60s/test).
+
+### Notes
+- First clean release through the hardened gate. v3.14.0 was never
+  published to PyPI (`publish-pypi` skipped via `needs: build-and-verify`).
+
+## [3.14.0] - 2026-12-21
 
 ### Changed
-- `280005f` ci(release): set PYTHONPATH=src for subprocess tests
-- `baae7ac` ci(release): verify tests and formatting before PyPI publish
-- `02d3de8` ci: expand black coverage and enforce 100% bridge coverage
-- `7c3768b` style: apply black to all src/azmy and tests
-- `b81fc0e` style(tests): apply black formatting to test_backbone_capabilities
-- `57320e8` fix(capabilities): detect workflow_engine (11 → 12 modules)
+- `ci.yml`: `black --check` covers full `src/azmy` + `tests`
+  (previously 9 specific targets; 30 files reformatted).
+- `ci.yml`: `pytest` enforces `--cov-fail-under=100` (was report-only).
+- `release.yml`: `build-and-verify` runs black + pytest before
+  `python -m build`. Blocks PyPI publish on failure via
+  `publish-pypi` `needs: build-and-verify`.
 
-# Changelog — azmy-ecosystem
+### Known Issues
+- Release Check failed at `Run test suite` (subprocess couldn't
+  import `azmy`). Fixed in v3.14.1. Tag v3.14.0 remains in history.
+
+## [3.13.3] - 2026-12-21
+
+### Fixed
+- `tests/test_backbone_capabilities.py` black formatting
+  (v3.13.2 CI failure at `57320e8`, preserved in history).
+
+## [3.13.2] - 2026-12-21
+
+### Added
+- `detect_capabilities().modules["workflow_engine"]` — 11 → 12 modules.
+  `workflow_engine` was already on disk; missing from `_MODULE_KEYS`.
 
 ## [3.12.1] - 2026-12-21
 
