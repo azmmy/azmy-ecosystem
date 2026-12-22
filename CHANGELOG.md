@@ -1,3 +1,23 @@
+## [3.14.3] - 2026-12-22
+
+### Fixed
+- `pyproject.toml` `[project].version` was stuck at `3.13.1` despite
+  tags v3.14.0, v3.14.1, and v3.14.2. Those three releases shipped
+  without bumping the version field. Now bumped to `3.14.3`.
+
+### Notes
+- v3.15.0 (`llm_integration` wrapper) postponed. WIP was stashed
+  (not committed): the WIP adapter was incompatible with the real
+  `LLMOrchestrator.__init__(api_endpoint, api_key)` and
+  `query(agent_id, prompt_data)` API — it used a fabricated
+  `generate(prompt)` interface. Tests passed only because a mock
+  with that wrong interface was used. Will be re-attempted with
+  the real API.
+
+### Verified
+- Tests: 120 passed, 3 skipped
+- Coverage: 100% (138/138)
+
 ## [3.14.2] - 2026-12-22
 
 ### Added
