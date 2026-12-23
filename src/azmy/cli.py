@@ -296,6 +296,110 @@ def _cmd_compile(
     return 0
 
 
+def _load_swarm_bus_secret() -> tuple[bytes | None, str | None]:
+    """Read and validate base64-encoded AZMY_SWARM_BUS_SECRET from environment."""
+    import base64
+    import binascii
+    import os
+
+    raw = os.environ.get("AZMY_SWARM_BUS_SECRET", "").strip()
+    if not raw:
+        return None, "Error: missing AZMY_SWARM_BUS_SECRET environment variable."
+    try:
+        secret = base64.b64decode(raw, validate=True)
+    except (binascii.Error, ValueError):
+        return None, "Error: invalid base64 in AZMY_SWARM_BUS_SECRET."
+    if not secret:
+        return None, "Error: AZMY_SWARM_BUS_SECRET decodes to empty bytes."
+    return secret, None
+
+
+def _cmd_swarm(
+    action: str,
+    goal: str | None = None,
+    bus_module: str = "azmy.backbone_real.multi_agent.bus",
+    as_json: bool = False,
+) -> int:
+    """azmy swarm <status|dispatch> [--goal G] [--bus-module M] [--json]."""
+    import importlib
+    import json
+    import sys
+
+    secret, err = _load_swarm_bus_secret()
+    if err is not None:
+        print(err, file=sys.stderr)
+        return 2
+
+    if action == "dispatch" and not (goal and goal.strip()):
+        print("Error: --goal is required for 'swarm dispatch'.", file=sys.stderr)
+        return 2
+
+    try:
+        mod = importlib.import_module(bus_module)
+    except ModuleNotFoundError:
+        print(
+            f"Error: swarm bus module '{bus_module}' is not available.",
+            file=sys.stderr,
+        )
+        return 1
+
+    bus_cls = (
+        getattr(mod, "MessageBus", None)
+        or getattr(mod, "SwarmBus", None)
+        or getattr(mod, "SecureNegotiationBus", None)
+    )
+    if bus_cls is None:
+        print(
+            f"Error: no supported bus class exposed by '{bus_module}'.",
+            file=sys.stderr,
+        )
+        return 1
+
+    bus = bus_cls()
+
+    if action == "status":
+        payload = {
+            "ok": True,
+            "module": bus_module,
+            "bus_class": type(bus).__name__,
+            "secret_validated": True,
+            "secret_bytes": len(secret),
+        }
+        print(json.dumps(payload) if as_json else f"swarm status: {payload}")
+        return 0
+
+    if action == "dispatch":
+        sender = (
+            getattr(bus, "dispatch", None)
+            or getattr(bus, "publish", None)
+            or getattr(bus, "send", None)
+        )
+        if not callable(sender):
+            print(
+                f"Error: bus from '{bus_module}' does not implement dispatch/publish/send.",
+                file=sys.stderr,
+            )
+            return 1
+        result = sender(goal)
+        ok = (
+            True
+            if result is None
+            else bool(
+                getattr(
+                    result,
+                    "ok",
+                    result.get("ok", True) if isinstance(result, dict) else True,
+                )
+            )
+        )
+        payload = {"ok": ok, "goal": goal, "secret_bytes": len(secret)}
+        print(json.dumps(payload) if as_json else f"swarm dispatch ok={ok}")
+        return 0 if ok else 1
+
+    print(f"Error: unknown swarm action '{action}'.", file=sys.stderr)
+    return 2
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="AZMY Ecosystem CLI",
@@ -346,6 +450,15 @@ def main():
     p_compile.add_argument(
         "--output-dir", default="./compiled_out", help="مجلد الإخراج"
     )
+    p_swarm = sub.add_parser("swarm", help="فحص وإرسال مهام عبر ناقل السرب")
+    p_swarm.add_argument("action", choices=["status", "dispatch"], help="الإجراء")
+    p_swarm.add_argument(
+        "--goal", "--task", dest="goal", default=None, help="نص المهمة"
+    )
+    p_swarm.add_argument(
+        "--bus-module", default="azmy.backbone_real.multi_agent.bus", help="وحدة الناقل"
+    )
+    p_swarm.add_argument("--json", action="store_true", help="إخراج JSON")
     p_orch.add_argument("--goal", required=True)
     p_orch.add_argument(
         "--compiler", default="langgraph", help="من REGISTRY (10 مترجم)"
@@ -372,14 +485,25 @@ def main():
             _cmd_orchestrate(args.goal, args.compiler, args.provider, args.output_dir)
         )
 
-    elif args.cmd == "compile":
-        return _cmd_compile(
-            args.compiler,
-            args.pattern,
-            args.output_dir,
-            contract_json=args.contract_json,
-            source=args.source,
-            name=args.name,
+    if args.cmd == "compile":
+        sys.exit(
+            _cmd_compile(
+                args.compiler,
+                args.pattern,
+                args.output_dir,
+                contract_json=args.contract_json,
+                source=args.source,
+                name=args.name,
+            )
+        )
+    if args.cmd == "swarm":
+        sys.exit(
+            _cmd_swarm(
+                args.action,
+                goal=args.goal,
+                bus_module=args.bus_module,
+                as_json=args.json,
+            )
         )
     # ── 2) legacy flags (v3.15.0) ──
     if args.version:

@@ -354,3 +354,65 @@ def test_compile_missing_backbone_real(monkeypatch, capsys):
     rc = cli._cmd_compile("langgraph", "router", "./out")
     assert rc == 1
     assert "not available" in capsys.readouterr().err
+
+
+def test_swarm_missing_secret(monkeypatch, capsys):
+    from azmy import cli
+
+    monkeypatch.delenv("AZMY_SWARM_BUS_SECRET", raising=False)
+    rc = cli._cmd_swarm("status")
+    assert rc == 2
+    assert "AZMY_SWARM_BUS_SECRET" in capsys.readouterr().err
+
+
+def test_swarm_invalid_base64_secret(monkeypatch, capsys):
+    from azmy import cli
+
+    monkeypatch.setenv("AZMY_SWARM_BUS_SECRET", "not-valid-base64!!!")
+    rc = cli._cmd_swarm("status")
+    assert rc == 2
+    assert "invalid base64" in capsys.readouterr().err
+
+
+def test_swarm_missing_bus_module(monkeypatch, capsys):
+    import base64
+    from azmy import cli
+
+    monkeypatch.setenv(
+        "AZMY_SWARM_BUS_SECRET",
+        base64.b64encode(b"secret-bytes").decode("ascii"),
+    )
+    rc = cli._cmd_swarm("status", bus_module="azmy.backbone_real.missing_bus")
+    assert rc == 1
+    assert "not available" in capsys.readouterr().err
+
+
+def test_swarm_dispatch_uses_message_bus(monkeypatch, capsys):
+    import base64
+    import sys
+    import types
+    from azmy import cli
+
+    raw = b"azmy-swarm-secret-key"
+    monkeypatch.setenv("AZMY_SWARM_BUS_SECRET", base64.b64encode(raw).decode("ascii"))
+    seen = []
+
+    class FakeMessageBus:
+        def dispatch(self, goal):
+            seen.append(("dispatch", goal))
+            return {"ok": True}
+
+    mod = types.ModuleType("azmy.backbone_real.multi_agent.bus")
+    mod.MessageBus = FakeMessageBus
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.multi_agent.bus", mod)
+
+    rc = cli._cmd_swarm(
+        "dispatch",
+        goal="sync-nodes",
+        bus_module="azmy.backbone_real.multi_agent.bus",
+        as_json=True,
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert seen == [("dispatch", "sync-nodes")]
+    assert '"ok": true' in out
