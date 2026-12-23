@@ -1,3 +1,33 @@
+## [3.16.2] — 2026-12-23
+
+### Fixed
+- `black` formatting for `src/azmy/cli.py` + `tests/test_cli.py`.
+- `pyproject.toml` bumped to 3.16.2.
+- Added `FAILURES.md` (v3.16.0, v3.16.1, v3.14.0, v3.13.2).
+
+### Added
+- Unified CLI subcommands (from v3.16.0, now properly formatted):
+  `version`, `capabilities`, `delegate`, `llm query`, `orchestrate`.
+- `tests/test_cli.py` — 14 tests (capsys + monkeypatch).
+
+### Preserved
+- All v3.15.0 legacy flags intact.
+
+### Known debt
+- `azmy.workflow` does not export `SecretsDetector`/`CodeRefiner`.
+- `cli/` remains namespace package (no `__init__.py`).
+- `azmy swarm` / `azmy compile` / PWA deferred to v3.16.3+.
+
+## [3.16.1] — 2026-12-23 — ❌ ORPHANED
+
+See `FAILURES.md`. Tag + release exist on `0b277ba` (broken commit).
+PyPI never updated. Superseded by v3.16.2.
+
+## [3.16.0] — 2026-12-23 — ❌ ORPHANED
+
+See `FAILURES.md`. `black` failed; tag + release created before CI success.
+PyPI never updated. Superseded by v3.16.2.
+
 ## [3.15.0] - 2026-12-22
 
 ### Added

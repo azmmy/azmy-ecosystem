@@ -154,8 +154,10 @@ def _cmd_delegate(goal: str, capabilities: str) -> int:
     deleg = LocalTaskDelegation()
     task = deleg.create_task(description=goal, capabilities=caps)
     result = deleg.delegate(task.task_id)
-    print(f"task_id={result.task_id} agent_id={result.agent_id} "
-          f"ok={result.ok} error={result.error}")
+    print(
+        f"task_id={result.task_id} agent_id={result.agent_id} "
+        f"ok={result.ok} error={result.error}"
+    )
     return 0 if result.ok else 1
 
 
@@ -165,8 +167,10 @@ def _cmd_llm_query(endpoint: str, task: str, api_key: str) -> int:
 
     key = api_key or os.environ.get("AZMY_LLM_API_KEY", "")
     if not key:
-        print("ERROR: missing API key (use --api-key or AZMY_LLM_API_KEY)",
-              file=sys.stderr)
+        print(
+            "ERROR: missing API key (use --api-key or AZMY_LLM_API_KEY)",
+            file=sys.stderr,
+        )
         return 2
     adapter = LLMIntegrationAdapter(api_endpoint=endpoint, api_key=key)
     resp = adapter.query(LLMRequest(task_description=task))
@@ -177,21 +181,25 @@ def _cmd_llm_query(endpoint: str, task: str, api_key: str) -> int:
     return 1
 
 
-def _cmd_orchestrate(goal: str, compiler: str, provider: str,
-                     output_dir) -> int:
+def _cmd_orchestrate(goal: str, compiler: str, provider: str, output_dir) -> int:
     """azmy orchestrate --goal X [--compiler C] [--provider P] [--output-dir D]."""
     from azmy.backbone_real.compilers import REGISTRY
     from azmy.orchestrator import Orchestrator
 
     if compiler not in REGISTRY:
-        print(f"ERROR: unknown compiler '{compiler}'. "
-              f"Available: {sorted(REGISTRY.keys())}", file=sys.stderr)
+        print(
+            f"ERROR: unknown compiler '{compiler}'. "
+            f"Available: {sorted(REGISTRY.keys())}",
+            file=sys.stderr,
+        )
         return 2
     api_key = os.environ.get("AZMY_ORCH_API_KEY") or os.environ.get("AZMY_LLM_API_KEY")
     orch = Orchestrator(provider=provider, api_key=api_key)
     result = orch.process(goal=goal, compiler=compiler, output_dir=output_dir)
-    print(f"success={result.success} compiler={result.compiler_used} "
-          f"latency_ms={result.latency_ms} agents={result.agents}")
+    print(
+        f"success={result.success} compiler={result.compiler_used} "
+        f"latency_ms={result.latency_ms} agents={result.agents}"
+    )
     if result.output:
         print(result.output)
     return 0 if result.success else 1
@@ -206,12 +214,15 @@ def main():
     # ── legacy flags (v3.15.0) — تبقى للتوافق ──
     parser.add_argument("--version", "-v", action="store_true", help="عرض الإصدار")
     parser.add_argument("--test", "-t", action="store_true", help="اختبار سريع")
-    parser.add_argument("--status", "-s", action="store_true",
-                        help="حالة التكامل الكاملة")
-    parser.add_argument("--bridge-status", action="store_true",
-                        help="فحص حالة جسر backbone")
-    parser.add_argument("--json", action="store_true",
-                        help="إخراج JSON مع --bridge-status")
+    parser.add_argument(
+        "--status", "-s", action="store_true", help="حالة التكامل الكاملة"
+    )
+    parser.add_argument(
+        "--bridge-status", action="store_true", help="فحص حالة جسر backbone"
+    )
+    parser.add_argument(
+        "--json", action="store_true", help="إخراج JSON مع --bridge-status"
+    )
 
     # ── subcommands (v3.16.0) ──
     sub = parser.add_subparsers(dest="cmd", metavar="COMMAND")
@@ -221,21 +232,22 @@ def main():
 
     p_del = sub.add_parser("delegate", help="فوّض مهمة عبر LocalTaskDelegation")
     p_del.add_argument("--goal", required=True, help="وصف المهمة")
-    p_del.add_argument("--capabilities", default="",
-                       help="قدرات مطلوبة، مفصولة بفواصل")
+    p_del.add_argument("--capabilities", default="", help="قدرات مطلوبة، مفصولة بفواصل")
 
     p_llm = sub.add_parser("llm", help="أوامر LLM")
     llm_sub = p_llm.add_subparsers(dest="llm_cmd", metavar="LLM_COMMAND")
     p_llm_q = llm_sub.add_parser("query", help="استعلام LLM")
     p_llm_q.add_argument("--endpoint", required=True)
     p_llm_q.add_argument("--task", required=True)
-    p_llm_q.add_argument("--api-key", default="",
-                         help="أو استخدم AZMY_LLM_API_KEY (أكثر أماناً)")
+    p_llm_q.add_argument(
+        "--api-key", default="", help="أو استخدم AZMY_LLM_API_KEY (أكثر أماناً)"
+    )
 
     p_orch = sub.add_parser("orchestrate", help="نفّذ خط عمل عبر Orchestrator")
     p_orch.add_argument("--goal", required=True)
-    p_orch.add_argument("--compiler", default="langgraph",
-                        help="من REGISTRY (10 مترجم)")
+    p_orch.add_argument(
+        "--compiler", default="langgraph", help="من REGISTRY (10 مترجم)"
+    )
     p_orch.add_argument("--provider", default="gemini")
     p_orch.add_argument("--output-dir", default=None)
 
@@ -254,8 +266,9 @@ def main():
         p_llm.print_help()
         sys.exit(2)
     if args.cmd == "orchestrate":
-        sys.exit(_cmd_orchestrate(args.goal, args.compiler, args.provider,
-                                   args.output_dir))
+        sys.exit(
+            _cmd_orchestrate(args.goal, args.compiler, args.provider, args.output_dir)
+        )
 
     # ── 2) legacy flags (v3.15.0) ──
     if args.version:
@@ -271,6 +284,7 @@ def main():
     if args.test:
         print("🧪 جاري تشغيل اختبار سريع...")
         from azmy.adapters.content_creator import VideoScriptStudioAgent
+
         agent = VideoScriptStudioAgent()
         result = agent.process(topic="اختبار CLI", duration="30s")
         print(f"✅ نجح الاختبار: {result.metadata['topic']}")
