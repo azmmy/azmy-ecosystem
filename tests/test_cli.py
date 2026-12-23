@@ -599,3 +599,30 @@ def test_swarm_dispatch_result_rejected_returns_1(monkeypatch, capsys):
     captured = capsys.readouterr()
     assert rc == 1
     assert "result rejected by bus" in captured.err
+
+
+def test_swarm_secret_file_missing_or_oversized_returns_2(tmp_path, capsys):
+    from azmy import cli
+
+    missing_file = tmp_path / "missing.b64"
+    rc_missing = cli._cmd_swarm(
+        "status",
+        bus_module="azmy.backbone_real.multi_agent.bus",
+        secret_file=str(missing_file),
+        as_json=True,
+    )
+    err_missing = capsys.readouterr().err
+    assert rc_missing == 2
+    assert "does not exist or is not a regular file" in err_missing
+
+    oversized_file = tmp_path / "oversized.b64"
+    oversized_file.write_bytes(b"A" * 4097)
+    rc_oversized = cli._cmd_swarm(
+        "status",
+        bus_module="azmy.backbone_real.multi_agent.bus",
+        secret_file=str(oversized_file),
+        as_json=True,
+    )
+    err_oversized = capsys.readouterr().err
+    assert rc_oversized == 2
+    assert "size is out of bounds" in err_oversized
