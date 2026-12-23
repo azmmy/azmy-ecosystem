@@ -626,3 +626,19 @@ def test_swarm_secret_file_missing_or_oversized_returns_2(tmp_path, capsys):
     err_oversized = capsys.readouterr().err
     assert rc_oversized == 2
     assert "size is out of bounds" in err_oversized
+
+
+def test_swarm_secret_file_invalid_base64_returns_2(tmp_path, capsys):
+    from azmy import cli
+
+    invalid_file = tmp_path / "invalid.b64"
+    invalid_file.write_text("not-valid-base64!!!", encoding="utf-8")
+    rc = cli._cmd_swarm(
+        "status",
+        bus_module="azmy.backbone_real.multi_agent.bus",
+        secret_file=str(invalid_file),
+        as_json=True,
+    )
+    err = capsys.readouterr().err
+    assert rc == 2
+    assert "invalid base64" in err
