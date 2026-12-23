@@ -1,0 +1,202 @@
+"""اختبارات CLI الموحّد (v3.16.0) — argparse subparsers + legacy flags."""
+
+import json
+import sys
+
+import pytest
+
+from azmy import __version__
+from azmy import cli
+
+
+def _run(monkeypatch, *argv):
+    monkeypatch.setattr(sys, "argv", ["azmy", *argv])
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    return exc.value.code
+
+
+# ── legacy flags ──
+
+def test_legacy_version_flag(monkeypatch, capsys):
+    assert _run(monkeypatch, "--version") == 0
+    out = capsys.readouterr().out
+    assert __version__ in out
+    assert "Backbone linked:" in out
+
+
+def test_legacy_bridge_status_json(monkeypatch, capsys):
+    assert _run(monkeypatch, "--bridge-status", "--json") == 0
+    data = json.loads(capsys.readouterr().out)
+    assert "available" in data and "mode" in data
+
+
+# ── subcommand: version ──
+
+def test_version_subcommand(monkeypatch, capsys):
+    assert _run(monkeypatch, "version") == 0
+    assert __version__ in capsys.readouterr().out
+
+
+# ── subcommand: capabilities ──
+
+def test_capabilities_subcommand(monkeypatch, capsys):
+    assert _run(monkeypatch, "capabilities") == 0
+    data = json.loads(capsys.readouterr().out)
+    assert "found" in data and "modules" in data and "wrapped_modules" in data
+
+
+def test_capabilities_subcommand_with_mock(monkeypatch, capsys):
+    from dataclasses import dataclass, field
+    from azmy.bridge import capabilities as capmod
+
+    @dataclass
+    class _StubCaps:
+        found: bool = False
+        modules: list = field(default_factory=list)
+
+    monkeypatch.setattr(capmod, "detect_capabilities", lambda: _StubCaps())
+    assert _run(monkeypatch, "capabilities") == 0
+    assert json.loads(capsys.readouterr().out) == {"found": False, "modules": []}
+
+
+# ── subcommand: delegate ──
+
+def test_delegate_subcommand_mocked(monkeypatch, capsys):
+    from azmy.delegation import DelegationResult, DelegationTask
+
+    class _StubDeleg:
+        def create_task(self, description, capabilities):
+            return DelegationTask(
+                task_id="t-1", description=description,
+                required_capabilities=tuple(capabilities),
+            )
+
+        def delegate(self, task_id):
+            return DelegationResult(task_id=task_id, agent_id="agent-x",
+                                     ok=True, error=None)
+
+    monkeypatch.setattr("azmy.delegation.LocalTaskDelegation", _StubDeleg)
+    code = _run(monkeypatch, "delegate", "--goal", "test",
+                "--capabilities", "a,b")
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "task_id=t-1" in out and "agent_id=agent-x" in out and "ok=True" in out
+
+
+def test_delegate_subcommand_failure(monkeypatch, capsys):
+    from azmy.delegation import DelegationResult, DelegationTask
+
+    class _StubDeleg:
+        def create_task(self, description, capabilities):
+            return DelegationTask(task_id="t-2", description=description,
+                                   required_capabilities=tuple(capabilities))
+
+        def delegate(self, task_id):
+            return DelegationResult(task_id=task_id, agent_id=None,
+                                     ok=False, error="no capable agent")
+
+    monkeypatch.setattr("azmy.delegation.LocalTaskDelegation", _StubDeleg)
+    assert _run(monkeypatch, "delegate", "--goal", "x") == 1
+    out = capsys.readouterr().out
+    assert "ok=False" in out and "no capable agent" in out
+
+
+# ── subcommand: llm query ──
+
+def test_llm_query_missing_key(monkeypatch, capsys):
+    monkeypatch.delenv("AZMY_LLM_API_KEY", raising=False)
+    code = _run(monkeypatch, "llm", "query",
+                "--endpoint", "https://example.invalid", "--task", "hi")
+    assert code == 2
+    assert "missing API key" in capsys.readouterr().err
+
+
+def test_llm_query_success(monkeypatch, capsys):
+    from azmy.llm_integration import LLMResponse
+
+    class _StubAdapter:
+        def __init__(self, api_endpoint, api_key, max_requests_per_minute=10):
+            pass
+
+        def query(self, request):
+            return LLMResponse(ok=True, text="hello", error=None)
+
+    monkeypatch.setattr("azmy.llm_integration.LLMIntegrationAdapter", _StubAdapter)
+    code = _run(monkeypatch, "llm", "query",
+                "--endpoint", "https://x.invalid", "--task", "greet",
+                "--api-key", "test-key")
+    assert code == 0
+    assert capsys.readouterr().out.strip() == "hello"
+
+
+def test_llm_query_failure(monkeypatch, capsys):
+    from azmy.llm_integration import LLMResponse
+
+    class _StubAdapter:
+        def __init__(self, api_endpoint, api_key, max_requests_per_minute=10):
+            pass
+
+        def query(self, request):
+            return LLMResponse(ok=False, text=None, error="rate limited")
+
+    monkeypatch.setattr("azmy.llm_integration.LLMIntegrationAdapter", _StubAdapter)
+    code = _run(monkeypatch, "llm", "query",
+                "--endpoint", "https://x.invalid", "--task", "t",
+                "--api-key", "k")
+    assert code == 1
+    assert "rate limited" in capsys.readouterr().err
+
+
+def test_llm_bare_prints_help(monkeypatch, capsys):
+    assert _run(monkeypatch, "llm") == 2
+    assert "query" in capsys.readouterr().out
+
+
+# ── subcommand: orchestrate ──
+
+def test_orchestrate_unknown_compiler(monkeypatch, capsys):
+    code = _run(monkeypatch, "orchestrate", "--goal", "x", "--compiler", "nope")
+    assert code == 2
+    err = capsys.readouterr().err
+    assert "unknown compiler" in err and "langgraph" in err
+
+
+def test_orchestrate_success(monkeypatch, capsys):
+    from azmy.orchestrator.orchestrator import OrchestratorResult
+
+    class _StubOrch:
+        def __init__(self, provider="gemini", api_key=None,
+                     workflow_adapter=None, kernels_adapter=None):
+            pass
+
+        def process(self, goal, compiler="langgraph", output_dir=None, **kwargs):
+            return OrchestratorResult(
+                success=True, output="result-text", latency_ms=42,
+                agents=["agent-a", "agent-b"], compiler_used=compiler,
+            )
+
+    monkeypatch.setattr("azmy.orchestrator.Orchestrator", _StubOrch)
+    code = _run(monkeypatch, "orchestrate", "--goal", "build",
+                "--compiler", "crewai")
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "success=True" in out and "compiler=crewai" in out and "result-text" in out
+
+
+def test_orchestrate_failure(monkeypatch, capsys):
+    from azmy.orchestrator.orchestrator import OrchestratorResult
+
+    class _StubOrch:
+        def __init__(self, *a, **kw):
+            pass
+
+        def process(self, goal, compiler="langgraph", output_dir=None, **kwargs):
+            return OrchestratorResult(
+                success=False, output=None, latency_ms=5, agents=[],
+                compiler_used=compiler, validation_report={"err": "bad"},
+            )
+
+    monkeypatch.setattr("azmy.orchestrator.Orchestrator", _StubOrch)
+    assert _run(monkeypatch, "orchestrate", "--goal", "x") == 1
+    assert "success=False" in capsys.readouterr().out
