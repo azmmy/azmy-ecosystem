@@ -1,3 +1,10 @@
+## [3.16.5] - 2026-12-24 - PWA verified on Android Chrome
+
+### Verified (Rule 2)
+- PWA installability confirmed on real Android Chrome (127.0.0.1:5000)
+- Service Worker active (scope /), installed, standalone launch confirmed
+- Note: pyproject bumped to 3.16.5 in 2477da3; CHANGELOG entry added in follow-up
+
 ## [3.16.4] - 2026-12-23 - PWA installable (azmy-web/)
 
 ### Added

@@ -209,6 +209,93 @@ def _cmd_orchestrate(goal: str, compiler: str, provider: str, output_dir) -> int
     return 0 if result.success else 1
 
 
+def _cmd_compile(
+    compiler_name: str,
+    pattern: str,
+    output_dir: str,
+    contract_json: str | None = None,
+    source: str | None = None,
+    name: str = "azmy_compile",
+) -> int:
+    """azmy compile --compiler C [--pattern P] [--contract-json F | --source S] [--output-dir D]."""
+    import json
+    import sys
+    from pathlib import Path as _Path
+
+    try:
+        from azmy.backbone_real.compilers import REGISTRY
+    except ModuleNotFoundError:
+        print(
+            "Error: azmy.backbone_real.compilers is not available in this environment.",
+            file=sys.stderr,
+        )
+        return 1
+
+    if compiler_name not in REGISTRY:
+        available = ", ".join(sorted(REGISTRY.keys()))
+        print(
+            f"Error: unknown compiler '{compiler_name}'. Available: {available}",
+            file=sys.stderr,
+        )
+        return 2
+
+    compiler_obj = REGISTRY[compiler_name]
+    supported = tuple(getattr(compiler_obj, "supported_patterns", ()) or ())
+    if not supported:
+        print(
+            f"Error: compiler '{compiler_name}' declares no supported_patterns.",
+            file=sys.stderr,
+        )
+        return 2
+
+    contract: dict
+    if contract_json:
+        raw = json.loads(_Path(contract_json).read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            print("Error: --contract-json must contain a JSON object.", file=sys.stderr)
+            return 2
+        contract = dict(raw)
+        meta = dict(contract.get("project_metadata") or {})
+        meta.setdefault("name", name)
+        if pattern:
+            meta["selected_pattern"] = pattern
+        meta.setdefault("selected_pattern", supported[0])
+        contract["project_metadata"] = meta
+    else:
+        selected_pattern = pattern or supported[0]
+        contract = {
+            "project_metadata": {
+                "name": name,
+                "selected_pattern": selected_pattern,
+                "description": source or "",
+            }
+        }
+
+    effective_pattern = (contract.get("project_metadata") or {}).get("selected_pattern")
+    if effective_pattern not in supported:
+        print(
+            f"Error: compiler '{compiler_name}' does not support pattern "
+            f"'{effective_pattern}'. Supported: {', '.join(supported)}",
+            file=sys.stderr,
+        )
+        return 2
+
+    out_path = _Path(output_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+    try:
+        generated = compiler_obj.compile(contract, str(out_path))
+    except Exception as exc:
+        print(f"Error: compile failed: {exc}", file=sys.stderr)
+        return 1
+
+    if isinstance(generated, (list, tuple)):
+        for item in generated:
+            print(item)
+    elif generated is not None:
+        print(generated)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="AZMY Ecosystem CLI",
@@ -248,6 +335,17 @@ def main():
     )
 
     p_orch = sub.add_parser("orchestrate", help="نفّذ خط عمل عبر Orchestrator")
+    p_compile = sub.add_parser("compile", help="جمّع عقداً عبر أحد مجمّعات Backbone")
+    p_compile.add_argument("--compiler", required=True, help="اسم المجمّع في REGISTRY")
+    p_compile.add_argument("--pattern", default="", help="نمط التجميع المطلوب")
+    p_compile.add_argument("--contract-json", default=None, help="مسار ملف عقد JSON")
+    p_compile.add_argument("--source", default=None, help="وصف أو مصدر مختصر للعقد")
+    p_compile.add_argument(
+        "--name", default="azmy_compile", help="اسم المشروع في العقد"
+    )
+    p_compile.add_argument(
+        "--output-dir", default="./compiled_out", help="مجلد الإخراج"
+    )
     p_orch.add_argument("--goal", required=True)
     p_orch.add_argument(
         "--compiler", default="langgraph", help="من REGISTRY (10 مترجم)"
@@ -274,6 +372,15 @@ def main():
             _cmd_orchestrate(args.goal, args.compiler, args.provider, args.output_dir)
         )
 
+    elif args.cmd == "compile":
+        return _cmd_compile(
+            args.compiler,
+            args.pattern,
+            args.output_dir,
+            contract_json=args.contract_json,
+            source=args.source,
+            name=args.name,
+        )
     # ── 2) legacy flags (v3.15.0) ──
     if args.version:
         print(f"🚀 AZMY Ecosystem v{__version__}")

@@ -257,3 +257,100 @@ def test_orchestrate_failure(monkeypatch, capsys):
     monkeypatch.setattr("azmy.orchestrator.Orchestrator", _StubOrch)
     assert _run(monkeypatch, "orchestrate", "--goal", "x") == 1
     assert "success=False" in capsys.readouterr().out
+
+
+def test_compile_unknown_compiler(monkeypatch, capsys):
+    import sys
+    import types
+    from azmy import cli
+
+    pkg = types.ModuleType("azmy.backbone_real")
+    comp_mod = types.ModuleType("azmy.backbone_real.compilers")
+
+    class Dummy:
+        supported_patterns = ("router",)
+
+        def compile(self, contract, output_dir):
+            return [f"{output_dir}/out.py"]
+
+    comp_mod.REGISTRY = {"langgraph": Dummy()}
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real", pkg)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.compilers", comp_mod)
+
+    rc = cli._cmd_compile("unknown", "router", "./out")
+    err = capsys.readouterr().err
+    assert rc == 2
+    assert "unknown compiler" in err
+
+
+def test_compile_empty_supported_patterns(monkeypatch, capsys):
+    import sys
+    import types
+    from azmy import cli
+
+    pkg = types.ModuleType("azmy.backbone_real")
+    comp_mod = types.ModuleType("azmy.backbone_real.compilers")
+
+    class EmptyComp:
+        supported_patterns = ()
+
+        def compile(self, contract, output_dir):
+            raise AssertionError("should not compile")
+
+    comp_mod.REGISTRY = {"crewai": EmptyComp()}
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real", pkg)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.compilers", comp_mod)
+
+    rc = cli._cmd_compile("crewai", "router", "./out")
+    assert rc == 2
+
+
+def test_compile_calls_positional_two_args(monkeypatch, tmp_path, capsys):
+    import sys
+    import types
+    from azmy import cli
+
+    calls = []
+    pkg = types.ModuleType("azmy.backbone_real")
+    comp_mod = types.ModuleType("azmy.backbone_real.compilers")
+
+    class FakeComp:
+        supported_patterns = ("router", "sequential")
+
+        def compile(self, contract, output_dir):
+            calls.append((contract, output_dir))
+            return [f"{output_dir}/generated_graph.py"]
+
+    comp_mod.REGISTRY = {"langgraph": FakeComp()}
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real", pkg)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.compilers", comp_mod)
+
+    out_dir = tmp_path / "gen"
+    rc = cli._cmd_compile(
+        "langgraph", "router", str(out_dir), source="demo", name="proj"
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert len(calls) == 1
+    contract, passed_dir = calls[0]
+    assert passed_dir == str(out_dir)
+    assert contract["project_metadata"]["name"] == "proj"
+    assert contract["project_metadata"]["selected_pattern"] == "router"
+    assert "generated_graph.py" in out
+
+
+def test_compile_missing_backbone_real(monkeypatch, capsys):
+    import builtins
+    from azmy import cli
+
+    real_import = builtins.__import__
+
+    def fake_import(name, *args, **kwargs):
+        if name == "azmy.backbone_real.compilers":
+            raise ModuleNotFoundError(name)
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    rc = cli._cmd_compile("langgraph", "router", "./out")
+    assert rc == 1
+    assert "not available" in capsys.readouterr().err
