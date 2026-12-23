@@ -30,7 +30,7 @@ jobs:
         run: pip install pytest pytest-cov black
 
       - name: Check formatting
-        run: black --check src/azmy tests
+        run: black --check src/azmy tests azmy-web tests/web
 
       - name: Run test suite
         run: pytest tests/ -q --cov=azmy.bridge --cov-report=term-missing --cov-fail-under=100

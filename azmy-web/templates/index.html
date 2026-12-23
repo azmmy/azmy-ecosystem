@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="description" content="AZMY Ecosystem — منظومة ذكاء اصطناعي عربي سيادي">
+  <title>AZMY Ecosystem</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0e1116; color: #e8eaed;
+      line-height: 1.5; max-width: 860px; margin-inline: auto;
+    }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    h1 { font-size: 1.5rem; margin: 0; }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 12px;
+      background: #1d232d; font-size: .78rem;
+    }
+    .pill.ok   { background: #16321f; color: #6dd58c; }
+    .pill.fail { background: #321616; color: #f28b82; }
+    button {
+      background: #1d232d; color: inherit; border: 1px solid #2a3240;
+      padding: 8px 16px; border-radius: 8px; font: inherit; cursor: pointer;
+    }
+    button:hover { background: #242c38; }
+    pre {
+      background: #131720; padding: 14px; border-radius: 8px;
+      overflow-x: auto; font-size: .82rem; line-height: 1.4;
+      border: 1px solid #1e2530;
+    }
+    .row { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 AZMY Ecosystem</h1>
+    <span class="pill" id="status">…</span>
+  </header>
+
+  <div class="row">
+    <button id="reload">↻ تحديث</button>
+    <span class="pill" id="sw-status">service worker: …</span>
+  </div>
+
+  <pre id="stats">جارٍ تحميل stats…</pre>
+
+  <script>
+    async function loadStats() {
+      const st = document.getElementById("status");
+      const out = document.getElementById("stats");
+      try {
+        const r = await fetch("/api/stats", { cache: "no-store" });
+        const j = await r.json();
+        if (j.ok) {
+          st.textContent = "متصل بـ Backbone";
+          st.className = "pill ok";
+          out.textContent = JSON.stringify(j.data, null, 2);
+        } else {
+          st.textContent = "بلا Backbone";
+          st.className = "pill fail";
+          out.textContent = j.error || JSON.stringify(j, null, 2);
+        }
+      } catch (e) {
+        st.textContent = "خطأ شبكة";
+        st.className = "pill fail";
+        out.textContent = String(e);
+      }
+    }
+
+    document.getElementById("reload").onclick = loadStats;
+    loadStats();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js", { scope: "/" })
+        .then((reg) => {
+          document.getElementById("sw-status").textContent =
+            "service worker: " + (reg.active ? "active" : "registered");
+        })
+        .catch((e) => {
+          document.getElementById("sw-status").textContent =
+            "service worker: FAILED (" + e.message + ")";
+        });
+    } else {
+      document.getElementById("sw-status").textContent =
+        "service worker: غير مدعوم";
+    }
+  </script>
+</body>
+</html>

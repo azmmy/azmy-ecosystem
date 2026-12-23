@@ -1,3 +1,31 @@
+## [3.16.4] - 2026-12-23 - PWA installable (azmy-web/)
+
+### Added
+- `azmy-web/` - Flask 3.1.3 PWA server, standalone from src/azmy (no backbone import)
+  - GET `/` - Arabic RTL shell (index.html)
+  - GET `/api/stats` - serves docs/backbone_stats.json (503 if missing)
+  - GET `/manifest.json` - installability manifest (display: standalone, 192+512 icons)
+  - GET `/sw.js` - service worker with fetch handler (Chrome installability gate)
+    - Service-Worker-Allowed: /, Cache-Control: no-cache
+  - GET `/static/icons/*` - 192x192 and 512x512 PNG icons
+- `tests/web/test_web.py` - 7 Flask test_client tests
+  - index HTML has manifest link + AZMY text
+  - api/stats returns ok+data or 503 if stats file missing
+  - manifest has required PWA keys + 192+512 icons
+  - sw.js has fetch handler (installability critical)
+  - sw.js has Service-Worker-Allowed + Cache-Control headers
+  - icons serve with image/png
+
+### Changed
+- `pyproject.toml`: version 3.16.3 -> 3.16.4
+- `.github/workflows/ci.yml`: black scope extended to `azmy-web tests/web`
+- `.github/workflows/release.yml`: black scope extended to `azmy-web tests/web`
+
+### Not verified (Rule 2)
+- PWA installability on real Android Chrome - PENDING manual test
+  - Requires: HTTPS or localhost, Chrome 90+, "Add to Home Screen" prompt
+  - This CHANGELOG does NOT claim "installable" until manual device test is done
+
 ## [3.16.3] — 2026-12-23
 
 ### Fixed
