@@ -416,3 +416,49 @@ def test_swarm_dispatch_uses_message_bus(monkeypatch, capsys):
     assert rc == 0
     assert seen == [("dispatch", "sync-nodes")]
     assert '"ok": true' in out
+
+
+def test_swarm_secret_file_and_max_bytes(tmp_path, capsys):
+    import base64
+    import sys
+    import types
+    from azmy import cli
+
+    secret_file = tmp_path / "bus.b64"
+    secret_file.write_text(
+        base64.b64encode(b"file-secret").decode("ascii"), encoding="utf-8"
+    )
+    seen = []
+
+    class FakeBus:
+        def __init__(self, max_bytes=65536):
+            self.max_bytes = max_bytes
+            self.sanitizer = None
+
+        def dispatch(self, goal):
+            seen.append(goal)
+            return {"ok": True}
+
+    mod = types.ModuleType("azmy.backbone_real.multi_agent.bus")
+    mod.MessageBus = FakeBus
+    old = sys.modules.get("azmy.backbone_real.multi_agent.bus")
+    sys.modules["azmy.backbone_real.multi_agent.bus"] = mod
+    try:
+        rc = cli._cmd_swarm(
+            "dispatch",
+            goal="ping",
+            bus_module="azmy.backbone_real.multi_agent.bus",
+            secret_file=str(secret_file),
+            max_bytes=128,
+            as_json=True,
+        )
+    finally:
+        if old is None:
+            sys.modules.pop("azmy.backbone_real.multi_agent.bus", None)
+        else:
+            sys.modules["azmy.backbone_real.multi_agent.bus"] = old
+
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert seen == ["ping"]
+    assert '"ok": true' in out

@@ -296,28 +296,56 @@ def _cmd_compile(
     return 0
 
 
-def _load_swarm_bus_secret() -> tuple[bytes | None, str | None]:
-    """Read and validate base64-encoded AZMY_SWARM_BUS_SECRET from environment."""
+MAX_SWARM_SECRET_FILE_BYTES = 4096
+
+
+def _load_swarm_bus_secret(
+    secret_file: str | None = None,
+) -> tuple[bytes | None, str | None, str]:
+    """Read and validate base64-encoded swarm secret from file or environment."""
     import base64
     import binascii
     import os
+    from pathlib import Path
 
-    raw = os.environ.get("AZMY_SWARM_BUS_SECRET", "").strip()
+    if secret_file:
+        secret_path = Path(secret_file)
+        if not secret_path.is_file():
+            return (
+                None,
+                "Error: bus secret file does not exist or is not a regular file.",
+                "file",
+            )
+        size = secret_path.stat().st_size
+        if size == 0 or size > MAX_SWARM_SECRET_FILE_BYTES:
+            return None, "Error: bus secret file size is out of bounds.", "file"
+        raw = secret_path.read_text(encoding="utf-8").strip()
+        source = "file"
+    else:
+        raw = os.environ.get("AZMY_SWARM_BUS_SECRET", "").strip()
+        source = "env"
+
     if not raw:
-        return None, "Error: missing AZMY_SWARM_BUS_SECRET environment variable."
+        return (
+            None,
+            "Error: missing AZMY_SWARM_BUS_SECRET environment variable.",
+            source,
+        )
     try:
         secret = base64.b64decode(raw, validate=True)
     except (binascii.Error, ValueError):
-        return None, "Error: invalid base64 in AZMY_SWARM_BUS_SECRET."
+        return None, "Error: invalid base64 in AZMY_SWARM_BUS_SECRET.", source
     if not secret:
-        return None, "Error: AZMY_SWARM_BUS_SECRET decodes to empty bytes."
-    return secret, None
+        return None, "Error: AZMY_SWARM_BUS_SECRET decodes to empty bytes.", source
+    return secret, None, source
 
 
 def _cmd_swarm(
     action: str,
     goal: str | None = None,
     bus_module: str = "azmy.backbone_real.multi_agent.bus",
+    secret_file: str | None = None,
+    max_bytes: int | None = None,
     as_json: bool = False,
 ) -> int:
     """azmy swarm <status|dispatch> [--goal G] [--bus-module M] [--json]."""
@@ -325,7 +353,7 @@ def _cmd_swarm(
     import json
     import sys
 
-    secret, err = _load_swarm_bus_secret()
+    secret, err, secret_source = _load_swarm_bus_secret(secret_file=secret_file)
     if err is not None:
         print(err, file=sys.stderr)
         return 2
@@ -355,7 +383,17 @@ def _cmd_swarm(
         )
         return 1
 
-    bus = bus_cls()
+    if max_bytes is not None:
+        try:
+            bus = bus_cls(max_bytes=max_bytes)
+        except TypeError:
+            bus = bus_cls()
+    else:
+        bus = bus_cls()
+
+    too_large_exc = getattr(mod, "MessageTooLarge", None)
+    rejected_exc = getattr(mod, "ResultRejected", None)
+    bus_max_bytes = getattr(bus, "max_bytes", max_bytes)
 
     if action == "status":
         payload = {
@@ -363,7 +401,10 @@ def _cmd_swarm(
             "module": bus_module,
             "bus_class": type(bus).__name__,
             "secret_validated": True,
+            "secret_source": secret_source,
             "secret_bytes": len(secret),
+            "max_bytes": bus_max_bytes,
+            "has_sanitizer": getattr(bus, "sanitizer", None) is not None,
         }
         print(json.dumps(payload) if as_json else f"swarm status: {payload}")
         return 0
@@ -380,7 +421,19 @@ def _cmd_swarm(
                 file=sys.stderr,
             )
             return 1
-        result = sender(goal)
+        if bus_max_bytes is not None and len(goal.encode("utf-8")) > int(bus_max_bytes):
+            print("Error: dispatch payload exceeds bus max_bytes.", file=sys.stderr)
+            return 2
+        try:
+            result = sender(goal)
+        except Exception as exc:
+            if too_large_exc and isinstance(exc, too_large_exc):
+                print(f"Error: message too large: {exc}", file=sys.stderr)
+                return 2
+            if rejected_exc and isinstance(exc, rejected_exc):
+                print(f"Error: result rejected by bus: {exc}", file=sys.stderr)
+                return 1
+            raise
         ok = (
             True
             if result is None
@@ -458,6 +511,10 @@ def main():
     p_swarm.add_argument(
         "--bus-module", default="azmy.backbone_real.multi_agent.bus", help="وحدة الناقل"
     )
+    p_swarm.add_argument("--bus-secret-file", default=None, help="مسار ملف سر base64")
+    p_swarm.add_argument(
+        "--max-bytes", type=int, default=None, help="الحد الأقصى لحجم الرسالة بالبايت"
+    )
     p_swarm.add_argument("--json", action="store_true", help="إخراج JSON")
     p_orch.add_argument("--goal", required=True)
     p_orch.add_argument(
@@ -502,6 +559,8 @@ def main():
                 args.action,
                 goal=args.goal,
                 bus_module=args.bus_module,
+                secret_file=args.bus_secret_file,
+                max_bytes=args.max_bytes,
                 as_json=args.json,
             )
         )
