@@ -507,3 +507,95 @@ def test_swarm_dispatch_exceeds_max_bytes_returns_2(monkeypatch, capsys):
     assert rc == 2
     assert seen == []
     assert "exceeds bus max_bytes" in captured.err
+
+
+def test_swarm_dispatch_message_too_large_returns_2(monkeypatch, capsys):
+    import base64
+    import sys
+    import types
+    from azmy import cli
+
+    monkeypatch.setenv(
+        "AZMY_SWARM_BUS_SECRET",
+        base64.b64encode(b"env-secret").decode("ascii"),
+    )
+
+    class MessageTooLarge(Exception):
+        pass
+
+    class FakeBus:
+        def __init__(self, max_bytes=65536):
+            self.max_bytes = max_bytes
+            self.sanitizer = None
+
+        def dispatch(self, goal):
+            raise MessageTooLarge(f"oversized goal: {goal}")
+
+    mod = types.ModuleType("azmy.backbone_real.multi_agent.bus")
+    mod.MessageBus = FakeBus
+    mod.MessageTooLarge = MessageTooLarge
+    old = sys.modules.get("azmy.backbone_real.multi_agent.bus")
+    sys.modules["azmy.backbone_real.multi_agent.bus"] = mod
+    try:
+        rc = cli._cmd_swarm(
+            "dispatch",
+            goal="compact-goal",
+            bus_module="azmy.backbone_real.multi_agent.bus",
+            max_bytes=1024,
+            as_json=True,
+        )
+    finally:
+        if old is None:
+            sys.modules.pop("azmy.backbone_real.multi_agent.bus", None)
+        else:
+            sys.modules["azmy.backbone_real.multi_agent.bus"] = old
+
+    captured = capsys.readouterr()
+    assert rc == 2
+    assert "message too large" in captured.err
+
+
+def test_swarm_dispatch_result_rejected_returns_1(monkeypatch, capsys):
+    import base64
+    import sys
+    import types
+    from azmy import cli
+
+    monkeypatch.setenv(
+        "AZMY_SWARM_BUS_SECRET",
+        base64.b64encode(b"env-secret").decode("ascii"),
+    )
+
+    class ResultRejected(Exception):
+        pass
+
+    class FakeBus:
+        def __init__(self, max_bytes=65536):
+            self.max_bytes = max_bytes
+            self.sanitizer = None
+
+        def dispatch(self, goal):
+            raise ResultRejected(f"rejected goal: {goal}")
+
+    mod = types.ModuleType("azmy.backbone_real.multi_agent.bus")
+    mod.MessageBus = FakeBus
+    mod.ResultRejected = ResultRejected
+    old = sys.modules.get("azmy.backbone_real.multi_agent.bus")
+    sys.modules["azmy.backbone_real.multi_agent.bus"] = mod
+    try:
+        rc = cli._cmd_swarm(
+            "dispatch",
+            goal="compact-goal",
+            bus_module="azmy.backbone_real.multi_agent.bus",
+            max_bytes=1024,
+            as_json=True,
+        )
+    finally:
+        if old is None:
+            sys.modules.pop("azmy.backbone_real.multi_agent.bus", None)
+        else:
+            sys.modules["azmy.backbone_real.multi_agent.bus"] = old
+
+    captured = capsys.readouterr()
+    assert rc == 1
+    assert "result rejected by bus" in captured.err
