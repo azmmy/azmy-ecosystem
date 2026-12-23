@@ -190,10 +190,22 @@ def test_llm_bare_prints_help(monkeypatch, capsys):
 
 
 def test_orchestrate_unknown_compiler(monkeypatch, capsys):
+    """مع REGISTRY وهمي — يعمل في CI بلا backbone_real."""
+    import sys as _sys
+    import types as _types
+
+    fake_backbone = _types.ModuleType("azmy.backbone_real")
+    fake_compilers = _types.ModuleType("azmy.backbone_real.compilers")
+    fake_compilers.REGISTRY = {"langgraph": object(), "crewai": object()}
+    fake_backbone.compilers = fake_compilers
+    monkeypatch.setitem(_sys.modules, "azmy.backbone_real", fake_backbone)
+    monkeypatch.setitem(_sys.modules, "azmy.backbone_real.compilers", fake_compilers)
+
     code = _run(monkeypatch, "orchestrate", "--goal", "x", "--compiler", "nope")
     assert code == 2
     err = capsys.readouterr().err
-    assert "unknown compiler" in err and "langgraph" in err
+    assert "unknown compiler" in err
+    assert "langgraph" in err
 
 
 def test_orchestrate_success(monkeypatch, capsys):

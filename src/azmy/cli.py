@@ -183,16 +183,20 @@ def _cmd_llm_query(endpoint: str, task: str, api_key: str) -> int:
 
 def _cmd_orchestrate(goal: str, compiler: str, provider: str, output_dir) -> int:
     """azmy orchestrate --goal X [--compiler C] [--provider P] [--output-dir D]."""
-    from azmy.backbone_real.compilers import REGISTRY
     from azmy.orchestrator import Orchestrator
 
-    if compiler not in REGISTRY:
-        print(
-            f"ERROR: unknown compiler '{compiler}'. "
-            f"Available: {sorted(REGISTRY.keys())}",
-            file=sys.stderr,
-        )
-        return 2
+    try:
+        from azmy.backbone_real.compilers import REGISTRY
+
+        if compiler not in REGISTRY:
+            print(
+                f"ERROR: unknown compiler '{compiler}'. "
+                f"Available: {sorted(REGISTRY.keys())}",
+                file=sys.stderr,
+            )
+            return 2
+    except ModuleNotFoundError:
+        pass
     api_key = os.environ.get("AZMY_ORCH_API_KEY") or os.environ.get("AZMY_LLM_API_KEY")
     orch = Orchestrator(provider=provider, api_key=api_key)
     result = orch.process(goal=goal, compiler=compiler, output_dir=output_dir)

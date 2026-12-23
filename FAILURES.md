@@ -3,6 +3,25 @@
 > الشهادة الحية: كل إصدار فشل، السبب، الدليل، وكيف استُعيد.
 > التاريخ الشفاف > التاريخ النظيف.
 
+## v3.16.2 — 2026-12-23 — FAILED CI (ModuleNotFoundError)
+
+**Root cause:** `_cmd_orchestrate` in `cli.py` had an unconditional import:
+    from azmy.backbone_real.compilers import REGISTRY
+`azmy.backbone_real` is a symlink to `~/systems/backbone` — available on
+Termux, missing on CI. 3 tests failed: `test_orchestrate_unknown_compiler`,
+`test_orchestrate_success`, `test_orchestrate_failure`.
+
+**Evidence:**
+- CI 51407667452 (head 3779119): failure — ModuleNotFoundError
+- Release Check 51407985551 (head 3779119): failure
+- 99 passed, 3 failed, 36 skipped
+- --cov=bridge: 100% (138/138) — unaffected
+- PyPI: 3.15.0 (unchanged)
+
+**State:** tag v3.16.2 on 3779119 (broken CI). No GitHub release.
+**Recovery:** v3.16.3 — try/except around REGISTRY import + fake REGISTRY in test.
+
+---
 ## v3.16.1 — 2026-12-23 — ❌ بوابة مكسورة (مكرر)
 
 **السبب:** `git add` فشل عند `FAILURES.md` (الملف لم يكن موجوداً) →

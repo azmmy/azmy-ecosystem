@@ -1,3 +1,26 @@
+## [3.16.3] — 2026-12-23
+
+### Fixed
+- `_cmd_orchestrate` now tolerates missing `azmy.backbone_real` — REGISTRY
+  import wrapped in `try/except ModuleNotFoundError`.
+- `test_orchestrate_unknown_compiler` injects a fake REGISTRY via
+  `sys.modules` — passes in CI without backbone_real.
+
+### Changed
+- `pyproject.toml` → 3.16.3.
+
+### Preserved
+- All v3.15.0 legacy flags, v3.16.x subcommands.
+
+### Known debt
+- mypy 2.5.0 crashes on Termux (INTERNAL ERROR) — CI passes; local issue only.
+- `azmy.workflow` exports ≠ v3.6.0 docs.
+- `cli/` remains namespace package (no `__init__.py`).
+
+## [3.16.2] — 2026-12-23 — ORPHANED
+
+CI fail: ModuleNotFoundError in `_cmd_orchestrate`. Tag exists,
+no release created. PyPI: 3.15.0. See `FAILURES.md`.
 ## [3.16.2] — 2026-12-23
 
 ### Fixed
