@@ -1,3 +1,9 @@
+## [3.16.7] - 2026-12-24
+### Added
+- Add `azmy swarm` subcommand (`status`, `dispatch`) in `src/azmy/cli.py` backed by `azmy.backbone_real.multi_agent.bus.MessageBus` (with `sys.modules`-safe overrides).
+- Enforce base64 validation for `AZMY_SWARM_BUS_SECRET` from environment variables with explicit exit codes (`2` for invalid/missing secret or missing `--goal`, `1` for unavailable bus module/interface).
+- Add 4 unit tests in `tests/test_cli.py` covering secret validation, missing bus module, and `MessageBus` dispatch.
+
 ## [3.16.5] - 2026-12-24 - PWA verified on Android Chrome
 
 ### Verified (Rule 2)
