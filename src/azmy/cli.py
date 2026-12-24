@@ -1,5 +1,6 @@
 """أداة سطر الأوامر — الإصدار ديناميكي + حالة التكامل الكاملة."""
 
+import inspect
 import sys
 import argparse
 import os
@@ -340,6 +341,30 @@ def _load_swarm_bus_secret(
     return secret, None, source
 
 
+def _invoke_swarm_sender(sender: Any, goal: str) -> Any:
+    """Invoke a swarm bus sender whether it expects (goal) or (target, payload)."""
+    payload = {"goal": goal}
+    try:
+        sig = inspect.signature(sender)
+    except (TypeError, ValueError):
+        return sender(goal)
+
+    params = [
+        p
+        for p in sig.parameters.values()
+        if p.kind
+        in (
+            inspect.Parameter.POSITIONAL_ONLY,
+            inspect.Parameter.POSITIONAL_OR_KEYWORD,
+        )
+    ]
+    required_positional = [p for p in params if p.default is inspect.Parameter.empty]
+
+    if len(required_positional) >= 2 or len(params) >= 2:
+        return sender(goal, payload)
+    return sender(goal)
+
+
 def _cmd_swarm(
     action: str,
     goal: str | None = None,
@@ -425,13 +450,16 @@ def _cmd_swarm(
             print("Error: dispatch payload exceeds bus max_bytes.", file=sys.stderr)
             return 2
         try:
-            result = sender(goal)
+            result = _invoke_swarm_sender(sender, goal)
         except Exception as exc:
             if too_large_exc and isinstance(exc, too_large_exc):
                 print(f"Error: message too large: {exc}", file=sys.stderr)
                 return 2
             if rejected_exc and isinstance(exc, rejected_exc):
                 print(f"Error: result rejected by bus: {exc}", file=sys.stderr)
+                return 1
+            if isinstance(exc, KeyError):
+                print(f"Error: unknown swarm target: {exc}", file=sys.stderr)
                 return 1
             raise
         ok = (

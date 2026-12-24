@@ -642,3 +642,39 @@ def test_swarm_secret_file_invalid_base64_returns_2(tmp_path, capsys):
     err = capsys.readouterr().err
     assert rc == 2
     assert "invalid base64" in err
+
+
+def test_swarm_dispatch_unknown_target_keyerror_returns_1(monkeypatch, capsys):
+    import base64
+    import sys
+    import types
+    from azmy import cli
+
+    monkeypatch.setenv(
+        "AZMY_SWARM_BUS_SECRET",
+        base64.b64encode(b"env-secret").decode("ascii"),
+    )
+
+    class FakeBus:
+        def __init__(self, max_bytes=65536):
+            self.max_bytes = max_bytes
+            self.sanitizer = None
+
+        def send(self, target, payload):
+            raise KeyError(f"unknown agent: {target}")
+
+    mod = types.ModuleType("azmy.backbone_real.multi_agent.bus")
+    mod.MessageBus = FakeBus
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.multi_agent.bus", mod)
+
+    rc = cli._cmd_swarm(
+        "dispatch",
+        goal="audit release artifacts",
+        bus_module="azmy.backbone_real.multi_agent.bus",
+        as_json=True,
+    )
+    captured = capsys.readouterr()
+
+    assert rc == 1
+    assert "unknown swarm target" in captured.err
+    assert "audit release artifacts" in captured.err
