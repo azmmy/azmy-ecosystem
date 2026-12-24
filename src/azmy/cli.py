@@ -453,6 +453,38 @@ def _cmd_swarm(
     return 2
 
 
+def cmd_security(args: argparse.Namespace) -> int:
+    import json
+    from azmy.security import SecurityUnavailableError, load_security_adapter
+
+    strict = bool(getattr(args, "strict", False))
+    try:
+        adapter = load_security_adapter(allow_fallback=not strict)
+    except SecurityUnavailableError as exc:
+        payload = {
+            "available": False,
+            "mode": "unavailable",
+            "strict": strict,
+            "error": str(exc),
+        }
+        if getattr(args, "json", False):
+            print(json.dumps(payload, ensure_ascii=False))
+        else:
+            print(f"security: unavailable ({exc})")
+        return 2
+
+    payload = {
+        "available": bool(adapter.available),
+        "mode": "backbone_real" if adapter.available else "fallback",
+        "strict": strict,
+    }
+    if getattr(args, "json", False):
+        print(json.dumps(payload, ensure_ascii=False))
+    else:
+        print(f"security: {payload['mode']} (available={payload['available']})")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="AZMY Ecosystem CLI",
@@ -504,6 +536,17 @@ def main():
         "--output-dir", default="./compiled_out", help="مجلد الإخراج"
     )
     p_swarm = sub.add_parser("swarm", help="فحص وإرسال مهام عبر ناقل السرب")
+    p_sec = sub.add_parser("security", help="Backbone security adapter diagnostics")
+    sec_sub = p_sec.add_subparsers(dest="security_cmd", metavar="SECURITY_COMMAND")
+    p_sec_status = sec_sub.add_parser(
+        "status", help="Inspect security adapter availability"
+    )
+    p_sec_status.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_sec_status.add_argument(
+        "--strict", action="store_true", help="Fail with exit code 2 if unavailable"
+    )
+    p_sec_status.set_defaults(func=cmd_security)
+
     p_swarm.add_argument("action", choices=["status", "dispatch"], help="الإجراء")
     p_swarm.add_argument(
         "--goal", "--task", dest="goal", default=None, help="نص المهمة"
@@ -564,6 +607,9 @@ def main():
                 as_json=args.json,
             )
         )
+    if args.cmd == "security":
+        sys.exit(cmd_security(args))
+
     # ── 2) legacy flags (v3.15.0) ──
     if args.version:
         print(f"🚀 AZMY Ecosystem v{__version__}")
