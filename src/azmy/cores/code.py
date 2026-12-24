@@ -1,6 +1,6 @@
 """نواة توليد الكود — مرتبطة بـ code_generation من Backbone."""
 
-from typing import Dict, Any
+from typing import Any, Dict
 
 
 class CodeCore:
@@ -35,7 +35,7 @@ class CodeCore:
 
         return f"# {spec}\ndef generated_function():\n    return 'done'"
 
-    def analyze_code(self, code: str) -> Dict[str, Any]:
+    def analyze_code(self, code: str) -> dict[str, Any]:
         """تحليل كود واقتراح تحسينات."""
         self._lazy_load()
         return {

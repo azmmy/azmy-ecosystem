@@ -1,13 +1,12 @@
 """نواة تحليل الصور — مرتبطة بـ multimodal من Backbone."""
 
-from typing import Dict, Any
 from pathlib import Path
+from typing import Any, Dict
 
 
 class SecurityError(Exception):
     """خطأ أمني في تحليل الصور."""
 
-    pass
 
 
 class VisionCore:
@@ -31,7 +30,7 @@ class VisionCore:
             self._gateway = None
         self._loaded = True
 
-    def analyze_image(self, image_path: str) -> Dict[str, Any]:
+    def analyze_image(self, image_path: str) -> dict[str, Any]:
         """تحليل صورة مع فحوصات أمان صارمة."""
         self._lazy_load()
         ext = Path(image_path).suffix.lower()

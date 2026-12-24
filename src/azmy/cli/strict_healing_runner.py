@@ -3,10 +3,10 @@
 يُجبر النظام على الالتزام بالمترجم المطلوب، ويُصلح الكود ذاتياً عند الفشل.
 """
 
-import sys
 import importlib.util
+import sys
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Optional
 
 sys.path.insert(0, str(Path.home() / "systems/backbone/src"))
 
@@ -48,7 +48,7 @@ class StrictHealingRunner:
 
     def execute_with_enforcement(
         self, goal: str, required_compiler: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         print(f"\n{'='*70}")
         print(f"🎯 الهدف: {goal}")
         print(f"⚙️ المترجم المطلوب (إلزامي): {required_compiler}")
@@ -91,7 +91,7 @@ class StrictHealingRunner:
                     print(
                         f"⚠️ انتهاك العقد: الكود المُولد لا يحتوي على بصمات {required_compiler}"
                     )
-                    print(f"🛠️ تفعيل حلقة الإصلاح الذاتي (Self-Healing)...")
+                    print("🛠️ تفعيل حلقة الإصلاح الذاتي (Self-Healing)...")
 
                     # 4. تعديل الهدف لإجبار المهندسين المعماريين على التصحيح
                     current_goal = f"""

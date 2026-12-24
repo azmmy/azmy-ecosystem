@@ -1,6 +1,6 @@
 """AgentContract Adapter — ربط حقيقي مع Backbone."""
 
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Optional
 
 
 class AgentContractAdapter:
@@ -9,7 +9,7 @@ class AgentContractAdapter:
     def __init__(self):
         self._contract = None
         self._loaded = False
-        self._load_error: Optional[str] = None
+        self._load_error: str | None = None
         self.backbone_linked: bool = False
 
     def _lazy_load(self) -> None:
@@ -27,7 +27,7 @@ class AgentContractAdapter:
             self.backbone_linked = False
         self._loaded = True
 
-    def validate(self, data: Dict[str, Any]) -> Dict[str, Any]:
+    def validate(self, data: dict[str, Any]) -> dict[str, Any]:
         self._lazy_load()
         if self._contract:
             result = self._contract.validate_input(data)

@@ -1,6 +1,6 @@
 """HealthMonitorAgent Adapter — ربط حقيقي مع Backbone."""
 
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Optional
 
 
 class HealthMonitorAdapter:
@@ -9,7 +9,7 @@ class HealthMonitorAdapter:
     def __init__(self):
         self._agent = None
         self._loaded = False
-        self._load_error: Optional[str] = None
+        self._load_error: str | None = None
         self.backbone_linked: bool = False
 
     def _lazy_load(self) -> None:
@@ -29,7 +29,7 @@ class HealthMonitorAdapter:
             self.backbone_linked = False
         self._loaded = True
 
-    def check_system(self) -> Dict[str, Any]:
+    def check_system(self) -> dict[str, Any]:
         self._lazy_load()
         if self._agent:
             result = self._agent.check_system()

@@ -1,7 +1,7 @@
 """AuditReleaseAgent Adapter — توحيد run() → process() مع عزل."""
 
-from typing import Dict, Any, Union
 from pathlib import Path
+from typing import Any, Dict, Union
 
 
 class AuditReleaseAgentAdapter:
@@ -27,8 +27,8 @@ class AuditReleaseAgentAdapter:
         self._loaded = True
 
     def process(
-        self, request: Union[str, Dict[str, Any]], task: str = "audit"
-    ) -> Dict[str, Any]:
+        self, request: str | dict[str, Any], task: str = "audit"
+    ) -> dict[str, Any]:
         """
         معالجة طلب تدقيق — واجهة موحدة مع AZMY.
 

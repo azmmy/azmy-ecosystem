@@ -1,6 +1,7 @@
 """AZMY Ecosystem — الواجهة التفاعلية لمنظومة عزمي."""
 
-from importlib.metadata import version as _pkg_version, PackageNotFoundError as _PNE
+from importlib.metadata import PackageNotFoundError as _PNE
+from importlib.metadata import version as _pkg_version
 
 # الإصدار الديناميكي: يقرأ من الحزمة المثبتة (pyproject.toml = الحقيقة)
 try:

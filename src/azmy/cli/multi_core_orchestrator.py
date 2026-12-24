@@ -3,10 +3,10 @@
 يختار النواة المناسبة ديناميكياً ويستعلم من LearningEngine.
 """
 
-import sys
 import importlib.util
+import sys
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any, Dict
 
 sys.path.insert(0, str(Path.home() / "systems/backbone/src"))
 
@@ -64,7 +64,7 @@ class MultiCoreOrchestrator:
         self.orchestrator_class = load_orchestrator()
         self.learning_engine_class = load_learning_engine()
 
-        print(f"\n📊 حالة التحميل:")
+        print("\n📊 حالة التحميل:")
         print(f"   - Orchestrator: {'✅' if self.orchestrator_class else '❌'}")
         print(f"   - LearningEngine: {'✅' if self.learning_engine_class else '❌'}")
 
@@ -135,7 +135,7 @@ class MultiCoreOrchestrator:
                 return core
         return "brain"
 
-    def _get_learning_recommendation(self, domain: str) -> Dict[str, Any]:
+    def _get_learning_recommendation(self, domain: str) -> dict[str, Any]:
         """استعلام LearningEngine عن أفضل نمط تاريخي."""
         if not self.learning:
             return {}
@@ -160,7 +160,7 @@ class MultiCoreOrchestrator:
             print(f"⚠️ خطأ في استعلام التعلم: {e}")
             return {}
 
-    def execute_with_intelligence(self, goal: str) -> Dict[str, Any]:
+    def execute_with_intelligence(self, goal: str) -> dict[str, Any]:
         """تنفيذ ذكي: اختيار نواة + استعلام تعلم + تنفيذ."""
         print(f"\n{'='*70}")
         print(f"🎯 الهدف: {goal}")
@@ -177,17 +177,17 @@ class MultiCoreOrchestrator:
             print(f"   نسبة الثقة: {learning_rec.get('confidence', 0):.1%}")
             print(f"   عدد الاستخدامات السابقة: {learning_rec.get('total_uses')}")
         else:
-            print(f"📚 لا توجد توصيات تعلم سابقة (أول تشغيل لهذا المجال)")
+            print("📚 لا توجد توصيات تعلم سابقة (أول تشغيل لهذا المجال)")
 
         # 3. التنفيذ عبر المنسق الأصلي
         if not self.orchestrator:
             print("❌ Orchestrator غير محمّل")
             return {"success": False, "error": "Orchestrator not loaded"}
 
-        print(f"\n⚙️ جاري التنفيذ عبر AZMYOrchestrator...")
+        print("\n⚙️ جاري التنفيذ عبر AZMYOrchestrator...")
         try:
             result = self.orchestrator.run_full_pipeline(goal)
-            print(f"✅ اكتمل التنفيذ")
+            print("✅ اكتمل التنفيذ")
         except Exception as e:
             print(f"🚨 خطأ أثناء التنفيذ: {type(e).__name__}: {e}")
             import traceback
@@ -209,7 +209,7 @@ class MultiCoreOrchestrator:
                         "final_version": result.get("version", "1.0"),
                     }
                 )
-                print(f"✅ تم تسجيل النجاح في LearningEngine")
+                print("✅ تم تسجيل النجاح في LearningEngine")
             except Exception as e:
                 print(f"⚠️ فشل التسجيل في LearningEngine: {e}")
 

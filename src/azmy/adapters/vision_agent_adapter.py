@@ -1,6 +1,6 @@
 """VisionAgent Adapter — ربط حقيقي مع backbone Real VisionAgent."""
 
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Optional
 
 
 class VisionAgentAdapter:
@@ -23,7 +23,7 @@ class VisionAgentAdapter:
             self._load_error = str(e)
         self._loaded = True
 
-    def process(self, item: Any, task: str = "analyze") -> Dict[str, Any]:
+    def process(self, item: Any, task: str = "analyze") -> dict[str, Any]:
         """
         معالجة صورة/وسائط — واجهة موحدة مع AZMY.
 

@@ -1,13 +1,13 @@
 """Content Creator Adapter - النسخة المُصححة والموحدة"""
 
-from typing import Optional, Dict, Any
 from dataclasses import dataclass
+from typing import Any, Dict, Optional
 
 
 @dataclass
 class ScriptResult:
     content: str
-    metadata: Dict[str, Any]
+    metadata: dict[str, Any]
     success: bool = True
 
     def render(self) -> str:
@@ -15,7 +15,7 @@ class ScriptResult:
 
 
 class VideoScriptStudioAgent:
-    def __init__(self, provider: str = "gemini", api_key: Optional[str] = None):
+    def __init__(self, provider: str = "gemini", api_key: str | None = None):
         self.provider = provider
         self.api_key = api_key
 

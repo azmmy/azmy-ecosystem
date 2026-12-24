@@ -7,9 +7,9 @@ class AudioAgentAdapter:
     """محول لـ AudioAgent من Backbone مع Lazy Loading وعزل."""
 
     def __init__(self) -> None:
-        self._agent: Optional[Any] = None
+        self._agent: Any | None = None
         self._loaded: bool = False
-        self._load_error: Optional[str] = None
+        self._load_error: str | None = None
 
     def _lazy_load(self) -> None:
         """تحميل كسول لـ AudioAgent من Backbone."""
@@ -24,7 +24,7 @@ class AudioAgentAdapter:
             self._load_error = str(e)
         self._loaded = True
 
-    def process(self, item: Any, task: str = "analyze") -> Dict[str, Any]:
+    def process(self, item: Any, task: str = "analyze") -> dict[str, Any]:
         """
         معالجة صوت/وسائط — واجهة موحدة مع AZMY.
 

@@ -1,6 +1,6 @@
 """نواة التفكير المنطقي — مرتبطة بـ BrainKernel من Backbone."""
 
-from typing import Dict, Any
+from typing import Any, Dict
 
 
 class BrainCore:
@@ -22,7 +22,7 @@ class BrainCore:
             self._kernel = None
         self._loaded = True
 
-    def reason(self, context: str) -> Dict[str, Any]:
+    def reason(self, context: str) -> dict[str, Any]:
         """تحليل السياق عبر BrainKernel الحقيقي."""
         self._lazy_load()
         if not context or not isinstance(context, str):

@@ -1,6 +1,6 @@
 """نواة التدقيق — مرتبطة بـ security/audit_logger من Backbone."""
 
-from typing import Dict, Any
+from typing import Any, Dict
 
 
 class AuditCore:
@@ -20,12 +20,12 @@ class AuditCore:
             self._logger = None
         self._loaded = True
 
-    def validate_output(self, output: Dict[str, Any]) -> bool:
+    def validate_output(self, output: dict[str, Any]) -> bool:
         """التحقق من جودة المخرجات."""
         self._lazy_load()
         return isinstance(output, dict) and len(output) > 0
 
-    def detect_hallucination(self, text: str) -> Dict[str, Any]:
+    def detect_hallucination(self, text: str) -> dict[str, Any]:
         """كشف الهلوسة في النصوص."""
         self._lazy_load()
         result = {

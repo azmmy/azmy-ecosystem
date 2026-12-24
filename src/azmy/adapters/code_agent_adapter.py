@@ -1,6 +1,6 @@
 """CodeAgent Adapter — ربط حقيقي مع backbone Real CodeAgent."""
 
-from typing import Dict, Any
+from typing import Any, Dict
 
 
 class CodeAgentAdapter:
@@ -23,7 +23,7 @@ class CodeAgentAdapter:
             self._load_error = str(e)
         self._loaded = True
 
-    def process(self, payload: Any, task: str = "analyze") -> Dict[str, Any]:
+    def process(self, payload: Any, task: str = "analyze") -> dict[str, Any]:
         """
         معالجة كود — واجهة موحدة مع AZMY.
 
