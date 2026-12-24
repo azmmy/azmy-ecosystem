@@ -1,44 +1,19 @@
 # AZMY Ecosystem
-v3.2.0 (`8c5217a`) — PyPI & GitHub Release. Bridge: `backbone_cli` (`available: true`). Tests: `37 passed` (Python 3.14, Termux).
-Pending for v3.2.1: optional `backbone_real`, remove `mypy || true`, and audit `swarms/`, `messaging/`, `delegation/`.
 
-## بنية `src/azmy/` الفعلية
+منظومة التشغيل التفاعلية والـ CLI الخاصة بـ **Backbone Agents** (الإصدار الحالي: `v3.16.8` على `main`).
 
-المجلدات الحالية تحت `src/azmy/` (دورة `3.2.2`):
+## بنية `src/azmy/` الحالية
+- `adapters/`, `agents/`, `bridge/`, `cli/` + `cli.py`, `compilers/`
+- `cores/` (النوى الخمس: `audit`, `brain`, `code`, `domain`, `vision`)
+- `delegation/`, `kernels/`, `llm_integration/`, `messaging/`, `orchestrator/`, `swarms/`, `workflow/`
+- `backbone_real` (رابط رمزي اختياري نحو `~/systems/backbone/src/backbone_agents`)
 
-- `adapters/`
-- `agents/`
-- `bridge/` (`__init__.py`, `backbone_adapter.py`, `contracts.py`)
-- `cli/`
-- `compilers/`
-- `cores/`
-- `orchestrator/`
-- `utils/`
+## أمان وحدود `azmy swarm`
+- `--bus-secret-file`: تحقق من وجود الملف، حد `4096` بايت، وصحة `base64`.
+- `--max-bytes`: فحص حجم الحمولة قبل الإرسال.
+- أكواد الخروج: `2` (التحقق/الحدود/الملفات و`MessageTooLarge`) و`1` (`ResultRejected`).
 
-ملاحظة: الوحدات المستقلة `delegation/` و`messaging/` و`swarms/` غير موجودة بعد كحزم مستقلة تحت `src/azmy/`.
-
-## خريطة الربط مع Backbone
-
-- الجسر الأساسي: `src/azmy/bridge/` (`contracts.py`, `backbone_adapter.py`) عبر `backbone_cli`.
-- مراجع `backbone_real` (12 ملفًا في `src/`، 3 في `tests/`) تُعزل اختياريًا في `v3.2.1`.
-
-## القيود المعروفة
-
-- `delegation/` مُنفَّذة منذ v3.3.0: `LocalTaskDelegation` يغلّف `TaskDelegator` + `AgentRegistry`.
-- `swarms/` مُنفَّذة منذ v3.4.0: `NegotiationSwarms` يغلّف `SecureNegotiationBus` + `ContractNetManager`.
-- `messaging/` مُنفَّذة منذ v3.5.0: `SecureChannelPair` يغلّف `backbone_agents.distributed.SecureChannel` عبر `socket.socketpair()`.
-- **ملاحظة صدق**: `SecureChannel` يوقّع الرسائل ولا يُشفّرها؛ الاسم مضلل والاستخدام الآمن يقتصر على السلامة/المصادقة.
-
-- `backbone_real` غير متوفر في عدّاء CI النظيف.
-
-## الأرقام الحية من Backbone
-
-| المكوّن | العدد |
-|---|---:|
-| Compilers | 10 |
-| Framework Adapters | 3 |
-| خلفيات فريدة | 11 |
-| Specialists | 33 |
-| Kernels | 5 |
-| Modules | 13/13 |
-| source | `env` |
+## الاختبارات
+- `python3 -m pytest tests/test_cli.py -k "swarm" -v -W ignore::DeprecationWarning`
+- `black --check src/azmy tests azmy-web tests/web`
+- `python3 -m pytest -q -W ignore::DeprecationWarning`
