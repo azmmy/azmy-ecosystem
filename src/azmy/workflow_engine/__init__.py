@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import importlib
-import sys
 from dataclasses import dataclass
 from typing import Any
 
@@ -25,22 +23,19 @@ class WorkflowEngineAdapter:
 
 
 def load_workflow_engine_adapter(allow_fallback: bool = True) -> WorkflowEngineAdapter:
+    from azmy._lazy_adapter import load_backbone_symbol
+
     try:
-        mod = sys.modules.get("azmy.backbone_real.workflow_engine")
-        if mod is None:
-            mod = importlib.import_module("azmy.backbone_real.workflow_engine")
-    except Exception as exc:
+        engine = load_backbone_symbol(
+            "azmy.backbone_real.workflow_engine",
+            "WorkflowEngine",
+            error_cls=WorkflowEngineUnavailableError,
+        )
+    except WorkflowEngineUnavailableError:
         if allow_fallback:
             return WorkflowEngineAdapter(available=False, _engine=None)
-        raise WorkflowEngineUnavailableError(
-            "azmy.backbone_real.workflow_engine unavailable"
-        ) from exc
-    engine_cls = getattr(mod, "WorkflowEngine", None)
-    if engine_cls is None:
-        if allow_fallback:
-            return WorkflowEngineAdapter(available=False, _engine=None)
-        raise WorkflowEngineUnavailableError("WorkflowEngine missing")
-    return WorkflowEngineAdapter(available=True, _engine=engine_cls())
+        raise
+    return WorkflowEngineAdapter(available=True, _engine=engine)
 
 
 __all__ = [
