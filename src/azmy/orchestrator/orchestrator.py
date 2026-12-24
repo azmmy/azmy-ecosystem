@@ -54,9 +54,9 @@ class Orchestrator:
     def __init__(
         self,
         provider: str = "gemini",
-        api_key: Optional[str] = None,
-        workflow_adapter: Optional[Any] = None,
-        kernels_adapter: Optional[Any] = None,
+        api_key: str | None = None,
+        workflow_adapter: Any | None = None,
+        kernels_adapter: Any | None = None,
     ):
         self.provider = provider
         self.api_key = api_key
@@ -147,7 +147,7 @@ class Orchestrator:
                         report["warnings"].append(f"import error: {top}")
         return report
 
-    def _resolve_workflow_adapter(self) -> Optional[Any]:
+    def _resolve_workflow_adapter(self) -> Any | None:
         if self.workflow_adapter is not None:
             return self.workflow_adapter
         try:
@@ -157,7 +157,7 @@ class Orchestrator:
         except Exception:
             return None
 
-    def _resolve_kernels_adapter(self) -> Optional[Any]:
+    def _resolve_kernels_adapter(self) -> Any | None:
         if self.kernels_adapter is not None:
             return self.kernels_adapter
         try:
@@ -172,8 +172,8 @@ class Orchestrator:
         code: str,
         source: str = "<orchestrator>",
         language: str = "python",
-        adapter: Optional[Any] = None,
-    ) -> Optional[dict[str, Any]]:
+        adapter: Any | None = None,
+    ) -> dict[str, Any] | None:
         wf = adapter or self._resolve_workflow_adapter()
         if wf is None:
             return None
@@ -183,8 +183,8 @@ class Orchestrator:
 
     def check_kernels_status(
         self,
-        adapter: Optional[Any] = None,
-    ) -> Optional[dict[str, Any]]:
+        adapter: Any | None = None,
+    ) -> dict[str, Any] | None:
         kernels = adapter or self._resolve_kernels_adapter()
         if kernels is None:
             return None
@@ -200,7 +200,7 @@ class Orchestrator:
 
     def _build_validation_report(
         self,
-        base_report: Optional[dict],
+        base_report: dict | None,
         *,
         goal: str,
         inspect_workflow: bool,
@@ -217,7 +217,7 @@ class Orchestrator:
         return report
 
     @staticmethod
-    def _has_workflow_findings(report: Optional[dict]) -> bool:
+    def _has_workflow_findings(report: dict | None) -> bool:
         if not isinstance(report, dict):
             return False
         wf = report.get("workflow_inspection")
@@ -232,7 +232,7 @@ class Orchestrator:
     def _resolve_validation_passed(
         self,
         base_passed: bool,
-        report: Optional[dict],
+        report: dict | None,
         *,
         fail_on_workflow_secrets: bool,
     ) -> bool:
@@ -244,7 +244,7 @@ class Orchestrator:
         self,
         goal: str,
         compiler: str = "langgraph",
-        output_dir: Optional[str] = None,
+        output_dir: str | None = None,
         pattern: str = "router",
         inspect_workflow: bool = False,
         workflow_source: str = "<orchestrator>",

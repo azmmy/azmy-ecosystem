@@ -1,6 +1,6 @@
 """نواة الفهم السياقي والمجال — مرتبطة بـ domain_dispatcher من Backbone."""
 
-from typing import Dict, Any
+from typing import Any, Dict
 
 
 class DomainCore:
@@ -24,7 +24,7 @@ class DomainCore:
             self._scaffold = None
         self._loaded = True
 
-    def understand_context(self, text: str, domain: str = "general") -> Dict[str, Any]:
+    def understand_context(self, text: str, domain: str = "general") -> dict[str, Any]:
         """فهم النص في سياقه المجالي."""
         self._lazy_load()
         if not text:
@@ -48,7 +48,7 @@ class DomainCore:
 
         return result
 
-    def get_domain_info(self) -> Dict[str, Any]:
+    def get_domain_info(self) -> dict[str, Any]:
         """معلومات عن المجال."""
         self._lazy_load()
         return {
