@@ -21,7 +21,7 @@ class SecurityAdapter:
 
 
 def load_security_adapter(allow_fallback: bool = True) -> SecurityAdapter:
-    mod = sys_mod = None
+    mod = None
     try:
         import sys
 

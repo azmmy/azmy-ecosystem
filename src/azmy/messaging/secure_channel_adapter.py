@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import importlib
 import socket
-from typing import Any
+from typing import Any, Self
 
 from .contracts import MessageEnvelope
 
@@ -72,7 +72,7 @@ class SecureChannelPair:
         self.a.close()
         self.b.close()
 
-    def __enter__(self) -> SecureChannelPair:
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *_: object) -> None:
