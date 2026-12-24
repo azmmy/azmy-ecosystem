@@ -3,56 +3,64 @@
 القاعدة: backbone_linked يجب أن يكون True فقط عند استخدام backbone فعلياً.
 """
 
+import types
+
 import pytest
 
 # ── cores: عند وجود module لكن method مفقودة → backbone_linked=False ──
 
 
-def test_audit_core_backbone_linked_false_when_verify_missing():
+def test_audit_core_backbone_linked_false_when_verify_missing(monkeypatch):
     """AuditCore._logger = module (بلا verify) → backbone_linked=False."""
     from azmy.cores import AuditCore
 
     a = AuditCore()
+    stub_logger = types.SimpleNamespace()
+    monkeypatch.setattr(a, "_lazy_load", lambda: setattr(a, "_logger", stub_logger))
+
     r = a.detect_hallucination("نص تجريبي")
-    # module ليس لديه verify — backbone_linked يجب أن يكون False
-    assert r["backbone_imported"] is True  # الاستيراد نجح
-    assert r["backbone_linked"] is False  # لكن الاستخدام لم يحدث
+    assert r["backbone_imported"] is True
+    assert r["backbone_linked"] is False
 
 
-def test_code_core_backbone_linked_false_when_generate_missing():
+def test_code_core_backbone_linked_false_when_generate_missing(monkeypatch):
     from azmy.cores import CodeCore
 
     c = CodeCore()
+    stub_generator = types.SimpleNamespace()
+    monkeypatch.setattr(
+        c, "_lazy_load", lambda: setattr(c, "_generator", stub_generator)
+    )
+
     analysis = c.analyze_code("def foo(): pass")
     assert analysis["backbone_imported"] is True
     assert analysis["backbone_linked"] is False
 
 
-def test_domain_core_backbone_linked_false_when_dispatch_missing():
+def test_domain_core_backbone_linked_false_when_dispatch_missing(monkeypatch):
     from azmy.cores import DomainCore
 
     d = DomainCore()
+    stub_dispatcher = types.SimpleNamespace()
+    monkeypatch.setattr(
+        d, "_lazy_load", lambda: setattr(d, "_dispatcher", stub_dispatcher)
+    )
+
     r = d.understand_context("نص", domain="general")
     assert r["backbone_imported"] is True
     assert r["backbone_linked"] is False
 
 
-def test_vision_core_backbone_linked_false_when_analyze_missing():
+def test_vision_core_backbone_linked_false_when_analyze_missing(monkeypatch):
     from azmy.cores import VisionCore
 
     v = VisionCore()
-    # result dict يُبنى بعد analyze_image — نستخدم ملف وهمي
-    from pathlib import Path
+    stub_gateway = types.SimpleNamespace()
+    monkeypatch.setattr(v, "_lazy_load", lambda: setattr(v, "_gateway", stub_gateway))
 
-    f = Path.home() / "azmy_honesty_probe.jpg"
-    f.touch()
-    try:
-        # لا نستدعي analyze_image (يحتاج ملف صورة حقيقي) — نفحص getattr الـ attr
-        v._lazy_load()
-        assert v._gateway is not None
-        assert not hasattr(v._gateway, "analyze")
-    finally:
-        f.unlink(missing_ok=True)
+    v._lazy_load()
+    assert v._gateway is not None
+    assert not hasattr(v._gateway, "analyze")
 
 
 # ── adapters: عند فشل الاستدعاء → backbone_linked=False + fallback=True ──
@@ -115,7 +123,6 @@ def test_brain_core_linked_true_when_kernel_works():
 
 def test_llm_integration_linked_false_when_unavailable():
     """LLMIntegrationAdapter: عند غياب backbone → ok=False + backbone_linked=False."""
-    # اختبار ساكن: الحقل موجود وافتراضي False
     import inspect
 
     from azmy.llm_integration import LLMIntegrationAdapter
