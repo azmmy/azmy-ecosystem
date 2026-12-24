@@ -17,3 +17,8 @@
 - `python3 -m pytest tests/test_cli.py -k "swarm" -v -W ignore::DeprecationWarning`
 - `black --check src/azmy tests azmy-web tests/web`
 - `python3 -m pytest -q -W ignore::DeprecationWarning`
+
+## خريطة الربط مع Backbone
+- الجسر الأساسي: `src/azmy/bridge/` (`contracts.py`, `backbone_adapter.py`, `capabilities.py`).
+- الرابط الاختياري: `src/azmy/backbone_real` → `~/systems/backbone/src/backbone_agents`.
+- الحزم المربوطة حالياً: `adapters`, `agents`, `bridge`, `cli`, `compilers`, `cores`, `delegation`, `kernels`, `llm_integration`, `messaging`, `orchestrator`, `swarms`, `workflow`.
