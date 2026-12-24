@@ -1,6 +1,5 @@
 import json
 import sys
-import pytest
 
 from azmy.cli import main
 

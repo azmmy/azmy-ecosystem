@@ -2,7 +2,6 @@ import importlib.util
 import sys
 from types import ModuleType, SimpleNamespace
 
-from azmy.bridge.backbone_adapter import load_backbone_bridge
 from azmy.bridge.backbone_adapter import FallbackBridge, load_backbone_bridge
 from azmy.bridge.capabilities import _detect_root, detect_capabilities
 

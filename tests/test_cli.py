@@ -5,8 +5,7 @@ import sys
 
 import pytest
 
-from azmy import __version__
-from azmy import cli
+from azmy import __version__, cli
 
 
 def _run(monkeypatch, *argv):
@@ -51,6 +50,7 @@ def test_capabilities_subcommand(monkeypatch, capsys):
 
 def test_capabilities_subcommand_with_mock(monkeypatch, capsys):
     from dataclasses import dataclass, field
+
     from azmy.bridge import capabilities as capmod
 
     @dataclass
@@ -262,6 +262,7 @@ def test_orchestrate_failure(monkeypatch, capsys):
 def test_compile_unknown_compiler(monkeypatch, capsys):
     import sys
     import types
+
     from azmy import cli
 
     pkg = types.ModuleType("azmy.backbone_real")
@@ -286,6 +287,7 @@ def test_compile_unknown_compiler(monkeypatch, capsys):
 def test_compile_empty_supported_patterns(monkeypatch, capsys):
     import sys
     import types
+
     from azmy import cli
 
     pkg = types.ModuleType("azmy.backbone_real")
@@ -308,6 +310,7 @@ def test_compile_empty_supported_patterns(monkeypatch, capsys):
 def test_compile_calls_positional_two_args(monkeypatch, tmp_path, capsys):
     import sys
     import types
+
     from azmy import cli
 
     calls = []
@@ -341,6 +344,7 @@ def test_compile_calls_positional_two_args(monkeypatch, tmp_path, capsys):
 
 def test_compile_missing_backbone_real(monkeypatch, capsys):
     import builtins
+
     from azmy import cli
 
     real_import = builtins.__import__
@@ -376,6 +380,7 @@ def test_swarm_invalid_base64_secret(monkeypatch, capsys):
 
 def test_swarm_missing_bus_module(monkeypatch, capsys):
     import base64
+
     from azmy import cli
 
     monkeypatch.setenv(
@@ -391,6 +396,7 @@ def test_swarm_dispatch_uses_message_bus(monkeypatch, capsys):
     import base64
     import sys
     import types
+
     from azmy import cli
 
     raw = b"azmy-swarm-secret-key"
@@ -422,6 +428,7 @@ def test_swarm_secret_file_and_max_bytes(tmp_path, capsys):
     import base64
     import sys
     import types
+
     from azmy import cli
 
     secret_file = tmp_path / "bus.b64"
@@ -468,6 +475,7 @@ def test_swarm_dispatch_exceeds_max_bytes_returns_2(monkeypatch, capsys):
     import base64
     import sys
     import types
+
     from azmy import cli
 
     monkeypatch.setenv(
@@ -513,6 +521,7 @@ def test_swarm_dispatch_message_too_large_returns_2(monkeypatch, capsys):
     import base64
     import sys
     import types
+
     from azmy import cli
 
     monkeypatch.setenv(
@@ -559,6 +568,7 @@ def test_swarm_dispatch_result_rejected_returns_1(monkeypatch, capsys):
     import base64
     import sys
     import types
+
     from azmy import cli
 
     monkeypatch.setenv(
@@ -648,6 +658,7 @@ def test_swarm_dispatch_unknown_target_keyerror_returns_1(monkeypatch, capsys):
     import base64
     import sys
     import types
+
     from azmy import cli
 
     monkeypatch.setenv(

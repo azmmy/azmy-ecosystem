@@ -72,8 +72,8 @@ class SecureChannelPair:
         self.a.close()
         self.b.close()
 
-    def __enter__(self) -> "SecureChannelPair":
+    def __enter__(self) -> SecureChannelPair:
         return self
 
-    def __exit__(self, *_: Any) -> None:
+    def __exit__(self, *_: object) -> None:
         self.close()

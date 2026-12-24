@@ -4,10 +4,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from azmy.adapters import (
-    VisionAgentAdapter,
-    CodeAgentAdapter,
-    AuditReleaseAgentAdapter,
     AudioAgentAdapter,
+    AuditReleaseAgentAdapter,
+    CodeAgentAdapter,
+    VisionAgentAdapter,
 )
 
 
@@ -20,7 +20,7 @@ def test_vision_agent_real():
     assert "backbone_linked" in result
     print(f"\n👁️ VisionAgent: backbone_linked={result['backbone_linked']}")
     if result.get("backbone_linked"):
-        print(f"   ✅ يستورد فعلياً من backbone_real.agents.specialists.vision_agent")
+        print("   ✅ يستورد فعلياً من backbone_real.agents.specialists.vision_agent")
 
 
 def test_code_agent_real():
@@ -32,7 +32,7 @@ def test_code_agent_real():
     assert "backbone_linked" in result
     print(f"\n💻 CodeAgent: backbone_linked={result['backbone_linked']}")
     if result.get("backbone_linked"):
-        print(f"   ✅ يستورد فعلياً من backbone_real.agents.specialists.code_agent")
+        print("   ✅ يستورد فعلياً من backbone_real.agents.specialists.code_agent")
 
 
 def test_audit_release_agent_real():
@@ -45,9 +45,9 @@ def test_audit_release_agent_real():
     print(f"\n🔍 AuditReleaseAgent: backbone_linked={result['backbone_linked']}")
     if result.get("backbone_linked"):
         print(
-            f"   ✅ يستورد فعلياً من backbone_real.agents.specialists.audit_release_agent"
+            "   ✅ يستورد فعلياً من backbone_real.agents.specialists.audit_release_agent"
         )
-        print(f"   ✅ run() تم توحيدة إلى process()")
+        print("   ✅ run() تم توحيدة إلى process()")
 
 
 def test_all_three_agents_unified_interface():
@@ -58,9 +58,9 @@ def test_all_three_agents_unified_interface():
         assert hasattr(
             agent, "process"
         ), f"{agent.__class__.__name__} يجب أن تحتوي على process()"
-        assert callable(agent.process), f"process() يجب أن تكون callable"
+        assert callable(agent.process), "process() يجب أن تكون callable"
 
-    print(f"\n✅ جميع الوكلاء الـ 3 تستخدم واجهة process() الموحدة")
+    print("\n✅ جميع الوكلاء الـ 3 تستخدم واجهة process() الموحدة")
 
 
 def test_audio_agent_real():

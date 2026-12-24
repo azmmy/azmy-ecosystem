@@ -4,12 +4,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from azmy.cores import (
-    BrainCore,
-    VisionCore,
-    CodeCore,
     AuditCore,
+    BrainCore,
+    CodeCore,
     DomainCore,
     SecurityError,
+    VisionCore,
 )
 
 

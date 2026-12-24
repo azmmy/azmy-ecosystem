@@ -1,4 +1,5 @@
 import sys
+
 import pytest
 
 from azmy.security import SecurityUnavailableError, load_security_adapter

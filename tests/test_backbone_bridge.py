@@ -27,6 +27,7 @@ def test_loader_returns_bridge_instance() -> None:
 def test_cli_bridge_status_json(monkeypatch, capsys) -> None:
     import json
     import sys
+
     from azmy import cli
 
     monkeypatch.setattr(sys, "argv", ["azmy", "--bridge-status", "--json"])
@@ -43,6 +44,7 @@ def test_cli_bridge_status_json(monkeypatch, capsys) -> None:
 
 def test_cli_bridge_status_and_unsupported_action(monkeypatch) -> None:
     import subprocess
+
     from azmy.bridge.backbone_adapter import CliBackboneBridge
 
     bridge = CliBackboneBridge("/usr/bin/backbone", "/tmp/proj", "/tmp/vault")
@@ -76,6 +78,7 @@ def test_loader_uses_backbone_agents_factory(monkeypatch) -> None:
     monkeypatch.setattr("azmy.bridge.capabilities._detect_root", lambda: (None, "none"))
     import importlib
     import types
+
     from azmy.bridge import backbone_adapter
     from azmy.bridge.contracts import BridgeStatus
 
@@ -123,6 +126,7 @@ def test_loader_fallback_when_no_module_and_no_cli(monkeypatch) -> None:
     monkeypatch.setattr("azmy.bridge.capabilities._detect_root", lambda: (None, "none"))
     import importlib
     import shutil
+
     from azmy.bridge.backbone_adapter import FallbackBridge, load_backbone_bridge
 
     orig_import = importlib.import_module

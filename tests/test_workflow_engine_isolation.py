@@ -1,4 +1,5 @@
 import sys
+
 import pytest
 
 from azmy.workflow_engine import (

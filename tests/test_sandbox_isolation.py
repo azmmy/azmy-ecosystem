@@ -1,4 +1,5 @@
 import sys
+
 import pytest
 
 from azmy.sandbox import SandboxUnavailableError, load_sandbox_adapter
