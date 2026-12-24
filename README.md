@@ -22,3 +22,8 @@
 - الجسر الأساسي: `src/azmy/bridge/` (`contracts.py`, `backbone_adapter.py`, `capabilities.py`).
 - الرابط الاختياري: `src/azmy/backbone_real` → `~/systems/backbone/src/backbone_agents`.
 - الحزم المربوطة حالياً: `adapters`, `agents`, `bridge`, `cli`, `compilers`, `cores`, `delegation`, `kernels`, `llm_integration`, `messaging`, `orchestrator`, `swarms`, `workflow`.
+
+## خريطة الربط مع Backbone
+- الجسر الأساسي: `src/azmy/bridge/` (`contracts.py`, `backbone_adapter.py`, `capabilities.py`).
+- الرابط الاختياري: `src/azmy/backbone_real` → `~/systems/backbone/src/backbone_agents`.
+- الحزم المربوطة حالياً: `adapters`, `agents`, `bridge`, `cli`, `compilers`, `cores`, `delegation`, `kernels`, `llm_integration`, `messaging`, `orchestrator`, `swarms`, `workflow`.
