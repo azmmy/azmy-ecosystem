@@ -26,3 +26,8 @@
 ## القيود المعروفة
 - الغالبية العظمى من وحدات `backbone_agents` (أكثر من 75 حزمة/وحدة مثل `security` و`sandbox` و`workflow_engine`) غير مكشوفة بعد في `azmy`.
 - `backbone_real` غير متوفر في عدّاء `CI` النظيف، وتعتمد بعض اختبارات التكامل على `skipif` عند غيابه.
+### Security Adapter (`azmy.security`)
+
+- **Lazy isolation:** Importing `azmy.security` does not eagerly load `azmy.backbone_real` or `azmy.backbone_real.security`.
+- **Fallback behavior:** `load_security_adapter(allow_fallback=True)` returns an unavailable adapter (`available=False`) when `backbone_real.security` is absent; `allow_fallback=False` raises `SecurityUnavailableError`.
+- **CLI diagnostics:** Run `azmy security status [--json] [--strict]` (exit code `2` in `--strict` mode when unavailable) without affecting `azmy swarm` tests or `src/azmy/bridge/` coverage.
