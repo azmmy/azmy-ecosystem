@@ -33,7 +33,12 @@ jobs:
         run: black --check src/azmy tests azmy-web tests/web
 
       - name: Run test suite
-        run: pytest tests/ -q --cov=azmy.bridge --cov-report=term-missing --cov-fail-under=100
+        run: pytest tests/ -q \
+            --cov=azmy.bridge \
+            --cov=azmy._lazy_adapter \
+            --cov-branch \
+            --cov-report=term-missing \
+            --cov-fail-under=100
 
       - name: Build sdist and wheel
         run: python -m build
