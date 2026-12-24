@@ -1,4 +1,4 @@
-## [Unreleased] - CLI Swarm Hardening (post v3.16.7)
+## [3.16.8] - 2026-12-24
 
 - Added `--bus-secret-file` (base64 validation, max 4096 bytes) and `--max-bytes` to `azmy swarm` (`56aa1eb`).
 - Enforced pre-dispatch payload size checks and mapped `MessageTooLarge` (exit `2`) and `ResultRejected` (exit `1`) (`56aa1eb`).
