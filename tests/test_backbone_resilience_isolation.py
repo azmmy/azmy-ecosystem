@@ -3,7 +3,13 @@
 from __future__ import annotations
 
 import pytest
-from backbone_agents.multi_agent import MessageSanitizer
+import pytest
+
+backbone_multi_agent = pytest.importorskip(
+    "backbone_agents.multi_agent",
+    reason="backbone_agents is not installed in CI runner environment",
+)
+MessageSanitizer = backbone_multi_agent.MessageSanitizer
 
 from azmy.backbone_resilience import BackboneResilienceBridge
 
