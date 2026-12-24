@@ -6,7 +6,7 @@ from azmy.sandbox import SandboxUnavailableError, load_sandbox_adapter
 
 def test_sandbox_import_does_not_load_backbone_real(monkeypatch):
     monkeypatch.delitem(sys.modules, "azmy.backbone_real", raising=False)
-    monkeypatch.delitem(sys.modules, "azmy.backbone_real.sandbox", raising=False)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.sandbox", None)
     import azmy.sandbox as sb_pkg
 
     assert sb_pkg is not None
@@ -14,7 +14,7 @@ def test_sandbox_import_does_not_load_backbone_real(monkeypatch):
 
 
 def test_sandbox_fallback_when_backbone_real_absent(monkeypatch):
-    monkeypatch.delitem(sys.modules, "azmy.backbone_real.sandbox", raising=False)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.sandbox", None)
     adapter = load_sandbox_adapter(allow_fallback=True)
     assert adapter.available is False
     assert adapter.run("echo hi")["ok"] is False

@@ -9,9 +9,7 @@ from azmy.workflow_engine import (
 
 def test_workflow_engine_import_does_not_load_backbone_real(monkeypatch):
     monkeypatch.delitem(sys.modules, "azmy.backbone_real", raising=False)
-    monkeypatch.delitem(
-        sys.modules, "azmy.backbone_real.workflow_engine", raising=False
-    )
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.workflow_engine", None)
     import azmy.workflow_engine as wf_pkg
 
     assert wf_pkg is not None
@@ -19,9 +17,7 @@ def test_workflow_engine_import_does_not_load_backbone_real(monkeypatch):
 
 
 def test_workflow_engine_fallback_and_strict_when_module_absent(monkeypatch):
-    monkeypatch.delitem(
-        sys.modules, "azmy.backbone_real.workflow_engine", raising=False
-    )
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.workflow_engine", None)
     adapter = load_workflow_engine_adapter(allow_fallback=True)
     assert adapter.available is False
     assert adapter.run("demo", {"step": 1})["ok"] is False

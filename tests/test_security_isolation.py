@@ -6,7 +6,7 @@ from azmy.security import SecurityUnavailableError, load_security_adapter
 
 def test_security_import_does_not_load_backbone_real(monkeypatch):
     monkeypatch.delitem(sys.modules, "azmy.backbone_real", raising=False)
-    monkeypatch.delitem(sys.modules, "azmy.backbone_real.security", raising=False)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.security", None)
 
     import azmy.security as sec_pkg
 
@@ -15,7 +15,7 @@ def test_security_import_does_not_load_backbone_real(monkeypatch):
 
 
 def test_security_fallback_when_backbone_real_absent(monkeypatch):
-    monkeypatch.delitem(sys.modules, "azmy.backbone_real.security", raising=False)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.security", None)
 
     adapter = load_security_adapter(allow_fallback=True)
     assert adapter.available is False

@@ -14,7 +14,7 @@ def _run_cli(monkeypatch, argv):
 
 
 def test_cli_sandbox_status_fallback_json(monkeypatch, capsys):
-    monkeypatch.delitem(sys.modules, "azmy.backbone_real.sandbox", raising=False)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.sandbox", None)
     rc = _run_cli(monkeypatch, ["sandbox", "status", "--json"])
     assert rc == 0
     data = json.loads(capsys.readouterr().out)
@@ -23,7 +23,7 @@ def test_cli_sandbox_status_fallback_json(monkeypatch, capsys):
 
 
 def test_cli_sandbox_status_strict_returns_2(monkeypatch, capsys):
-    monkeypatch.delitem(sys.modules, "azmy.backbone_real.sandbox", raising=False)
+    monkeypatch.setitem(sys.modules, "azmy.backbone_real.sandbox", None)
     rc = _run_cli(monkeypatch, ["sandbox", "status", "--strict", "--json"])
     assert rc == 2
     data = json.loads(capsys.readouterr().out)
