@@ -90,7 +90,9 @@ class BackboneResilienceBridge:
 
         if not self.breaker.allow(channel):
             current_state = self.breaker.state(channel)
-            self.event_log.record("circuit_blocked", channel=channel, state=current_state)
+            self.event_log.record(
+                "circuit_blocked", channel=channel, state=current_state
+            )
             raise RuntimeError(f"Circuit open for channel: {channel}")
 
         try:

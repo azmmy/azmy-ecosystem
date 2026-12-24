@@ -49,10 +49,10 @@ class StrictHealingRunner:
     def execute_with_enforcement(
         self, goal: str, required_compiler: str
     ) -> dict[str, Any]:
-        print(f"\n{'='*70}")
+        print(f"\n{'=' * 70}")
         print(f"🎯 الهدف: {goal}")
         print(f"⚙️ المترجم المطلوب (إلزامي): {required_compiler}")
-        print(f"{'='*70}")
+        print(f"{'=' * 70}")
 
         if not self.orchestrator:
             return {"success": False, "error": "Orchestrator not loaded"}

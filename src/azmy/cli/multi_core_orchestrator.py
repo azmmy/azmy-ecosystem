@@ -162,9 +162,9 @@ class MultiCoreOrchestrator:
 
     def execute_with_intelligence(self, goal: str) -> dict[str, Any]:
         """تنفيذ ذكي: اختيار نواة + استعلام تعلم + تنفيذ."""
-        print(f"\n{'='*70}")
+        print(f"\n{'=' * 70}")
         print(f"🎯 الهدف: {goal}")
-        print(f"{'='*70}")
+        print(f"{'=' * 70}")
 
         # 1. اختيار النواة
         selected_core = self._detect_core(goal)
@@ -214,7 +214,7 @@ class MultiCoreOrchestrator:
                 print(f"⚠️ فشل التسجيل في LearningEngine: {e}")
 
         # 5. عرض النتيجة
-        print(f"\n{'─'*70}")
+        print(f"\n{'─' * 70}")
         if result.get("success"):
             print(
                 f"✅ النجاح | النمط: {result.get('pattern')} | المترجم: {result.get('compiler')}"
@@ -224,7 +224,7 @@ class MultiCoreOrchestrator:
                 print(f"📊 جودة الكود: {result['quality'].get('score')}/100")
         else:
             print(f"❌ الفشل: {result.get('error')}")
-        print(f"{'='*70}\n")
+        print(f"{'=' * 70}\n")
 
         return result
 

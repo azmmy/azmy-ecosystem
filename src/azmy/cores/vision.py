@@ -8,7 +8,6 @@ class SecurityError(Exception):
     """خطأ أمني في تحليل الصور."""
 
 
-
 class VisionCore:
     ALLOWED = {".jpg", ".jpeg", ".png", ".gif", ".bmp"}
     BLOCKED = {".exe", ".sh", ".bat", ".cmd", ".ps1", ".dll"}

@@ -111,7 +111,7 @@ def test_capabilities_module_keys_are_all_present_on_disk():
         pytest.skip("backbone not present")
     assert all(
         c.modules.values()
-    ), f"مفاتيح فاشلة: {[k for k,v in c.modules.items() if not v]}"
+    ), f"مفاتيح فاشلة: {[k for k, v in c.modules.items() if not v]}"
 
 
 def test_wrapped_backbone_modules_is_field():
