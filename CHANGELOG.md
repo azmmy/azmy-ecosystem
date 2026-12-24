@@ -1,3 +1,9 @@
+## [Unreleased] - CLI Swarm Hardening (post v3.16.7)
+
+- Added `--bus-secret-file` (base64 validation, max 4096 bytes) and `--max-bytes` to `azmy swarm` (`56aa1eb`).
+- Enforced pre-dispatch payload size checks and mapped `MessageTooLarge` (exit `2`) and `ResultRejected` (exit `1`) (`56aa1eb`).
+- Added unit tests in `tests/test_cli.py` covering `max_bytes` overflow (`84a8441`), bus exceptions (`630ecea`), missing/oversized secret files (`d59c07f`), and invalid base64 secret files (`01559ae`).
+
 ## [3.16.7] - 2026-12-24
 ### Added
 - Add `azmy swarm` subcommand (`status`, `dispatch`) in `src/azmy/cli.py` backed by `azmy.backbone_real.multi_agent.bus.MessageBus` (with `sys.modules`-safe overrides).
