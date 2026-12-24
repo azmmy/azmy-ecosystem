@@ -27,9 +27,4 @@ jobs:
       - name: Type check bridge
         run: mypy --ignore-missing-imports --follow-imports=silent --explicit-package-bases --exclude backbone_real src/azmy/bridge/contracts.py src/azmy/bridge/backbone_adapter.py
       - name: Run unit tests
-        run: pytest tests/ -v \
-            --cov=azmy.bridge \
-            --cov=azmy._lazy_adapter \
-            --cov-branch \
-            --cov-report=term-missing \
-            --cov-fail-under=100
+        run: pytest tests/ -v --cov=azmy.bridge --cov=azmy._lazy_adapter --cov-branch --cov-report=term-missing --cov-fail-under=100
