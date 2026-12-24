@@ -1,6 +1,6 @@
 """VisionAgent Adapter — ربط حقيقي مع backbone Real VisionAgent."""
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 class VisionAgentAdapter:
@@ -42,7 +42,13 @@ class VisionAgentAdapter:
                 result["backbone_linked"] = True
                 return result
             except Exception as e:
-                return {"error": str(e), "backbone_linked": True, "fallback": True}
+                return {
+                    "error": str(e),
+                    "backbone_imported": True,
+                    "backbone_linked": False,
+                    "fallback": True,
+                    "fallback_reason": str(e),
+                }
 
         # Fallback إذا لم يكن Backbone متاحاً
         return {

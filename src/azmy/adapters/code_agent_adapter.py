@@ -1,6 +1,6 @@
 """CodeAgent Adapter — ربط حقيقي مع backbone Real CodeAgent."""
 
-from typing import Any, Dict
+from typing import Any
 
 
 class CodeAgentAdapter:
@@ -42,7 +42,13 @@ class CodeAgentAdapter:
                 result["backbone_linked"] = True
                 return result
             except Exception as e:
-                return {"error": str(e), "backbone_linked": True, "fallback": True}
+                return {
+                    "error": str(e),
+                    "backbone_imported": True,
+                    "backbone_linked": False,
+                    "fallback": True,
+                    "fallback_reason": str(e),
+                }
 
         return {
             "description": "تحليل كود (fallback)",

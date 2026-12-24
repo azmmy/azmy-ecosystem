@@ -1,6 +1,6 @@
 """نواة التدقيق — مرتبطة بـ security/audit_logger من Backbone."""
 
-from typing import Any, Dict
+from typing import Any
 
 
 class AuditCore:
@@ -41,5 +41,8 @@ class AuditCore:
             except Exception:
                 pass
 
-        result["backbone_linked"] = self._logger is not None
+        result["backbone_imported"] = self._logger is not None
+        result["backbone_linked"] = self._logger is not None and hasattr(
+            self._logger, "verify"
+        )
         return result

@@ -1,7 +1,6 @@
 """AuditReleaseAgent Adapter — توحيد run() → process() مع عزل."""
 
-from pathlib import Path
-from typing import Any, Dict, Union
+from typing import Any
 
 
 class AuditReleaseAgentAdapter:
@@ -55,7 +54,13 @@ class AuditReleaseAgentAdapter:
                 result_dict["backbone_linked"] = True
                 return result_dict
             except Exception as e:
-                return {"error": str(e), "backbone_linked": True, "fallback": True}
+                return {
+                    "error": str(e),
+                    "backbone_imported": True,
+                    "backbone_linked": False,
+                    "fallback": True,
+                    "fallback_reason": str(e),
+                }
 
         return {
             "description": "تدقيق إطلاق (fallback)",

@@ -1,6 +1,6 @@
 """نواة توليد الكود — مرتبطة بـ code_generation من Backbone."""
 
-from typing import Any, Dict
+from typing import Any
 
 
 class CodeCore:
@@ -42,5 +42,8 @@ class CodeCore:
             "issues": [],
             "suggestions": ["تحسين التسمية"],
             "complexity": 1.5,
-            "backbone_linked": self._generator is not None,
+            "backbone_imported": self._generator is not None,
+            "backbone_linked": (
+                self._generator is not None and hasattr(self._generator, "generate")
+            ),
         }

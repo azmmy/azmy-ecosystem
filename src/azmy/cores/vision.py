@@ -1,7 +1,7 @@
 """نواة تحليل الصور — مرتبطة بـ multimodal من Backbone."""
 
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 
 class SecurityError(Exception):
@@ -51,5 +51,8 @@ class VisionCore:
             except Exception:
                 pass
 
-        result["backbone_linked"] = self._gateway is not None
+        result["backbone_imported"] = self._gateway is not None
+        result["backbone_linked"] = self._gateway is not None and hasattr(
+            self._gateway, "analyze"
+        )
         return result

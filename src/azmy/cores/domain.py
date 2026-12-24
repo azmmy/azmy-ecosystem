@@ -1,6 +1,6 @@
 """نواة الفهم السياقي والمجال — مرتبطة بـ domain_dispatcher من Backbone."""
 
-from typing import Any, Dict
+from typing import Any
 
 
 class DomainCore:
@@ -35,14 +35,17 @@ class DomainCore:
             "relationships": [],
             "context": f"سياق {domain}",
             "raw_text": text,
-            "backbone_linked": self._dispatcher is not None,
+            "backbone_imported": self._dispatcher is not None,
+            "backbone_linked": (
+                self._dispatcher is not None and hasattr(self._dispatcher, "dispatch")
+            ),
         }
 
         # إذا كان dispatcher متاحاً، استخدمه
         if self._dispatcher and hasattr(self._dispatcher, "dispatch"):
             try:
                 result = self._dispatcher.dispatch(text, domain)
-                result["backbone_linked"] = True
+                result["backbone_linked"] = True  # used successfully
             except Exception:
                 pass
 
@@ -55,5 +58,8 @@ class DomainCore:
             "domain": self.domain,
             "dispatcher_available": self._dispatcher is not None,
             "scaffold_available": self._scaffold is not None,
-            "backbone_linked": self._dispatcher is not None,
+            "backbone_imported": self._dispatcher is not None,
+            "backbone_linked": (
+                self._dispatcher is not None and hasattr(self._dispatcher, "dispatch")
+            ),
         }
