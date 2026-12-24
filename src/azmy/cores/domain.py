@@ -1,6 +1,6 @@
 """نواة الفهم السياقي والمجال — مرتبطة بـ domain_dispatcher من Backbone."""
 
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 
 class DomainCore:
