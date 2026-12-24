@@ -1,10 +1,12 @@
 """أداة سطر الأوامر — الإصدار ديناميكي + حالة التكامل الكاملة."""
 
-import inspect
-import sys
 import argparse
+import inspect
 import os
-from azmy import __version__, BACKBONE_AVAILABLE
+import sys
+from typing import Any
+
+from azmy import BACKBONE_AVAILABLE, __version__
 
 
 def show_status():
@@ -99,8 +101,8 @@ def show_status():
     total_agents = sum(agents)
     print("\n" + "=" * 58)
     print(f"📊 الملخص: {total_cores}/5 نوى | {total_agents}/5 وكلاء")
-    print(f"🌐 PyPI: pip install azmy-ecosystem")
-    print(f"🏆 GitHub: github.com/azmmy/azmy-ecosystem")
+    print("🌐 PyPI: pip install azmy-ecosystem")
+    print("🏆 GitHub: github.com/azmmy/azmy-ecosystem")
     print("=" * 58)
 
 
@@ -108,6 +110,7 @@ def show_bridge_status(as_json: bool = False) -> None:
     """عرض حالة الجسر الاختياري مع backbone عبر العقود والبيئة."""
     import json
     from dataclasses import asdict
+
     from azmy.bridge import load_backbone_bridge
 
     status = load_backbone_bridge().status()
@@ -141,6 +144,7 @@ def _cmd_capabilities() -> int:
     """azmy capabilities — detect_capabilities() JSON."""
     import json
     from dataclasses import asdict
+
     from azmy.bridge.capabilities import detect_capabilities
 
     print(json.dumps(asdict(detect_capabilities()), ensure_ascii=False, indent=2))
@@ -483,6 +487,7 @@ def _cmd_swarm(
 
 def cmd_workflow(args: argparse.Namespace) -> int:
     import json
+
     from azmy.workflow_engine import (
         WorkflowEngineUnavailableError,
         load_workflow_engine_adapter,
@@ -518,6 +523,7 @@ def cmd_workflow(args: argparse.Namespace) -> int:
 
 def cmd_sandbox(args: argparse.Namespace) -> int:
     import json
+
     from azmy.sandbox import SandboxUnavailableError, load_sandbox_adapter
 
     strict = bool(getattr(args, "strict", False))
@@ -550,6 +556,7 @@ def cmd_sandbox(args: argparse.Namespace) -> int:
 
 def cmd_security(args: argparse.Namespace) -> int:
     import json
+
     from azmy.security import SecurityUnavailableError, load_security_adapter
 
     strict = bool(getattr(args, "strict", False))
