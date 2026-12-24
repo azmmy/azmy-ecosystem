@@ -31,3 +31,10 @@
 - **Lazy isolation:** Importing `azmy.security` does not eagerly load `azmy.backbone_real` or `azmy.backbone_real.security`.
 - **Fallback behavior:** `load_security_adapter(allow_fallback=True)` returns an unavailable adapter (`available=False`) when `backbone_real.security` is absent; `allow_fallback=False` raises `SecurityUnavailableError`.
 - **CLI diagnostics:** Run `azmy security status [--json] [--strict]` (exit code `2` in `--strict` mode when unavailable) without affecting `azmy swarm` tests or `src/azmy/bridge/` coverage.
+
+### Backbone Diagnostics (`sandbox` & `workflow`)
+
+Lazy adapters isolate optional Backbone components until invoked, and support JSON output and strict exit code `2` when unavailable:
+
+- `azmy sandbox status [--json] [--strict]` — inspects `azmy.sandbox` (`load_sandbox_adapter`)
+- `azmy workflow status [--json] [--strict]` — inspects `azmy.workflow_engine` (`load_workflow_engine_adapter`)
