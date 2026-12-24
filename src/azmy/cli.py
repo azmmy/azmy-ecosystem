@@ -453,6 +453,38 @@ def _cmd_swarm(
     return 2
 
 
+def cmd_sandbox(args: argparse.Namespace) -> int:
+    import json
+    from azmy.sandbox import SandboxUnavailableError, load_sandbox_adapter
+
+    strict = bool(getattr(args, "strict", False))
+    try:
+        adapter = load_sandbox_adapter(allow_fallback=not strict)
+    except SandboxUnavailableError as exc:
+        payload = {
+            "available": False,
+            "mode": "unavailable",
+            "strict": strict,
+            "error": str(exc),
+        }
+        if getattr(args, "json", False):
+            print(json.dumps(payload, ensure_ascii=False))
+        else:
+            print(f"sandbox: unavailable ({exc})")
+        return 2
+
+    payload = {
+        "available": bool(adapter.available),
+        "mode": "backbone_real" if adapter.available else "fallback",
+        "strict": strict,
+    }
+    if getattr(args, "json", False):
+        print(json.dumps(payload, ensure_ascii=False))
+    else:
+        print(f"sandbox: {payload['mode']} (available={payload['available']})")
+    return 0
+
+
 def cmd_security(args: argparse.Namespace) -> int:
     import json
     from azmy.security import SecurityUnavailableError, load_security_adapter
@@ -535,6 +567,17 @@ def main():
     p_compile.add_argument(
         "--output-dir", default="./compiled_out", help="مجلد الإخراج"
     )
+    p_sandbox = sub.add_parser("sandbox", help="Backbone sandbox adapter diagnostics")
+    sb_sub = p_sandbox.add_subparsers(dest="sandbox_cmd", metavar="SANDBOX_COMMAND")
+    p_sb_status = sb_sub.add_parser(
+        "status", help="Inspect sandbox adapter availability"
+    )
+    p_sb_status.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_sb_status.add_argument(
+        "--strict", action="store_true", help="Fail with exit code 2 if unavailable"
+    )
+    p_sb_status.set_defaults(func=cmd_sandbox)
+
     p_swarm = sub.add_parser("swarm", help="فحص وإرسال مهام عبر ناقل السرب")
     p_sec = sub.add_parser("security", help="Backbone security adapter diagnostics")
     sec_sub = p_sec.add_subparsers(dest="security_cmd", metavar="SECURITY_COMMAND")
@@ -607,6 +650,8 @@ def main():
                 as_json=args.json,
             )
         )
+    if args.cmd == "sandbox":
+        sys.exit(cmd_sandbox(args))
     if args.cmd == "security":
         sys.exit(cmd_security(args))
 
