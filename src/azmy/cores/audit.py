@@ -1,6 +1,10 @@
+import logging
+
 """نواة التدقيق — مرتبطة بـ security/audit_logger من Backbone."""
 
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 class AuditCore:
@@ -16,7 +20,14 @@ class AuditCore:
             from azmy.backbone_real.security import audit_logger
 
             self._logger = audit_logger
-        except Exception:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ):
             self._logger = None
         self._loaded = True
 
@@ -38,8 +49,15 @@ class AuditCore:
         if self._logger and hasattr(self._logger, "verify"):
             try:
                 result = self._logger.verify(text)
-            except Exception:
-                pass
+            except (
+                ImportError,
+                AttributeError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                OSError,
+            ) as exc:
+                logger.debug("Backbone call skipped: %s", exc)
 
         result["backbone_imported"] = self._logger is not None
         result["backbone_linked"] = self._logger is not None and hasattr(

@@ -1,7 +1,9 @@
+import logging
+
 """Content Creator Adapter - النسخة المُصححة والموحدة"""
 
 from dataclasses import dataclass
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 @dataclass
@@ -44,6 +46,8 @@ class VideoScriptStudioAgent:
 
 import importlib
 
+logger = logging.getLogger(__name__)
+
 
 @dataclass(frozen=True)
 class NormalizedScriptContract:
@@ -69,7 +73,15 @@ def _resolve_optional_bridge_status(success: bool) -> str | None:
     for module_path in ("azmy.bridge.contracts", "azmy.backbone_real.bridge.contracts"):
         try:
             mod = importlib.import_module(module_path)
-        except Exception:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ) as exc:
+            logger.debug("Import skipped: %s", exc)
             continue
         bridge_status = getattr(mod, "BridgeStatus", None)
         if bridge_status is not None:

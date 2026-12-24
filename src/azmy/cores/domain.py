@@ -1,6 +1,10 @@
+import logging
+
 """نواة الفهم السياقي والمجال — مرتبطة بـ domain_dispatcher من Backbone."""
 
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 class DomainCore:
@@ -19,7 +23,14 @@ class DomainCore:
 
             self._dispatcher = domain_dispatcher
             self._scaffold = domain_scaffold
-        except Exception:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ):
             self._dispatcher = None
             self._scaffold = None
         self._loaded = True
@@ -46,8 +57,15 @@ class DomainCore:
             try:
                 result = self._dispatcher.dispatch(text, domain)
                 result["backbone_linked"] = True  # used successfully
-            except Exception:
-                pass
+            except (
+                ImportError,
+                AttributeError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                OSError,
+            ) as exc:
+                logger.debug("Backbone call skipped: %s", exc)
 
         return result
 

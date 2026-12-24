@@ -1,6 +1,10 @@
+import logging
+
 """نواة التفكير المنطقي — مرتبطة بـ BrainKernel من Backbone."""
 
-from typing import Any, Dict
+from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 class BrainCore:
@@ -18,7 +22,14 @@ class BrainCore:
             from azmy.backbone_real.kernels.brain_kernel import BrainKernel
 
             self._kernel = BrainKernel()
-        except Exception:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ):
             self._kernel = None
         self._loaded = True
 
@@ -50,8 +61,15 @@ class BrainCore:
                         "backbone_linked": True,
                         "kernel_response": result,
                     }
-            except Exception:
-                pass
+            except (
+                ImportError,
+                AttributeError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                OSError,
+            ) as exc:
+                logger.debug("Backbone call skipped: %s", exc)
         return {
             "conclusions": [f"استنتاج من: {context[:30]}..."],
             "reasoning": "تحليل منطقي",

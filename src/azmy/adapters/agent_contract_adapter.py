@@ -1,6 +1,6 @@
 """AgentContract Adapter — ربط حقيقي مع Backbone."""
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 class AgentContractAdapter:
@@ -21,7 +21,14 @@ class AgentContractAdapter:
             self._contract = AgentContract(tool_name="test")
             self._load_error = None
             self.backbone_linked = True
-        except Exception as exc:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ) as exc:
             self._contract = None
             self._load_error = str(exc)
             self.backbone_linked = False

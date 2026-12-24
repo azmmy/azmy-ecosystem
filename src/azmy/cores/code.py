@@ -1,6 +1,10 @@
+import logging
+
 """نواة توليد الكود — مرتبطة بـ code_generation من Backbone."""
 
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 class CodeCore:
@@ -16,7 +20,14 @@ class CodeCore:
             from azmy.backbone_real.code_generation import code_generator
 
             self._generator = code_generator
-        except Exception:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ):
             self._generator = None
         self._loaded = True
 
@@ -30,8 +41,15 @@ class CodeCore:
         if self._generator and hasattr(self._generator, "generate"):
             try:
                 return self._generator.generate(spec, language)
-            except Exception:
-                pass
+            except (
+                ImportError,
+                AttributeError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                OSError,
+            ) as exc:
+                logger.debug("Backbone call skipped: %s", exc)
 
         return f"# {spec}\ndef generated_function():\n    return 'done'"
 

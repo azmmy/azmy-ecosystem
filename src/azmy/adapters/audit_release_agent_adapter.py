@@ -20,7 +20,14 @@ class AuditReleaseAgentAdapter:
             )
 
             self._agent = AuditReleaseAgent()
-        except Exception as e:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ) as e:
             self._agent = None
             self._load_error = str(e)
         self._loaded = True
@@ -53,7 +60,14 @@ class AuditReleaseAgentAdapter:
 
                 result_dict["backbone_linked"] = True
                 return result_dict
-            except Exception as e:
+            except (
+                ImportError,
+                AttributeError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                OSError,
+            ) as e:
                 return {
                     "error": str(e),
                     "backbone_imported": True,

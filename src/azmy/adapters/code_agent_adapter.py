@@ -18,7 +18,14 @@ class CodeAgentAdapter:
             from azmy.backbone_real.agents.specialists.code_agent import CodeAgent
 
             self._agent = CodeAgent()
-        except Exception as e:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ) as e:
             self._agent = None
             self._load_error = str(e)
         self._loaded = True
@@ -41,7 +48,14 @@ class CodeAgentAdapter:
                 result = self._agent.process(payload, task)
                 result["backbone_linked"] = True
                 return result
-            except Exception as e:
+            except (
+                ImportError,
+                AttributeError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                OSError,
+            ) as e:
                 return {
                     "error": str(e),
                     "backbone_imported": True,

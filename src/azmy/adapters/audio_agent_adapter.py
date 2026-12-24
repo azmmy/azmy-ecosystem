@@ -1,6 +1,6 @@
 """AudioAgent Adapter — ربط حقيقي مع backbone Real AudioAgent."""
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 class AudioAgentAdapter:
@@ -19,7 +19,14 @@ class AudioAgentAdapter:
             from azmy.backbone_real.agents.specialists.audio_agent import AudioAgent  # type: ignore[import-not-found]
 
             self._agent = AudioAgent()
-        except Exception as e:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ) as e:
             self._agent = None
             self._load_error = str(e)
         self._loaded = True
@@ -48,7 +55,14 @@ class AudioAgentAdapter:
                     "task": task,
                     "backbone_linked": True,
                 }
-            except Exception as e:
+            except (
+                ImportError,
+                AttributeError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                OSError,
+            ) as e:
                 return {
                     "error": str(e),
                     "backbone_linked": True,

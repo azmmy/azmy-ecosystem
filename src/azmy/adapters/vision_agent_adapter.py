@@ -18,7 +18,14 @@ class VisionAgentAdapter:
             from azmy.backbone_real.agents.specialists.vision_agent import VisionAgent
 
             self._agent = VisionAgent()
-        except Exception as e:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            TypeError,
+            ValueError,
+            OSError,
+        ) as e:
             self._agent = None
             self._load_error = str(e)
         self._loaded = True
@@ -41,7 +48,14 @@ class VisionAgentAdapter:
                 result = self._agent.process(item, task)
                 result["backbone_linked"] = True
                 return result
-            except Exception as e:
+            except (
+                ImportError,
+                AttributeError,
+                RuntimeError,
+                TypeError,
+                ValueError,
+                OSError,
+            ) as e:
                 return {
                     "error": str(e),
                     "backbone_imported": True,
