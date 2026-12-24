@@ -453,6 +453,41 @@ def _cmd_swarm(
     return 2
 
 
+def cmd_workflow(args: argparse.Namespace) -> int:
+    import json
+    from azmy.workflow_engine import (
+        WorkflowEngineUnavailableError,
+        load_workflow_engine_adapter,
+    )
+
+    strict = bool(getattr(args, "strict", False))
+    try:
+        adapter = load_workflow_engine_adapter(allow_fallback=not strict)
+    except WorkflowEngineUnavailableError as exc:
+        payload = {
+            "available": False,
+            "mode": "unavailable",
+            "strict": strict,
+            "error": str(exc),
+        }
+        if getattr(args, "json", False):
+            print(json.dumps(payload, ensure_ascii=False))
+        else:
+            print(f"workflow: unavailable ({exc})")
+        return 2
+
+    payload = {
+        "available": bool(adapter.available),
+        "mode": "backbone_real" if adapter.available else "fallback",
+        "strict": strict,
+    }
+    if getattr(args, "json", False):
+        print(json.dumps(payload, ensure_ascii=False))
+    else:
+        print(f"workflow: {payload['mode']} (available={payload['available']})")
+    return 0
+
+
 def cmd_sandbox(args: argparse.Namespace) -> int:
     import json
     from azmy.sandbox import SandboxUnavailableError, load_sandbox_adapter
@@ -578,6 +613,19 @@ def main():
     )
     p_sb_status.set_defaults(func=cmd_sandbox)
 
+    p_workflow = sub.add_parser(
+        "workflow", help="Backbone workflow engine adapter diagnostics"
+    )
+    wf_sub = p_workflow.add_subparsers(dest="workflow_cmd", metavar="WORKFLOW_COMMAND")
+    p_wf_status = wf_sub.add_parser(
+        "status", help="Inspect workflow engine adapter availability"
+    )
+    p_wf_status.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_wf_status.add_argument(
+        "--strict", action="store_true", help="Fail with exit code 2 if unavailable"
+    )
+    p_wf_status.set_defaults(func=cmd_workflow)
+
     p_swarm = sub.add_parser("swarm", help="فحص وإرسال مهام عبر ناقل السرب")
     p_sec = sub.add_parser("security", help="Backbone security adapter diagnostics")
     sec_sub = p_sec.add_subparsers(dest="security_cmd", metavar="SECURITY_COMMAND")
@@ -650,6 +698,8 @@ def main():
                 as_json=args.json,
             )
         )
+    if args.cmd == "workflow":
+        sys.exit(cmd_workflow(args))
     if args.cmd == "sandbox":
         sys.exit(cmd_sandbox(args))
     if args.cmd == "security":
