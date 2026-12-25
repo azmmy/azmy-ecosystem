@@ -99,7 +99,8 @@ def test_capabilities_detects_workflow_engine():
         pytest.skip("backbone not present")
     assert "workflow_engine" in c.modules
     assert c.modules["workflow_engine"] is True
-    assert len(c.modules) == 12  # كان 11، +workflow_engine
+    assert "learning" in c.modules
+    assert len(c.modules) == 13  # كان 12، +learning
 
 
 def test_capabilities_module_keys_are_all_present_on_disk():
