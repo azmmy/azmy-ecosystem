@@ -2,13 +2,16 @@
 
 from typing import Any
 
+from azmy.adapters._errors import AdapterUnavailableError
+
 
 class AgentContractAdapter:
     """محول لـ AgentContract من Backbone مع Lazy Loading."""
 
-    def __init__(self):
+    def __init__(self, *, allow_fallback: bool = True) -> None:
         self._contract = None
         self._loaded = False
+        self.allow_fallback: bool = allow_fallback
         self._load_error: str | None = None
         self.backbone_linked: bool = False
 
@@ -32,6 +35,12 @@ class AgentContractAdapter:
             self._contract = None
             self._load_error = str(exc)
             self.backbone_linked = False
+            self._contract = None
+            self._load_error = str(exc)
+            self.backbone_linked = False
+            if not self.allow_fallback:
+                self._loaded = True
+                raise AdapterUnavailableError(str(exc)) from exc
         self._loaded = True
 
     def validate(self, data: dict[str, Any]) -> dict[str, Any]:

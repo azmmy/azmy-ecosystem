@@ -2,13 +2,16 @@
 
 from typing import Any
 
+from azmy.adapters._errors import AdapterUnavailableError
+
 
 class AudioAgentAdapter:
     """محول لـ AudioAgent من Backbone مع Lazy Loading وعزل."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, allow_fallback: bool = True) -> None:
         self._agent: Any | None = None
         self._loaded: bool = False
+        self.allow_fallback: bool = allow_fallback
         self._load_error: str | None = None
 
     def _lazy_load(self) -> None:
@@ -29,6 +32,11 @@ class AudioAgentAdapter:
         ) as e:
             self._agent = None
             self._load_error = str(e)
+            self._agent = None
+            self._load_error = str(e)
+            if not self.allow_fallback:
+                self._loaded = True
+                raise AdapterUnavailableError(str(e)) from e
         self._loaded = True
 
     def process(self, item: Any, task: str = "analyze") -> dict[str, Any]:
