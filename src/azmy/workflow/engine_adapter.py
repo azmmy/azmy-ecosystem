@@ -64,7 +64,7 @@ class BackboneWorkflowAdapter:
                 raw_findings = self._detector.detect(content, source=source)
             except (ValueError, TypeError, RuntimeError, KeyError) as exc:
                 return WorkflowScanReport(ok=False, findings=[], error=str(exc))
-        except (ValueError, TypeError, RuntimeError, KeyError) as exc:
+        except (ValueError, RuntimeError, KeyError) as exc:
             return WorkflowScanReport(ok=False, findings=[], error=str(exc))
 
         if isinstance(raw_findings, (str, bytes, dict)):
@@ -126,7 +126,7 @@ class BackboneWorkflowAdapter:
                 refined = self._refiner.refine(code)
             except (ValueError, TypeError, RuntimeError, KeyError) as exc:
                 return RefineResult(ok=False, error=str(exc))
-        except (ValueError, TypeError, RuntimeError, KeyError) as exc:
+        except (ValueError, RuntimeError, KeyError) as exc:
             return RefineResult(ok=False, error=str(exc))
 
         if isinstance(refined, dict):

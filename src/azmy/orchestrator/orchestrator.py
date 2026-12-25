@@ -2,7 +2,7 @@
 
 import time
 from pathlib import Path
-from typing import Any
+from typing import ClassVar,  Any
 
 
 class OrchestratorResult:
@@ -32,7 +32,7 @@ class OrchestratorResult:
 class Orchestrator:
     """واجهة التشغيل — ذكية بتحليل الهدف."""
 
-    DOMAIN_KEYWORDS = {
+    DOMAIN_KEYWORDS: ClassVar[dict] = {
         "medical": ["أشعة", "مريض", "طبي", "تشخيص", "علاج", "صحة"],
         "legal": ["عقد", "قانون", "قضية", "محامي", "محكمة"],
         "content": ["سكريبت", "فيديو", "ريلز", "محتوى", "منشور"],
@@ -41,7 +41,7 @@ class Orchestrator:
         "technical": ["كود", "برمجة", "تطبيق", "نظام"],
     }
 
-    DOMAIN_SPECIALIST = {
+    DOMAIN_SPECIALIST: ClassVar[dict] = {
         "medical": "radiologist",
         "legal": "legal_researcher",
         "content": "content_writer",
