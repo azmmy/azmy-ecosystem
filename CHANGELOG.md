@@ -1,3 +1,11 @@
+## [3.17.2] - 2026-12-25
+### Fixed
+- `black` formatting for `src/azmy/learning/__init__.py` + `adapter.py`
+  (CI failed on v3.17.1 with 2 files needing reformat)
+
+### Changed
+- `pyproject.toml`: version 3.17.1 → 3.17.2
+
 ## [3.17.1] - 2026-12-25
 ### Fixed
 - `azmy.learning` wrapper was incomplete in v3.17.0 commit `8af5c80`:

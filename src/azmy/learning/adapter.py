@@ -60,9 +60,7 @@ class LearningAdapter:
         """Record sequence + return top patterns."""
         self._lazy_load()
         if not self.backbone_linked:
-            return LearningResponse(
-                ok=False, patterns=[], error=self._load_error
-            )
+            return LearningResponse(ok=False, patterns=[], error=self._load_error)
         try:
             self._pattern_recognizer.record_sequence(sequence)
             patterns = self._pattern_recognizer.get_top_patterns(limit=5)
