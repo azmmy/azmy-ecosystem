@@ -2,7 +2,7 @@
 
 import time
 from pathlib import Path
-from typing import ClassVar,  Any
+from typing import Any, ClassVar
 
 
 class OrchestratorResult:
@@ -253,11 +253,13 @@ class Orchestrator:
         **kwargs,
     ) -> OrchestratorResult:
         start = time.time()
+        reg_error: str | None = None
         try:
             try:
                 from azmy.backbone_real.compilers import REGISTRY
-            except ImportError:
+            except ImportError as _reg_exc:
                 REGISTRY = {}
+                reg_error = str(_reg_exc)
         except Exception as e:
             return OrchestratorResult(
                 success=False,
@@ -273,9 +275,12 @@ class Orchestrator:
                 ),
             )
         if compiler not in REGISTRY:
+            _msg = f"المترجم {compiler} غير متاح."
+            if reg_error:
+                _msg += f" (backbone_real.compilers unavailable: {reg_error})"
             return OrchestratorResult(
                 success=False,
-                output=f"المترجم {compiler} غير متاح.",
+                output=_msg,
                 latency_ms=(time.time() - start) * 1000,
                 agents=[],
                 validation_report=self._build_validation_report(
