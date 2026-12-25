@@ -14,6 +14,6 @@ try:
     from . import backbone_real as backbone
 
     BACKBONE_AVAILABLE = True
-except Exception:
+except (ImportError, AttributeError, RuntimeError, OSError):
     backbone = None
     BACKBONE_AVAILABLE = False

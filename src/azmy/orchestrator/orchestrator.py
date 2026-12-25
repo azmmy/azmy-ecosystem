@@ -156,7 +156,14 @@ class Orchestrator:
             return BackboneWorkflowAdapter()
         except ImportError:
             return None
-        except Exception as exc:
+        except (
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            KeyError,
+            OSError,
+        ) as exc:
             import logging
 
             logging.getLogger(__name__).warning("workflow_adapter init failed: %s", exc)
@@ -171,7 +178,14 @@ class Orchestrator:
             return BackboneKernelsAdapter()
         except ImportError:
             return None
-        except Exception as exc:
+        except (
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            KeyError,
+            OSError,
+        ) as exc:
             import logging
 
             logging.getLogger(__name__).warning("kernels_adapter init failed: %s", exc)
@@ -270,7 +284,14 @@ class Orchestrator:
             except ImportError as _reg_exc:
                 REGISTRY = {}
                 reg_error = str(_reg_exc)
-        except Exception as e:
+        except (
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            KeyError,
+            OSError,
+        ) as e:
             import logging
 
             logging.getLogger(__name__).warning("REGISTRY load failed: %s", e)
@@ -335,7 +356,14 @@ class Orchestrator:
                 ),
                 validation_report=_validation_report,
             )
-        except Exception as e:
+        except (
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            KeyError,
+            OSError,
+        ) as e:
             import logging
 
             logging.getLogger(__name__).warning(

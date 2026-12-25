@@ -44,7 +44,14 @@ def show_status():
             icon = "✅" if linked else "⚠️"
             print(f"   {icon} {name}")
             cores.append(bool(linked))
-        except Exception as e:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            KeyError,
+            OSError,
+        ) as e:
             print(f"   ❌ {name}: {e}")
 
     # 2. الوكلاء الحقيقيون من Backbone
@@ -74,7 +81,14 @@ def show_status():
             icon = "✅" if linked else "⚠️"
             print(f"   {icon} {display_name}")
             agents.append(bool(linked))
-        except Exception as e:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            KeyError,
+            OSError,
+        ) as e:
             print(f"   ❌ {display_name}: {e}")
 
     # 3. المترجمات المدعومة
@@ -93,7 +107,14 @@ def show_status():
             if f.name != "__init__.py"
         ]
         print(f"   📦 {len(compilers)} مترجم: {', '.join(compilers[:6])}...")
-    except Exception:
+    except (
+        ImportError,
+        AttributeError,
+        RuntimeError,
+        ValueError,
+        KeyError,
+        OSError,
+    ):
         print("   ⚠️  تعذر قراءة المترجمات")
 
     # 4. الملخص
@@ -289,7 +310,13 @@ def _cmd_compile(
     out_path.mkdir(parents=True, exist_ok=True)
     try:
         generated = compiler_obj.compile(contract, str(out_path))
-    except Exception as exc:
+    except (
+        RuntimeError,
+        ValueError,
+        KeyError,
+        AttributeError,
+        OSError,
+    ) as exc:
         print(f"Error: compile failed: {exc}", file=sys.stderr)
         return 1
 

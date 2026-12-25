@@ -22,7 +22,7 @@ def _has_live_bus() -> bool:
     try:
         mod = importlib.import_module("backbone_agents.multi_agent.bus")
         return hasattr(mod, "MessageBus")
-    except Exception:
+    except (ImportError, AttributeError, RuntimeError, OSError):
         return False
     finally:
         if added and resolved in sys.path:

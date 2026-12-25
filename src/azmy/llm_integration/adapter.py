@@ -45,7 +45,15 @@ class LLMIntegrationAdapter:
                 max_requests_per_minute=self._max_rpm,
             )
             self.backbone_linked = True
-        except Exception as e:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            TimeoutError,
+            OSError,
+        ) as e:
             self._load_error = f"{type(e).__name__}: {e}"
 
     def query(self, request: LLMRequest) -> LLMResponse:
@@ -59,7 +67,15 @@ class LLMIntegrationAdapter:
             )
         try:
             text = self._impl.query(request.agent_id, request.to_prompt_data())
-        except Exception as e:
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            TimeoutError,
+            OSError,
+        ) as e:
             return LLMResponse(ok=False, error=f"{type(e).__name__}: {e}")
         if text is None:
             return LLMResponse(
