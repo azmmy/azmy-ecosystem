@@ -18,3 +18,9 @@
 - Historical `3.2.0` artifacts were isolated out of `dist/` into `$PREFIX/tmp/dist_archive_3.2.0/`.
 - Historical CI failures (`97bb7d8`, `0c69b2c`) were superseded; current baseline `c7374a4` is green.
 - Termux: use `$PREFIX/tmp/` or `$HOME/.cache/` instead of `/tmp`.
+
+## Legacy `src/azmy/cli/` Archive Update (`d89f2e7`)
+
+- Archived `src/azmy/cli/multi_core_orchestrator.py`, `src/azmy/cli/strict_healing_runner.py`, and `src/azmy/cli/unified_runner.py` to `$HOME/.cache/azmy-archive/cli_legacy_20261225/`.
+- Decoupled `~/.local/bin/azmy_bridge_gate.sh` to guard the legacy grep with `[ -f "$TARGET" ]`.
+- Governance preserved at `version = "3.16.13"` (no bump, no tag).
