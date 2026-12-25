@@ -26,14 +26,14 @@ class LearningAdapter:
         if self._loaded:
             return
         try:
-            from azmy.backbone_real.learning.pattern_recognizer import (
-                PatternRecognizer,
-            )
             from azmy.backbone_real.learning.adaptive_optimizer import (
                 AdaptiveOptimizer,
             )
             from azmy.backbone_real.learning.feedback_collector import (
                 FeedbackCollector,
+            )
+            from azmy.backbone_real.learning.pattern_recognizer import (
+                PatternRecognizer,
             )
 
             self._pattern_recognizer = PatternRecognizer()
@@ -43,7 +43,13 @@ class LearningAdapter:
         except ImportError as e:
             self._load_error = str(e)
             self.backbone_linked = False
-        except Exception as e:
+        except (
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            OSError,
+        ) as e:
             self._load_error = f"{type(e).__name__}: {e}"
             self.backbone_linked = False
         self._loaded = True
@@ -69,7 +75,13 @@ class LearningAdapter:
                 patterns=[p.sequence for p in patterns],
                 error=None,
             )
-        except Exception as e:
+        except (
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            KeyError,
+        ) as e:
             return LearningResponse(
                 ok=False, patterns=[], error=f"{type(e).__name__}: {e}"
             )
