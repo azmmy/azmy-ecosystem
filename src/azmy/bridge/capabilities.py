@@ -22,6 +22,7 @@ _MODULE_KEYS = (
     "orchestration",
     "distributed",
     "reverse_engine",
+    "learning",
 )
 
 _WRAPPER_TO_BACKBONE: dict[str, list[str]] = {
@@ -30,6 +31,7 @@ _WRAPPER_TO_BACKBONE: dict[str, list[str]] = {
     "messaging": ["distributed"],
     "workflow": ["workflow_engine"],
     "llm_integration": ["llm_integration"],
+    "learning": ["learning"],
 }
 
 
@@ -101,7 +103,7 @@ def detect_capabilities() -> Capabilities:
         else []
     )
     modules = {k: (pkg / k).is_dir() for k in _MODULE_KEYS}
-    wrapped = ["delegation", "swarms", "messaging", "workflow", "llm_integration"]
+    wrapped = ["delegation", "swarms", "messaging", "workflow", "llm_integration", "learning"]
     wrapped_backbone: list[str] = []
     for azmy_name in wrapped:
         wrapped_backbone.extend(_WRAPPER_TO_BACKBONE.get(azmy_name, []))
