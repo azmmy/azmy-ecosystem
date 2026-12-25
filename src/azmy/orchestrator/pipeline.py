@@ -99,8 +99,10 @@ class AZMYPipeline:
         if kernel_meta:
             metadata.update(kernel_meta)
         metadata.setdefault("findings_count", 0)
+        refined_ok = getattr(refined, "ok", None)
+        final_ok = orch_ok or (refined_ok is True and not warnings)
         return PipelineResult(
-            ok=orch_ok,
+            ok=final_ok,
             capabilities=caps,
             learning_status=learning_status,
             patterns=patterns,
