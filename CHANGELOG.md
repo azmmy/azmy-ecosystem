@@ -1,3 +1,10 @@
+## [3.17.0] - 2026-12-25
+### Added
+- `azmy.learning` wrapper over `backbone_agents.learning`
+
+### Changed
+- `pyproject.toml`: version 3.16.13 -> 3.17.0
+
 ## [3.16.13] - 2026-12-24
 ### Changed
 - pyproject.toml: bump 3.16.12 → 3.16.13 (5379008)
