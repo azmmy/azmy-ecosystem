@@ -7,6 +7,10 @@ from typing import Any
 from .contracts import LearningResponse, LearningStatus
 
 
+class LearningUnavailableError(RuntimeError):
+    """Raised when backbone learning modules are unavailable in strict mode."""
+
+
 class LearningAdapter:
     """Unified adapter for backbone_agents.learning.
 
@@ -14,7 +18,8 @@ class LearningAdapter:
     Works without backbone (returns ok=False, error=...).
     """
 
-    def __init__(self) -> None:
+    def __init__(self, allow_fallback: bool = True) -> None:
+        self.allow_fallback: bool = bool(allow_fallback)
         self._loaded: bool = False
         self.backbone_linked: bool = False
         self._pattern_recognizer: Any = None
@@ -53,6 +58,10 @@ class LearningAdapter:
             self._load_error = f"{type(e).__name__}: {e}"
             self.backbone_linked = False
         self._loaded = True
+        if not self.backbone_linked and not self.allow_fallback:
+            raise LearningUnavailableError(
+                self._load_error or "backbone learning unavailable"
+            )
 
     def status(self) -> LearningStatus:
         self._lazy_load()
