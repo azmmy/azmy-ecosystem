@@ -12,7 +12,7 @@ def _load_backbone_symbol(module_candidates: tuple[str, ...], attr: str) -> Any:
         try:
             mod = importlib.import_module(mod_name)
             return getattr(mod, attr)
-        except Exception as exc:
+        except (ImportError, ModuleNotFoundError, AttributeError) as exc:
             last_error = exc
     raise ImportError(
         f"Unable to load {attr} from backbone workflow_engine: {last_error}"
@@ -62,9 +62,9 @@ class BackboneWorkflowAdapter:
         except TypeError:
             try:
                 raw_findings = self._detector.detect(content, source=source)
-            except Exception as exc:
+            except (ValueError, TypeError, RuntimeError, KeyError) as exc:
                 return WorkflowScanReport(ok=False, findings=[], error=str(exc))
-        except Exception as exc:
+        except (ValueError, TypeError, RuntimeError, KeyError) as exc:
             return WorkflowScanReport(ok=False, findings=[], error=str(exc))
 
         if isinstance(raw_findings, (str, bytes, dict)):
@@ -108,7 +108,7 @@ class BackboneWorkflowAdapter:
                 report_val = get_report()
                 if isinstance(report_val, dict):
                     raw_report = report_val
-            except Exception:
+            except (AttributeError, TypeError, RuntimeError):
                 raw_report = None
 
         return WorkflowScanReport(
@@ -124,9 +124,9 @@ class BackboneWorkflowAdapter:
         except TypeError:
             try:
                 refined = self._refiner.refine(code)
-            except Exception as exc:
+            except (ValueError, TypeError, RuntimeError, KeyError) as exc:
                 return RefineResult(ok=False, error=str(exc))
-        except Exception as exc:
+        except (ValueError, TypeError, RuntimeError, KeyError) as exc:
             return RefineResult(ok=False, error=str(exc))
 
         if isinstance(refined, dict):

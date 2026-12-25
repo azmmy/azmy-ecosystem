@@ -49,3 +49,22 @@ def test_workflow_engine_delegates_to_injected_backbone_module(monkeypatch):
         "workflow": "pipeline",
         "payload": {"x": 2},
     }
+
+
+def test_load_backbone_symbol_handles_import_error_gracefully(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify that ImportError during module load is captured and re-raised with context."""
+
+    def mock_import_module(name: str):
+        raise ImportError(f"No module named '{name}'")
+
+    monkeypatch.setattr("importlib.import_module", mock_import_module)
+
+    from azmy.workflow.engine_adapter import _load_backbone_symbol
+    import pytest
+
+    with pytest.raises(
+        ImportError, match="Unable to load TestAttr from backbone workflow_engine"
+    ):
+        _load_backbone_symbol(("fake.module1", "fake.module2"), "TestAttr")
