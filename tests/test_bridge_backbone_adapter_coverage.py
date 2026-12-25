@@ -78,3 +78,27 @@ def test_load_backbone_bridge_falls_back_to_fallback_bridge(
     bridge = backbone_adapter.load_backbone_bridge()
     assert isinstance(bridge, FakeFallbackBridge)
     assert captured["reason"] == "neither backbone package nor CLI available"
+
+
+def test_load_backbone_bridge_handles_import_error_gracefully(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify that ImportError during module load falls back safely."""
+    monkeypatch.setattr(
+        "azmy.bridge.backbone_adapter.detect_capabilities",
+        lambda: type("Caps", (), {"found": False})(),
+    )
+    monkeypatch.setattr("azmy.bridge.backbone_adapter.shutil.which", lambda _bin: None)
+    
+    # محاكاة فشل استيراد الوحدة
+    def mock_import_module(name: str):
+        if name == "backbone_agents.bridge":
+            raise ImportError("No module named 'backbone_agents'")
+        return __import__(name)
+    
+    monkeypatch.setattr("importlib.import_module", mock_import_module)
+    
+    # يجب أن يعود بـ FallbackBridge بسبب الـ ImportError
+    from azmy.bridge.backbone_adapter import load_backbone_bridge, FallbackBridge
+    bridge = load_backbone_bridge()
+    assert isinstance(bridge, FallbackBridge)

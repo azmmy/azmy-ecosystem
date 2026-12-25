@@ -122,7 +122,7 @@ def load_backbone_bridge() -> BackboneBridge:
         factory = getattr(mod, "create_bridge", None)
         if callable(factory):
             return factory(projects_dir=projects_dir, vault_dir=vault_dir)
-    except Exception:
+    except (ImportError, TypeError, AttributeError, OSError):
         pass
 
     cli_bin = shutil.which("backbone")
