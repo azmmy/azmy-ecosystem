@@ -154,7 +154,12 @@ class Orchestrator:
             from azmy.workflow import BackboneWorkflowAdapter
 
             return BackboneWorkflowAdapter()
-        except Exception:
+        except ImportError:
+            return None
+        except Exception as exc:
+            import logging
+
+            logging.getLogger(__name__).warning("workflow_adapter init failed: %s", exc)
             return None
 
     def _resolve_kernels_adapter(self) -> Any | None:
@@ -164,7 +169,12 @@ class Orchestrator:
             from azmy.kernels import BackboneKernelsAdapter
 
             return BackboneKernelsAdapter()
-        except Exception:
+        except ImportError:
+            return None
+        except Exception as exc:
+            import logging
+
+            logging.getLogger(__name__).warning("kernels_adapter init failed: %s", exc)
             return None
 
     def inspect_code_workflow(
@@ -261,6 +271,9 @@ class Orchestrator:
                 REGISTRY = {}
                 reg_error = str(_reg_exc)
         except Exception as e:
+            import logging
+
+            logging.getLogger(__name__).warning("REGISTRY load failed: %s", e)
             return OrchestratorResult(
                 success=False,
                 output=f"فشل: {e}",
@@ -323,6 +336,11 @@ class Orchestrator:
                 validation_report=_validation_report,
             )
         except Exception as e:
+            import logging
+
+            logging.getLogger(__name__).warning(
+                "compile failed for %s: %s", compiler, e
+            )
             return OrchestratorResult(
                 success=False,
                 output=f"فشل: {e}",
