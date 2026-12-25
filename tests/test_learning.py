@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from azmy.learning import LearningAdapter
 
 
@@ -47,6 +45,7 @@ def test_adapter_analyze_without_backbone():
 
 def test_adapter_analyze_with_backbone(monkeypatch):
     """When backbone_real is stubbed, analyze returns patterns."""
+
     class _StubPattern:
         def __init__(self, seq):
             self.sequence = seq
@@ -69,6 +68,7 @@ def test_adapter_analyze_with_backbone(monkeypatch):
 
 def test_adapter_analyze_exception(monkeypatch):
     """analyze() returns ok=False on exception."""
+
     class _BadPR:
         def record_sequence(self, seq):
             raise RuntimeError("boom")

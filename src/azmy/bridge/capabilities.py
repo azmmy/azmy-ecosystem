@@ -103,7 +103,14 @@ def detect_capabilities() -> Capabilities:
         else []
     )
     modules = {k: (pkg / k).is_dir() for k in _MODULE_KEYS}
-    wrapped = ["delegation", "swarms", "messaging", "workflow", "llm_integration", "learning"]
+    wrapped = [
+        "delegation",
+        "swarms",
+        "messaging",
+        "workflow",
+        "llm_integration",
+        "learning",
+    ]
     wrapped_backbone: list[str] = []
     for azmy_name in wrapped:
         wrapped_backbone.extend(_WRAPPER_TO_BACKBONE.get(azmy_name, []))
