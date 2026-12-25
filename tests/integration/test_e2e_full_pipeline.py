@@ -108,7 +108,7 @@ class TestAllCompilersE2E:
 
         orch = Orchestrator()
         results = {}
-        for compiler_name in REGISTRY.keys():
+        for compiler_name in REGISTRY:
             sub_dir = tmp_path / compiler_name
             sub_dir.mkdir()
             result = orch.process(

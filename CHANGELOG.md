@@ -1,3 +1,36 @@
+## [3.16.13] - 2026-12-24
+### Changed
+- pyproject.toml: bump 3.16.12 → 3.16.13 (5379008)
+- README.md: sync displayed version to v3.16.13 (0fe676f)
+- FAILURES.md: add deferred lint + test notes (288429b)
+- orchestrator.py: surface backbone_real.compilers import error in unsupported-compiler message (12673eb)
+- orchestrator.py: sort imports (Any, ClassVar)
+- agents/__init__.py: docstring documenting namespace stub
+
+### Added
+- tests/test_backbone_honesty.py — 8 honesty tests (97bb7d8)
+
+## [3.16.12] - 2026-12-24
+### Changed
+- pyproject.toml: bump 3.16.11 → 3.16.12 (fc04c8c)
+
+## [3.16.11] - 2026-12-24
+### Changed
+- pyproject.toml: bump 3.16.10 → 3.16.11
+- Apply safe ruff cleanups for 3.16.11 (e8e51e5)
+
+## [3.16.10] - 2026-12-24
+### Added
+- scripts/bump_version.py — idempotent version bump helper (a4a8a43)
+- scripts/report_deferred_ruff.py — line-level deferred ruff report (50694b1)
+### Changed
+- pyproject.toml: bump 3.16.9 → 3.16.10 (9c79702)
+
+## [3.16.9] - 2026-12-24
+### Added
+- BackboneResilienceBridge (10ae3c9) — CircuitBreaker + EventLog + MessageSanitizer
+- 5 tests for resilience isolation
+
 ## [3.16.8] - 2026-12-24
 
 - Added `--bus-secret-file` (base64 validation, max 4096 bytes) and `--max-bytes` to `azmy swarm` (`56aa1eb`).

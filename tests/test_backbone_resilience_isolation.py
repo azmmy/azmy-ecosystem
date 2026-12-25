@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-import pytest
 
 backbone_multi_agent = pytest.importorskip(
     "backbone_agents.multi_agent",

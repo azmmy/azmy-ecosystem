@@ -30,7 +30,7 @@ def _call_run_contract(bridge: Any, contract: Any) -> Any:
 def test_detect_capabilities_reflects_missing_optional_modules(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    bridge_mod = importlib.import_module("azmy.bridge")
+    importlib.import_module("azmy.bridge")
     caps_mod = importlib.import_module("azmy.bridge.capabilities")
 
     for mod_name in ("azmy.runtime", "azmy.learning"):

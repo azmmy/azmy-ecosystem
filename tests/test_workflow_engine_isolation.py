@@ -61,8 +61,9 @@ def test_load_backbone_symbol_handles_import_error_gracefully(
 
     monkeypatch.setattr("importlib.import_module", mock_import_module)
 
-    from azmy.workflow.engine_adapter import _load_backbone_symbol
     import pytest
+
+    from azmy.workflow.engine_adapter import _load_backbone_symbol
 
     with pytest.raises(
         ImportError, match="Unable to load TestAttr from backbone workflow_engine"

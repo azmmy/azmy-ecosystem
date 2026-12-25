@@ -99,7 +99,7 @@ def test_load_backbone_bridge_handles_import_error_gracefully(
     monkeypatch.setattr("importlib.import_module", mock_import_module)
 
     # يجب أن يعود بـ FallbackBridge بسبب الـ ImportError
-    from azmy.bridge.backbone_adapter import load_backbone_bridge, FallbackBridge
+    from azmy.bridge.backbone_adapter import FallbackBridge, load_backbone_bridge
 
     bridge = load_backbone_bridge()
     assert isinstance(bridge, FallbackBridge)

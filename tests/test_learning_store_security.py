@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import importlib
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 import pytest
