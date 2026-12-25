@@ -2,9 +2,7 @@
 
 Exports:
     LearningAdapter — unified adapter
-    PatternRecognizer, Pattern, AdaptiveOptimizer, FeedbackCollector, FeedbackEntry
 """
-
 from __future__ import annotations
 
 from .adapter import LearningAdapter

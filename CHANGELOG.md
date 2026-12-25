@@ -1,3 +1,16 @@
+## [3.17.1] - 2026-12-25
+### Fixed
+- `azmy.learning` wrapper was incomplete in v3.17.0 commit `8af5c80`:
+  - `src/azmy/learning/adapter.py` — added (was missing)
+  - `src/azmy/learning/contracts.py` — added (was missing)
+  - `tests/test_learning.py` — added (7 tests)
+- `capabilities.py`: `learning` added to `_MODULE_KEYS` (12 → 13),
+  `wrapped_modules` (5 → 6), `wrapped_backbone_modules` (5 → 6)
+- `_WRAPPER_TO_BACKBONE["learning"] = ["learning"]`
+
+### Changed
+- `pyproject.toml`: 3.17.0 → 3.17.1
+
 ## [3.17.0] - 2026-12-25
 ### Added
 - `azmy.learning` wrapper over `backbone_agents.learning`

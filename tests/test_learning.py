@@ -6,46 +6,35 @@ from azmy.learning import LearningAdapter
 
 
 def test_adapter_import():
-    """LearningAdapter is importable."""
     assert LearningAdapter is not None
 
 
 def test_adapter_init():
-    """LearningAdapter initializes cleanly."""
     adapter = LearningAdapter()
     assert adapter.backbone_linked is False
     assert adapter._loaded is False
 
 
 def test_adapter_lazy_load():
-    """_lazy_load sets _loaded; backbone_linked depends on environment."""
     adapter = LearningAdapter()
     adapter._lazy_load()
     assert adapter._loaded is True
-    # If backbone_real available: backbone_linked=True
-    # Else: backbone_linked=False, _load_error is set
 
 
 def test_adapter_status():
-    """status() returns LearningStatus."""
     adapter = LearningAdapter()
     status = adapter.status()
-    assert status.available is False or status.available is True
+    assert isinstance(status.available, bool)
     assert status.mode in ("backbone_local", "fallback")
 
 
 def test_adapter_analyze_without_backbone():
-    """analyze() returns ok=False when backbone unavailable."""
     adapter = LearningAdapter()
-    # Without backbone_real (CI): ok=False
-    # With backbone_real (Termux): ok=True
     response = adapter.analyze(["a", "b", "c"])
-    assert response.ok is False or response.ok is True
+    assert isinstance(response.ok, bool)
 
 
-def test_adapter_analyze_with_backbone(monkeypatch):
-    """When backbone_real is stubbed, analyze returns patterns."""
-
+def test_adapter_analyze_with_backbone():
     class _StubPattern:
         def __init__(self, seq):
             self.sequence = seq
@@ -66,9 +55,7 @@ def test_adapter_analyze_with_backbone(monkeypatch):
     assert ("a", "b", "c") in response.patterns
 
 
-def test_adapter_analyze_exception(monkeypatch):
-    """analyze() returns ok=False on exception."""
-
+def test_adapter_analyze_exception():
     class _BadPR:
         def record_sequence(self, seq):
             raise RuntimeError("boom")
