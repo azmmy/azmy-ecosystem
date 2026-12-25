@@ -2,13 +2,16 @@
 
 from typing import Any
 
+from azmy.adapters._errors import AdapterUnavailableError
+
 
 class AuditReleaseAgentAdapter:
     """محول لـ AuditReleaseAgent من Backbone مع توحيد الواجهة."""
 
-    def __init__(self):
+    def __init__(self, *, allow_fallback: bool = True) -> None:
         self._agent = None
         self._loaded = False
+        self.allow_fallback: bool = allow_fallback
 
     def _lazy_load(self):
         """تحميل كسول لـ AuditReleaseAgent من Backbone."""
@@ -30,6 +33,11 @@ class AuditReleaseAgentAdapter:
         ) as e:
             self._agent = None
             self._load_error = str(e)
+            self._agent = None
+            self._load_error = str(e)
+            if not self.allow_fallback:
+                self._loaded = True
+                raise AdapterUnavailableError(str(e)) from e
         self._loaded = True
 
     def process(
