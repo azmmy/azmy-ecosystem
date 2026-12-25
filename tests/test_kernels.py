@@ -53,3 +53,19 @@ def test_kernels_integration_backbone_real() -> None:
     adapter = BackboneKernelsAdapter()
     assert adapter.audit_status().ok is True
     assert adapter.brain_status().ok is True
+
+
+def test_load_kernel_symbol_handles_import_error_gracefully(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify that ImportError during kernel module load is captured and re-raised."""
+
+    def mock_import_module(name: str):
+        raise ImportError(f"No module named '{name}'")
+
+    monkeypatch.setattr("importlib.import_module", mock_import_module)
+
+    from azmy.kernels.kernel_adapter import _load_kernel_symbol
+
+    with pytest.raises(ImportError, match="Unable to load kernel symbol TestKernel"):
+        _load_kernel_symbol("TestKernel")

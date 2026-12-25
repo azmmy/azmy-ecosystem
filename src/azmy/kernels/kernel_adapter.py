@@ -15,7 +15,7 @@ def _load_kernel_symbol(attr: str) -> Any:
         try:
             mod = importlib.import_module(mod_name)
             return getattr(mod, attr)
-        except Exception as exc:
+        except (ImportError, ModuleNotFoundError, AttributeError) as exc:
             last_error = exc
     raise ImportError(f"Unable to load kernel symbol {attr}: {last_error}")
 
@@ -43,7 +43,7 @@ class BackboneKernelsAdapter:
             raw = self._audit.status()
             state = raw if isinstance(raw, dict) else {"value": raw}
             return KernelStatusView(ok=True, kernel_name="AuditKernel", state=state)
-        except Exception as exc:
+        except (RuntimeError, ValueError, TypeError, AttributeError) as exc:
             return KernelStatusView(
                 ok=False, kernel_name="AuditKernel", state={}, error=str(exc)
             )
@@ -53,7 +53,7 @@ class BackboneKernelsAdapter:
             raw = self._brain.status()
             state = raw if isinstance(raw, dict) else {"value": raw}
             return KernelStatusView(ok=True, kernel_name="BrainKernel", state=state)
-        except Exception as exc:
+        except (RuntimeError, ValueError, TypeError, AttributeError) as exc:
             return KernelStatusView(
                 ok=False, kernel_name="BrainKernel", state={}, error=str(exc)
             )
@@ -62,5 +62,5 @@ class BackboneKernelsAdapter:
         try:
             result = self._audit.inspect_text(text)
             return KernelExecutionView(ok=True, output=result)
-        except Exception as exc:
+        except (RuntimeError, ValueError, TypeError, AttributeError) as exc:
             return KernelExecutionView(ok=False, error=str(exc))
