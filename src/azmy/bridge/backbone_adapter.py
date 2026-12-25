@@ -10,6 +10,10 @@ from .capabilities import detect_capabilities
 from .contracts import BackboneBridge, BridgeStatus
 
 
+class BridgeUnavailableError(RuntimeError):
+    """Raised when no real Backbone bridge is available and fallback is disabled."""
+
+
 class FallbackBridge:
     def __init__(self, reason: str = "backbone package not installed") -> None:
         self._reason = reason
@@ -110,7 +114,7 @@ class LocalBackboneBridge:
         }
 
 
-def load_backbone_bridge() -> BackboneBridge:
+def load_backbone_bridge(allow_fallback: bool = True) -> BackboneBridge:
     projects_dir = os.getenv("BACKBONE_PROJECTS_DIR")
     vault_dir = os.getenv("BACKBONE_VAULT_DIR")
 
@@ -131,4 +135,7 @@ def load_backbone_bridge() -> BackboneBridge:
             binary=cli_bin, projects_dir=projects_dir, vault_dir=vault_dir
         )
 
-    return FallbackBridge(reason="neither backbone package nor CLI available")
+    reason = "neither backbone package nor CLI available"
+    if not allow_fallback:
+        raise BridgeUnavailableError(reason)
+    return FallbackBridge(reason=reason)
