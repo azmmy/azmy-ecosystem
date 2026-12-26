@@ -1,6 +1,6 @@
 # AZMY Ecosystem
 
-منظومة التشغيل التفاعلية والـ CLI الخاصة بـ **Backbone Agents** (الإصدار الحالي: `v3.16.13` على `main`).
+منظومة التشغيل التفاعلية والـ CLI الخاصة بـ **Backbone Agents** (الإصدار الحالي: `3.17.8+` على `main`).
 
 ## بنية `src/azmy/` الحالية
 - `adapters/`, `agents/`, `bridge/`, `cli/` + `cli.py`, `compilers/`
