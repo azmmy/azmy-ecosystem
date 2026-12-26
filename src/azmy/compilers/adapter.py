@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+import importlib
 from typing import Any
 
 from azmy.adapters._errors import AdapterUnavailableError
 
-from .contracts import SUPPORTED_COMPILERS, CompilerRequest, CompilerResult
+from .contracts import (
+    SUPPORTED_COMPILERS,
+    SUPPORTED_FRAMEWORK_ADAPTERS,
+    CompilerRequest,
+    CompilerResult,
+)
 
 
 class CompilersAdapter:
@@ -123,3 +129,42 @@ class CompilersAdapter:
                 compiler_name=request.compiler_name,
                 error=err,
             )
+
+    def list_framework_adapters(self) -> list[str]:
+        """Return supported framework adapter module names."""
+        if not self._loaded:
+            self._lazy_load()
+        if not self.backbone_linked and not self._allow_fallback:
+            raise AdapterUnavailableError(
+                self._load_error or "framework_adapters backbone not linked"
+            )
+        return list(SUPPORTED_FRAMEWORK_ADAPTERS)
+
+    def resolve_framework_adapter(self, name: str) -> Any:
+        """Lazily import a framework adapter module from backbone_agents.framework_adapters."""
+        if name not in SUPPORTED_FRAMEWORK_ADAPTERS:
+            raise ValueError(f"Unsupported framework adapter: {name}")
+        if not self._loaded:
+            self._lazy_load()
+        if not self.backbone_linked or self._compilers_pkg is None:
+            if not self._allow_fallback:
+                raise AdapterUnavailableError(
+                    self._load_error or "framework_adapters backbone not linked"
+                )
+            return None
+        try:
+            return importlib.import_module(f"backbone_agents.framework_adapters.{name}")
+        except (
+            ImportError,
+            AttributeError,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            OSError,
+        ) as exc:
+            err = f"{type(exc).__name__}: {exc}"
+            if not self._allow_fallback:
+                raise AdapterUnavailableError(
+                    f"Framework adapter '{name}' unavailable (strict mode): {err}"
+                ) from exc
+            return None
