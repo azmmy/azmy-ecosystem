@@ -72,3 +72,77 @@ def test_compilers_adapter_strict_mode_raises_unavailable(
     adapter = CompilersAdapter(allow_fallback=False)
     with pytest.raises(AdapterUnavailableError):
         adapter._lazy_load()
+
+
+def test_list_registered_uses_backbone_registry_when_linked(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import types
+
+    fake_pkg = types.ModuleType("backbone_agents.compilers")
+    fake_pkg.REGISTRY = {"smolagents": object(), "autogen": object()}  # type: ignore[attr-defined]
+    fake_pkg.get = lambda name: fake_pkg.REGISTRY[name]  # type: ignore[attr-defined]
+
+    adapter = CompilersAdapter(allow_fallback=False)
+    monkeypatch.setattr(adapter, "_loaded", True)
+    monkeypatch.setattr(adapter, "backbone_linked", True)
+    monkeypatch.setattr(adapter, "_compilers_pkg", fake_pkg)
+
+    assert adapter.list_registered() == ["autogen", "smolagents"]
+
+
+def test_list_registered_strict_mode_raises_when_unlinked(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _block_compilers_backbone(monkeypatch)
+    adapter = CompilersAdapter(allow_fallback=False)
+
+    with pytest.raises(AdapterUnavailableError):
+        adapter.list_registered()
+
+
+def test_compile_spec_strict_mode_raises_on_blocked_backbone(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _block_compilers_backbone(monkeypatch)
+    adapter = CompilersAdapter(allow_fallback=False)
+
+    with pytest.raises(AdapterUnavailableError):
+        adapter.compile_spec(
+            CompilerRequest(compiler_name="langgraph", spec={"nodes": []})
+        )
+
+
+def test_compile_spec_strict_mode_raises_on_compiler_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class _FailingCompiler:
+        def compile(self, spec: dict[str, object], **options: object) -> object:
+            raise RuntimeError("boom during compile")
+
+    adapter = CompilersAdapter(allow_fallback=False)
+    monkeypatch.setattr(adapter, "get_compiler", lambda _name: _FailingCompiler())
+
+    with pytest.raises(AdapterUnavailableError, match="boom during compile"):
+        adapter.compile_spec(CompilerRequest(compiler_name="edge", spec={"graph": {}}))
+
+
+def test_compile_spec_fallback_mode_returns_error_on_failure_and_non_callable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class _FailingCompiler:
+        def compile(self, spec: dict[str, object], **options: object) -> object:
+            raise ValueError("invalid spec")
+
+    adapter = CompilersAdapter(allow_fallback=True)
+
+    monkeypatch.setattr(adapter, "get_compiler", lambda _name: _FailingCompiler())
+    failed = adapter.compile_spec(CompilerRequest(compiler_name="dspy", spec={}))
+    assert failed.ok is False
+    assert failed.error is not None
+    assert "invalid spec" in failed.error
+
+    monkeypatch.setattr(adapter, "get_compiler", lambda _name: object())
+    non_callable = adapter.compile_spec(CompilerRequest(compiler_name="base", spec={}))
+    assert non_callable.ok is False
+    assert non_callable.error is not None
