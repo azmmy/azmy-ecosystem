@@ -7,14 +7,15 @@ from pathlib import Path
 import pytest
 
 
-def test_src_azmy_compilers_remains_empty_namespace_stub() -> None:
+def test_src_azmy_compilers_adapter_package_structure() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     compilers_dir = repo_root / "src" / "azmy" / "compilers"
 
     assert compilers_dir.is_dir()
     entries = sorted(p.name for p in compilers_dir.iterdir() if p.name != "__pycache__")
-    assert entries == ["__init__.py"], f"unexpected entries: {entries}"
-    assert (compilers_dir / "__init__.py").stat().st_size == 0
+    expected = ["__init__.py", "adapter.py", "contracts.py"]
+    assert entries == expected, f"unexpected entries: {entries}"
+    assert (compilers_dir / "__init__.py").stat().st_size > 0
 
 
 def test_backbone_real_compilers_is_actual_reference() -> None:
