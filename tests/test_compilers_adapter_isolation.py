@@ -146,3 +146,60 @@ def test_compile_spec_fallback_mode_returns_error_on_failure_and_non_callable(
     non_callable = adapter.compile_spec(CompilerRequest(compiler_name="base", spec={}))
     assert non_callable.ok is False
     assert non_callable.error is not None
+
+
+@pytest.mark.parametrize("compiler_name", ("base", "test_generator"))
+def test_auxiliary_modules_fallback_mode_get_and_compile(
+    monkeypatch: pytest.MonkeyPatch,
+    compiler_name: str,
+) -> None:
+    import types
+
+    fake_pkg = types.ModuleType("backbone_agents.compilers")
+    fake_pkg.REGISTRY = {"autogen": object()}  # type: ignore[attr-defined]
+
+    def _raise_missing(name: str) -> object:
+        raise KeyError(f"{name} is not registered")
+
+    fake_pkg.get = _raise_missing  # type: ignore[attr-defined]
+
+    adapter = CompilersAdapter(allow_fallback=True)
+    monkeypatch.setattr(adapter, "_loaded", True)
+    monkeypatch.setattr(adapter, "backbone_linked", True)
+    monkeypatch.setattr(adapter, "_compilers_pkg", fake_pkg)
+
+    assert adapter.get_compiler(compiler_name) is None
+    result = adapter.compile_spec(
+        CompilerRequest(compiler_name=compiler_name, spec={"mode": "aux"})
+    )
+    assert result.ok is False
+    assert result.error is not None
+
+
+@pytest.mark.parametrize("compiler_name", ("base", "test_generator"))
+def test_auxiliary_modules_strict_mode_raises_unavailable(
+    monkeypatch: pytest.MonkeyPatch,
+    compiler_name: str,
+) -> None:
+    import types
+
+    fake_pkg = types.ModuleType("backbone_agents.compilers")
+    fake_pkg.REGISTRY = {"autogen": object()}  # type: ignore[attr-defined]
+
+    def _raise_missing(name: str) -> object:
+        raise KeyError(f"{name} is not registered")
+
+    fake_pkg.get = _raise_missing  # type: ignore[attr-defined]
+
+    adapter = CompilersAdapter(allow_fallback=False)
+    monkeypatch.setattr(adapter, "_loaded", True)
+    monkeypatch.setattr(adapter, "backbone_linked", True)
+    monkeypatch.setattr(adapter, "_compilers_pkg", fake_pkg)
+
+    with pytest.raises(AdapterUnavailableError):
+        adapter.get_compiler(compiler_name)
+
+    with pytest.raises(AdapterUnavailableError):
+        adapter.compile_spec(
+            CompilerRequest(compiler_name=compiler_name, spec={"mode": "aux"})
+        )
