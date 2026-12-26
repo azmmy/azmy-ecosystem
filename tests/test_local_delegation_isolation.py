@@ -483,3 +483,45 @@ def test_local_task_delegation_passes_none_when_metadata_empty(
     )
 
     assert recorded_calls == [("agent-1", ["summarize"], None)]
+
+
+def test_local_task_delegation_complete_and_statistics_after_failed_delegate(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reg_mod = types.ModuleType("backbone_agents.orchestration.agent_registry")
+    reg_mod.AgentRegistry = _FakeAgentRegistry  # type: ignore[attr-defined]
+
+    del_mod = types.ModuleType("backbone_agents.orchestration.task_delegator")
+    del_mod.TaskDelegator = _FakeTaskDelegator  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.agent_registry",
+        reg_mod,
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.task_delegator",
+        del_mod,
+    )
+
+    from azmy.delegation.contracts import DelegationResult
+    from azmy.delegation.local_delegation import LocalTaskDelegation
+
+    delegation = LocalTaskDelegation()
+    task = delegation.create_task("Unmatched task", ["nonexistent-capability"])
+
+    result = delegation.delegate(task.task_id)
+    assert isinstance(result, DelegationResult)
+    assert result.ok is False
+    assert result.agent_id is None
+    assert result.error == "no agent matched required capabilities"
+
+    completed = delegation.complete(task.task_id, {"status": "skipped"})
+    assert completed is None
+
+    stats = delegation.statistics()
+    assert isinstance(stats, dict)
+    assert stats["total"] == 1
+    assert stats["delegated"] == 0
+    assert stats["completed"] == 1
