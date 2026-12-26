@@ -75,3 +75,18 @@ def test_llm_adapter_default_fallback_contract(
     adapter._lazy_load()
     assert adapter.backbone_linked is False
     assert adapter._load_error is not None
+
+
+def test_llm_adapter_strict_mode_raises_adapter_unavailable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from azmy.adapters._errors import AdapterUnavailableError
+
+    _block_backbone_imports(monkeypatch)
+    adapter = LLMIntegrationAdapter(
+        api_endpoint="http://localhost",
+        api_key="test",
+        allow_fallback=False,
+    )
+    with pytest.raises(AdapterUnavailableError):
+        adapter._lazy_load()
