@@ -435,3 +435,51 @@ def test_local_task_delegation_routes_tasks_to_new_capabilities_after_reregister
     assert new_result.ok is True
     assert new_result.agent_id == "agent-1"
     assert new_result.error is None
+
+
+def test_local_task_delegation_passes_none_when_metadata_empty(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reg_mod = types.ModuleType("backbone_agents.orchestration.agent_registry")
+    reg_mod.AgentRegistry = _FakeAgentRegistry  # type: ignore[attr-defined]
+
+    del_mod = types.ModuleType("backbone_agents.orchestration.task_delegator")
+    del_mod.TaskDelegator = _FakeTaskDelegator  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.agent_registry",
+        reg_mod,
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.task_delegator",
+        del_mod,
+    )
+
+    from azmy.delegation.contracts import AgentSpec
+    from azmy.delegation.local_delegation import LocalTaskDelegation
+
+    delegation = LocalTaskDelegation()
+    recorded_calls: list[tuple[str, list[str], object]] = []
+    orig_register = delegation._registry.register
+
+    def _spy_register(
+        agent_id: str,
+        capabilities: list[str],
+        metadata: object = None,
+    ) -> None:
+        recorded_calls.append((agent_id, list(capabilities), metadata))
+        orig_register(agent_id, capabilities, metadata)
+
+    monkeypatch.setattr(delegation._registry, "register", _spy_register)
+
+    delegation.register_agent(
+        AgentSpec(
+            agent_id="agent-1",
+            capabilities=("summarize",),
+            metadata={},
+        )
+    )
+
+    assert recorded_calls == [("agent-1", ["summarize"], None)]
