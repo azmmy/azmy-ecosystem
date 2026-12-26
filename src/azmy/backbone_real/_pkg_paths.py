@@ -1,0 +1,36 @@
+from __future__ import annotations
+
+import importlib
+import importlib.util
+from pathlib import Path
+from types import ModuleType
+
+
+def resolve_backbone_prefix() -> str:
+    """يعيد بادئة الحزمة المتاحة فعلياً في البيئة الحالية."""
+    if importlib.util.find_spec("backbone_agents") is not None:
+        return "backbone_agents"
+    return "azmy.backbone_real"
+
+
+def import_backbone_module(suffix: str) -> ModuleType:
+    """يستورد وحدة فرعية مثل 'agents.specialists.vision_agent' مع fallback آمن."""
+    clean_suffix = suffix.lstrip(".")
+    prefix = resolve_backbone_prefix()
+    try:
+        return importlib.import_module(f"{prefix}.{clean_suffix}")
+    except ModuleNotFoundError:
+        alt = "azmy.backbone_real" if prefix == "backbone_agents" else "backbone_agents"
+        return importlib.import_module(f"{alt}.{clean_suffix}")
+
+
+def resolve_specialists_dir(project_root: Path | None = None) -> Path:
+    """يحل مسار مجلد المتخصصين دون الاعتماد على مسار ثابت قديم."""
+    if project_root is not None:
+        candidate = (
+            project_root / "src" / "azmy" / "backbone_real" / "agents" / "specialists"
+        )
+        if candidate.parent.exists():
+            return candidate
+        return project_root / "src" / "backbone_agents" / "agents" / "specialists"
+    return Path(__file__).resolve().parent / "agents" / "specialists"
