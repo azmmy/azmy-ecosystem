@@ -1,5 +1,8 @@
 from __future__ import annotations
-from backbone_agents.llm.constants import DEFAULT_COMPILER_MODEL
+try:
+    from backbone_agents.llm.constants import DEFAULT_COMPILER_MODEL
+except ModuleNotFoundError:
+    from ..llm.constants import DEFAULT_COMPILER_MODEL
 """Unified compiler contract and shared helpers for Backbone Agents compilers."""
 
 from abc import ABC, abstractmethod

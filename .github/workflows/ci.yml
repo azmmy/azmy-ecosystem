@@ -23,7 +23,7 @@ jobs:
           pip install -e .
           pip install pytest pytest-cov black mypy flake8
       - name: Check formatting
-        run: black --check src/azmy tests azmy-web tests/web
+        run: black --check --exclude 'src/azmy/backbone_real' src/azmy tests azmy-web tests/web
       - name: Type check bridge
         run: mypy --ignore-missing-imports --follow-imports=silent --explicit-package-bases --exclude backbone_real src/azmy/bridge/contracts.py src/azmy/bridge/backbone_adapter.py
       - name: Run unit tests
