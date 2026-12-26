@@ -32,6 +32,12 @@ _WRAPPER_TO_BACKBONE: dict[str, list[str]] = {
     "workflow": ["workflow_engine"],
     "llm_integration": ["llm_integration"],
     "learning": ["learning"],
+    "compilers": ["compilers", "framework_adapters"],
+    "hardware_compilers": ["hardware_compilers"],
+    "multimodal_compilers": ["multimodal_compilers"],
+    "workflow_compiler": ["workflow_compiler"],
+    "multi_agent": ["multi_agent"],
+    "reverse_engine": ["reverse_engine"],
 }
 
 
@@ -110,6 +116,12 @@ def detect_capabilities() -> Capabilities:
         "workflow",
         "llm_integration",
         "learning",
+        "compilers",
+        "hardware_compilers",
+        "multimodal_compilers",
+        "workflow_compiler",
+        "multi_agent",
+        "reverse_engine",
     ]
     wrapped_backbone: list[str] = []
     for azmy_name in wrapped:
@@ -127,13 +139,5 @@ def detect_capabilities() -> Capabilities:
         modules=modules,
         wrapped_modules=wrapped,
         wrapped_backbone_modules=wrapped_backbone,
-        unwrapped_backbone_modules=[
-            "compilers",
-            "framework_adapters",
-            "hardware_compilers",
-            "multimodal_compilers",
-            "workflow_compiler",
-            "multi_agent",
-            "reverse_engine",
-        ],
+        unwrapped_backbone_modules=[],
     )
