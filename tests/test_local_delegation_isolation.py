@@ -284,3 +284,53 @@ def test_local_task_delegation_create_task_raises_without_task_id(
         match="TaskDelegator.create_task returned no task_id",
     ):
         delegation.create_task("Missing id task", ["summarize"])
+
+
+def test_local_task_delegation_can_re_register_agent_after_unregister(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reg_mod = types.ModuleType("backbone_agents.orchestration.agent_registry")
+    reg_mod.AgentRegistry = _FakeAgentRegistry  # type: ignore[attr-defined]
+
+    del_mod = types.ModuleType("backbone_agents.orchestration.task_delegator")
+    del_mod.TaskDelegator = _FakeTaskDelegator  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.agent_registry",
+        reg_mod,
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.task_delegator",
+        del_mod,
+    )
+
+    from azmy.delegation.contracts import AgentSpec
+    from azmy.delegation.local_delegation import LocalTaskDelegation
+
+    delegation = LocalTaskDelegation()
+    delegation.register_agent(
+        AgentSpec(
+            agent_id="agent-1",
+            capabilities=("summarize",),
+            metadata={"role": "analyst"},
+        )
+    )
+
+    assert delegation.unregister_agent("agent-1") is True
+    assert delegation._registry.get_all_agents() == []
+
+    delegation.register_agent(
+        AgentSpec(
+            agent_id="agent-1",
+            capabilities=("translate", "arabic"),
+            metadata={"role": "translator"},
+        )
+    )
+
+    agents = delegation._registry.get_all_agents()
+    assert len(agents) == 1
+    assert agents[0].agent_id == "agent-1"
+    assert agents[0].capabilities == ["translate", "arabic"]
+    assert agents[0].metadata == {"role": "translator"}
