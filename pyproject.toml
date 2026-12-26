@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "azmy-ecosystem"
-version = "3.17.8"
+version = "3.17.9"
 description = "منظومة عزمي: إطار عمل لتوليد أنظمة الذكاء الاصطناعي متعددة الوكلاء"
 readme = "README.md"
 requires-python = ">=3.10"
