@@ -62,8 +62,27 @@ class _FakeTaskDelegator:
         _, required = self._tasks[task_id]
         for agent in self.registry.get_all_agents():
             if all(cap in agent.capabilities for cap in required):
+                if not hasattr(self, "_assignments"):
+                    self._assignments: dict[str, str] = {}
+                    self._completed: dict[str, object] = {}
+                self._assignments[task_id] = agent.agent_id
                 return agent.agent_id
         return None
+
+    def complete_task(self, task_id: str, result: object) -> None:
+        if not hasattr(self, "_completed"):
+            self._completed = {}
+        self._completed[task_id] = result
+
+    def get_task_statistics(self) -> dict[str, int]:
+        tasks = getattr(self, "_tasks", {})
+        assignments = getattr(self, "_assignments", {})
+        completed = getattr(self, "_completed", {})
+        return {
+            "total": len(tasks),
+            "delegated": len(assignments),
+            "completed": len(completed),
+        }
 
 
 def test_local_task_delegation_starts_with_empty_registry_and_registers_one_agent(
@@ -183,3 +202,50 @@ def test_local_task_delegation_delegate_returns_failure_on_unmatched_capabilitie
     assert result.agent_id is None
     assert result.ok is False
     assert result.error == "no agent matched required capabilities"
+
+
+def test_local_task_delegation_delegate_complete_and_statistics(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reg_mod = types.ModuleType("backbone_agents.orchestration.agent_registry")
+    reg_mod.AgentRegistry = _FakeAgentRegistry  # type: ignore[attr-defined]
+
+    del_mod = types.ModuleType("backbone_agents.orchestration.task_delegator")
+    del_mod.TaskDelegator = _FakeTaskDelegator  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.agent_registry",
+        reg_mod,
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.task_delegator",
+        del_mod,
+    )
+
+    from azmy.delegation.contracts import AgentSpec, DelegationResult
+    from azmy.delegation.local_delegation import LocalTaskDelegation
+
+    delegation = LocalTaskDelegation()
+    delegation.register_agent(
+        AgentSpec(
+            agent_id="agent-1",
+            capabilities=("summarize", "arabic"),
+            metadata={"role": "analyst"},
+        )
+    )
+
+    task = delegation.create_task("Summarize report", ["summarize"])
+    result = delegation.delegate(task.task_id)
+
+    assert isinstance(result, DelegationResult)
+    assert result.task_id == task.task_id
+    assert result.agent_id == "agent-1"
+    assert result.ok is True
+    assert result.error is None
+
+    delegation.complete(task.task_id, {"summary": "done"})
+    stats = delegation.statistics()
+
+    assert stats == {"total": 1, "delegated": 1, "completed": 1}
