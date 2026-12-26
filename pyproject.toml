@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "azmy-ecosystem"
-version = "3.17.6"
+version = "3.17.7"
 description = "منظومة عزمي: إطار عمل لتوليد أنظمة الذكاء الاصطناعي متعددة الوكلاء"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -44,3 +44,8 @@ include-package-data = true
 [tool.setuptools.package-data]
 azmy = ["*.json", "*.yaml", "*.yml", "*.md"]
 "azmy.backbone_real" = ["**/*.json", "**/*.yaml", "**/*.yml", "**/*.md", "**/*.txt"]
+
+[tool.black]
+extend-exclude = """(?x)
+  ^src/azmy/backbone_real/
+"""
