@@ -84,3 +84,40 @@ def test_local_task_delegation_starts_with_empty_registry_and_registers_one_agen
     assert agents[0].agent_id == "agent-1"
     assert agents[0].capabilities == ["summarize"]
     assert agents[0].metadata == {"role": "analyst"}
+
+
+def test_local_task_delegation_unregister_agent_returns_bool(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reg_mod = types.ModuleType("backbone_agents.orchestration.agent_registry")
+    reg_mod.AgentRegistry = _FakeAgentRegistry  # type: ignore[attr-defined]
+
+    del_mod = types.ModuleType("backbone_agents.orchestration.task_delegator")
+    del_mod.TaskDelegator = _FakeTaskDelegator  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.agent_registry",
+        reg_mod,
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.task_delegator",
+        del_mod,
+    )
+
+    from azmy.delegation.contracts import AgentSpec
+    from azmy.delegation.local_delegation import LocalTaskDelegation
+
+    delegation = LocalTaskDelegation()
+    delegation.register_agent(
+        AgentSpec(
+            agent_id="agent-1",
+            capabilities=("summarize",),
+            metadata={"role": "analyst"},
+        )
+    )
+
+    assert delegation.unregister_agent("agent-1") is True
+    assert delegation._registry.get_all_agents() == []
+    assert delegation.unregister_agent("missing-agent") is False
