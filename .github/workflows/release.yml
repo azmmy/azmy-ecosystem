@@ -38,6 +38,22 @@ jobs:
       - name: Build sdist and wheel
         run: python -m build
 
+      - name: Guard wheel contents for backbone_real
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, zipfile
+          wheels = sorted(glob.glob("dist/azmy_ecosystem-*.whl"))
+          assert wheels, "No wheel found"
+          with zipfile.ZipFile(wheels[-1]) as zf:
+              names = zf.namelist()
+              symlinks = [i.filename for i in zf.infolist() if ((i.external_attr >> 16) & 0o170000) == 0o120000]
+              leaked = [n for n in names if "data/com.termux" in n or "systems/backbone" in n]
+              assert "azmy/backbone_real/__init__.py" in names
+              assert not symlinks, symlinks
+              assert not leaked, leaked
+          PY
+
       - name: Verify distributions
         run: twine check dist/*
 
@@ -47,24 +63,3 @@ jobs:
           name: dist-packages
           path: dist/*
           retention-days: 7
-
-  publish-pypi:
-    needs: build-and-verify
-    runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/p/azmy-ecosystem
-    permissions:
-      id-token: write
-    steps:
-      - name: Download release artifacts
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: dist-packages
-          path: dist
-
-      - name: Publish to PyPI via Trusted Publishing (OIDC)
-        uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          packages-dir: dist
-          skip-existing: true
