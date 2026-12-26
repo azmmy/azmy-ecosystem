@@ -7,8 +7,15 @@ Format: b'BACK' || salt(16) || nonce(12) || tag(16) || ciphertext.
 from __future__ import annotations
 import os
 from hashlib import pbkdf2_hmac
-from Crypto.Cipher import AES
-from Crypto.Random import get_random_bytes
+
+
+def _load_aes_backend():
+    try:
+        from Crypto.Cipher import AES
+        from Crypto.Random import get_random_bytes
+    except ImportError as exc:
+        raise ImportError("Please install pycryptodome: pip install pycryptodome") from exc
+    return AES, get_random_bytes
 
 MAGIC = b"BACK"
 SALT_LEN = 16
@@ -23,10 +30,10 @@ def _derive_key(password: str, salt: bytes) -> bytes:
 
 def encrypt_data(data: bytes, password: str) -> bytes:
     """Encrypt data with AES-GCM. Returns framed token."""
-    salt = get_random_bytes(SALT_LEN)
-    nonce = get_random_bytes(NONCE_LEN)
+    salt = (_load_aes_backend()[1])(SALT_LEN)
+    nonce = (_load_aes_backend()[1])(NONCE_LEN)
     key = _derive_key(password, salt)
-    cipher = AES.new(key, AES.MODE_GCM, nonce=nonce)
+    cipher = (_load_aes_backend()[0]).new(key, AES.MODE_GCM, nonce=nonce)
     ct, tag = cipher.encrypt_and_digest(data)
     return MAGIC + salt + nonce + tag + ct
 
@@ -42,7 +49,7 @@ def decrypt_data(token: bytes, password: str) -> bytes:
     tag = token[offset:offset + TAG_LEN]; offset += TAG_LEN
     ct = token[offset:]
     key = _derive_key(password, salt)
-    cipher = AES.new(key, AES.MODE_GCM, nonce=nonce)
+    cipher = (_load_aes_backend()[0]).new(key, AES.MODE_GCM, nonce=nonce)
     try:
         return cipher.decrypt_and_verify(ct, tag)
     except ValueError as e:

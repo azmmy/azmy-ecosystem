@@ -9,11 +9,18 @@ import os
 import re
 from typing import Any
 
-from google import genai
-from google.genai import types
 
 from .metrics import track
 from .telemetry import trace
+
+
+def _load_genai():
+    try:
+        from google import genai
+        from google.genai import types
+    except ImportError as exc:
+        raise ImportError("Please install google-genai: pip install google-genai") from exc
+    return genai, types
 
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
@@ -84,14 +91,14 @@ def judge(
 
     prompt = _build_prompt(response, criteria)
 
-    client = genai.Client(api_key=api_key)
+    client = (_load_genai()[0]).Client(api_key=api_key)
     try:
         with trace("judge", {"model": model}):
             with track("judge", model=model) as metrics:
                 result = client.models.generate_content(
                 model=model,
                 contents=prompt,
-                config=types.GenerateContentConfig(
+                config=(_load_genai()[1]).GenerateContentConfig(
                     temperature=0.1,
                     response_mime_type="application/json",
                 ),

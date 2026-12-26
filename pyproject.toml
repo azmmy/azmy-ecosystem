@@ -37,6 +37,8 @@ markers = [
 
 [project.optional-dependencies]
 backbone = []
+crypto = ["pycryptodome", "purecrypt"]
+judge = ["google-genai"]
 
 [tool.setuptools]
 include-package-data = true
