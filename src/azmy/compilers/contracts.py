@@ -25,6 +25,12 @@ AUXILIARY_COMPILER_MODULES: tuple[str, ...] = (
     "test_generator",
 )
 
+SUPPORTED_FRAMEWORK_ADAPTERS: tuple[str, ...] = (
+    "crewai_compiler",
+    "langchain_compiler",
+    "llamaindex_compiler",
+)
+
 
 @dataclass(frozen=True)
 class CompilerRequest:
