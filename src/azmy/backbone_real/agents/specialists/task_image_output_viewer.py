@@ -237,7 +237,10 @@ def render_arabic_card_png(
 ) -> Path:
     """يرسم بطاقة PNG واضحة بالعربية عبر PIL مع fallback آمن عند غياب الخط أو المكتبات."""
     from PIL import Image, ImageDraw, ImageFont
-    from backbone_agents.utils.arabic_display import shape_for_display
+    try:
+        from backbone_agents.utils.arabic_display import shape_for_display
+    except ModuleNotFoundError:
+        from azmy.backbone_real.utils.arabic_display import shape_for_display
 
     target = Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -300,7 +303,10 @@ def write_readable_reports(
     return txt_file, md_file
 
 def print_display_screen_summary(screen) -> None:
-    from backbone_agents.utils.arabic_display import render_outputs_summary
+    try:
+        from backbone_agents.utils.arabic_display import render_outputs_summary
+    except ModuleNotFoundError:
+        from azmy.backbone_real.utils.arabic_display import render_outputs_summary
 
     items = getattr(screen, "items", []) or []
     paths = [getattr(it, "file_path", "") for it in items if getattr(it, "file_path", "")]

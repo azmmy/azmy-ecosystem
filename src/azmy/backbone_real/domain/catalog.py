@@ -1,7 +1,10 @@
 from __future__ import annotations
 from pathlib import Path
 
-from backbone_agents.domain.manifest_protocol import DomainLibraryBroker, DomainManifest
+try:
+    from backbone_agents.domain.manifest_protocol import DomainLibraryBroker, DomainManifest
+except ModuleNotFoundError:
+    from azmy.backbone_real.domain.manifest_protocol import DomainLibraryBroker, DomainManifest
 
 
 def build_default_broker(*, include_isolated_domains: bool = True) -> DomainLibraryBroker:

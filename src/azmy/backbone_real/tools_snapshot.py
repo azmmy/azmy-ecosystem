@@ -1,7 +1,10 @@
 """backbone snapshot — create a checksum snapshot of a project."""
 from __future__ import annotations
 import hashlib
-from backbone_agents.paths import get_projects_dir
+try:
+    from backbone_agents.paths import get_projects_dir
+except ModuleNotFoundError:
+    from azmy.backbone_real.paths import get_projects_dir
 import json
 import time
 from pathlib import Path

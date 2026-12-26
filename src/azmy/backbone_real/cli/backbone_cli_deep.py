@@ -1,8 +1,17 @@
 import sys
 import argparse
-from backbone_agents.gpu.sass_inspector import SASSInspector
-from backbone_agents.gpu.stall_analyzer import AdvancedStallAnalyzer
-from backbone_agents.gpu.auto_tuner import JITAutoTuner
+try:
+    from backbone_agents.gpu.sass_inspector import SASSInspector
+except ModuleNotFoundError:
+    from azmy.backbone_real.gpu.sass_inspector import SASSInspector
+try:
+    from backbone_agents.gpu.stall_analyzer import AdvancedStallAnalyzer
+except ModuleNotFoundError:
+    from azmy.backbone_real.gpu.stall_analyzer import AdvancedStallAnalyzer
+try:
+    from backbone_agents.gpu.auto_tuner import JITAutoTuner
+except ModuleNotFoundError:
+    from azmy.backbone_real.gpu.auto_tuner import JITAutoTuner
 
 def main():
     parser = argparse.ArgumentParser(description="Backbone Agents Deep SASS & Compiler CLI v2.30.1")

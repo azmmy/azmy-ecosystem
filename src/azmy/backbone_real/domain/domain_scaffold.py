@@ -3,7 +3,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from backbone_agents.domain.manifest_protocol import DomainManifest
+try:
+    from backbone_agents.domain.manifest_protocol import DomainManifest
+except ModuleNotFoundError:
+    from azmy.backbone_real.domain.manifest_protocol import DomainManifest
 
 
 def create_domain_workspace(

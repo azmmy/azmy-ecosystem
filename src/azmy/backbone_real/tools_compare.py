@@ -1,7 +1,10 @@
 """backbone compare — compare two contracts (projects)."""
 from __future__ import annotations
 import json
-from backbone_agents.paths import get_projects_dir
+try:
+    from backbone_agents.paths import get_projects_dir
+except ModuleNotFoundError:
+    from azmy.backbone_real.paths import get_projects_dir
 from pathlib import Path
 
 

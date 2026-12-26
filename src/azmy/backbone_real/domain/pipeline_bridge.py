@@ -7,12 +7,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-from backbone_agents.domain.domain_dispatcher import DomainExecutionPlan
-from backbone_agents.domain.scoped_test_runner import (
-    TestExecutionDirective,
-    plan_scoped_execution,
-)
-from backbone_agents.pipelines.test_pipeline import TestPipeline, TestReport
+try:
+    from backbone_agents.domain.domain_dispatcher import DomainExecutionPlan
+except ModuleNotFoundError:
+    from azmy.backbone_real.domain.domain_dispatcher import DomainExecutionPlan
+try:
+    from backbone_agents.domain.scoped_test_runner import TestExecutionDirective, plan_scoped_execution
+except ModuleNotFoundError:
+    from azmy.backbone_real.domain.scoped_test_runner import TestExecutionDirective, plan_scoped_execution
+try:
+    from backbone_agents.pipelines.test_pipeline import TestPipeline, TestReport
+except ModuleNotFoundError:
+    from azmy.backbone_real.pipelines.test_pipeline import TestPipeline, TestReport
 
 
 @dataclass(frozen=True)

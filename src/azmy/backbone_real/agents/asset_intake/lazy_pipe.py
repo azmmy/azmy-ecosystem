@@ -124,7 +124,10 @@ async def dispatch_negotiation_message(
     message: Any,
 ) -> dict[str, Any]:
     """استقبال NegotiationMessage عبر SecureNegotiationBus الأساسي وتمريرها للأنبوب الكسول بعد التحقق."""
-    from backbone_agents.negotiation.message_schema import MessageType
+    try:
+        from backbone_agents.negotiation.message_schema import MessageType
+    except ModuleNotFoundError:
+        from azmy.backbone_real.negotiation.message_schema import MessageType
 
     if hasattr(message, "is_expired") and message.is_expired():
         return {"ok": False, "error": "message_expired", "reply_to": message.message_id, "pipe_id": pipe.spec.pipe_id}

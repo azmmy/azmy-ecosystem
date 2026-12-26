@@ -1,6 +1,9 @@
 """قراءة تكوين LLM من مصادر متعددة."""
 from __future__ import annotations
-from backbone_agents.llm.constants import DEFAULT_LLM_MODEL
+try:
+    from backbone_agents.llm.constants import DEFAULT_LLM_MODEL
+except ModuleNotFoundError:
+    from azmy.backbone_real.llm.constants import DEFAULT_LLM_MODEL
 import os
 from pathlib import Path
 from typing import Optional
