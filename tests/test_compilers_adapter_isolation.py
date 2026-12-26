@@ -203,3 +203,33 @@ def test_auxiliary_modules_strict_mode_raises_unavailable(
         adapter.compile_spec(
             CompilerRequest(compiler_name=compiler_name, spec={"mode": "aux"})
         )
+
+
+def test_compile_spec_success_forwards_options_and_returns_result(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    captured: list[tuple[dict[str, object], dict[str, object]]] = []
+
+    class _CallableCompiler:
+        def compile(
+            self, spec: dict[str, object], **options: object
+        ) -> dict[str, object]:
+            captured.append((dict(spec), dict(options)))
+            return {"compiled": True, "node_count": len(spec.get("nodes", []))}
+
+    adapter = CompilersAdapter(allow_fallback=False)
+    monkeypatch.setattr(adapter, "get_compiler", lambda _name: _CallableCompiler())
+
+    request = CompilerRequest(
+        compiler_name="langgraph",
+        spec={"nodes": ["start", "end"]},
+        options={"optimize": True, "target": "graph"},
+    )
+    result = adapter.compile_spec(request)
+
+    assert result.ok is True
+    assert result.error is None
+    assert result.output == {"compiled": True, "node_count": 2}
+    assert captured == [
+        ({"nodes": ["start", "end"]}, {"optimize": True, "target": "graph"})
+    ]
