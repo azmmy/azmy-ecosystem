@@ -241,3 +241,33 @@ def test_auxiliary_compiler_modules_contract_matches_supported_compilers() -> No
     assert AUXILIARY_COMPILER_MODULES == ("base", "test_generator")
     assert len(SUPPORTED_COMPILERS) == 12
     assert set(AUXILIARY_COMPILER_MODULES).issubset(SUPPORTED_COMPILERS)
+
+
+def test_compile_spec_callable_compiler_with_empty_options(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    captured: list[tuple[dict[str, object], dict[str, object]]] = []
+
+    class _DunderCallCompiler:
+        def __call__(
+            self,
+            spec: dict[str, object],
+            **options: object,
+        ) -> dict[str, object]:
+            captured.append((dict(spec), dict(options)))
+            return {"via": "__call__", "keys": sorted(spec.keys())}
+
+    adapter = CompilersAdapter(allow_fallback=False)
+    monkeypatch.setattr(adapter, "get_compiler", lambda _name: _DunderCallCompiler())
+
+    request = CompilerRequest(
+        compiler_name="smolagents",
+        spec={"prompt": "hello"},
+        options={},
+    )
+    result = adapter.compile_spec(request)
+
+    assert result.ok is True
+    assert result.error is None
+    assert result.output == {"via": "__call__", "keys": ["prompt"]}
+    assert captured == [({"prompt": "hello"}, {})]
