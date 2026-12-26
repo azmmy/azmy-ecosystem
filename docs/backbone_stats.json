@@ -73,29 +73,37 @@
     "negotiation": true,
     "orchestration": true,
     "distributed": true,
-    "reverse_engine": true
+    "reverse_engine": true,
+    "learning": true
   },
   "wrapped_modules": [
     "delegation",
     "swarms",
     "messaging",
     "workflow",
-    "llm_integration"
-  ],
-  "wrapped_backbone_modules": [
-    "distributed",
     "llm_integration",
-    "negotiation",
-    "orchestration",
-    "workflow_engine"
-  ],
-  "unwrapped_backbone_modules": [
+    "learning",
     "compilers",
-    "framework_adapters",
     "hardware_compilers",
     "multimodal_compilers",
     "workflow_compiler",
     "multi_agent",
     "reverse_engine"
-  ]
+  ],
+  "wrapped_backbone_modules": [
+    "compilers",
+    "distributed",
+    "framework_adapters",
+    "hardware_compilers",
+    "learning",
+    "llm_integration",
+    "multi_agent",
+    "multimodal_compilers",
+    "negotiation",
+    "orchestration",
+    "reverse_engine",
+    "workflow_compiler",
+    "workflow_engine"
+  ],
+  "unwrapped_backbone_modules": []
 }
