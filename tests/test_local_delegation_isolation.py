@@ -249,3 +249,38 @@ def test_local_task_delegation_delegate_complete_and_statistics(
     stats = delegation.statistics()
 
     assert stats == {"total": 1, "delegated": 1, "completed": 1}
+
+
+def test_local_task_delegation_create_task_raises_without_task_id(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class _TaskWithoutIdDelegator(_FakeTaskDelegator):
+        def create_task(self, description: str, capabilities: list[str]) -> object:
+            return object()
+
+    reg_mod = types.ModuleType("backbone_agents.orchestration.agent_registry")
+    reg_mod.AgentRegistry = _FakeAgentRegistry  # type: ignore[attr-defined]
+
+    del_mod = types.ModuleType("backbone_agents.orchestration.task_delegator")
+    del_mod.TaskDelegator = _TaskWithoutIdDelegator  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.agent_registry",
+        reg_mod,
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.task_delegator",
+        del_mod,
+    )
+
+    from azmy.delegation.local_delegation import LocalTaskDelegation
+
+    delegation = LocalTaskDelegation()
+
+    with pytest.raises(
+        RuntimeError,
+        match="TaskDelegator.create_task returned no task_id",
+    ):
+        delegation.create_task("Missing id task", ["summarize"])
