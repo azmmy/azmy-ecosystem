@@ -212,8 +212,14 @@ except Exception as e:
                                 filtered_env = active_policy.filter_env(dict(os.environ)) if active_policy else dict(os.environ)
 
                                 # إضافة PYTHONPATH المشتق من موقع الحزمة الفعلي لضمان عمل الاستيراد في الـ subprocess
-                                import backbone_agents
-                                pkg_root = str(Path(backbone_agents.__file__).resolve().parent.parent)
+                                try:
+                                    import backbone_agents
+
+                                    pkg_root = str(Path(backbone_agents.__file__).resolve().parent.parent)
+                                except ModuleNotFoundError:
+                                    import azmy.backbone_real as _backbone_real
+
+                                    pkg_root = str(Path(_backbone_real.__file__).resolve().parents[2])
                                 filtered_env["PYTHONPATH"] = pkg_root + os.pathsep + filtered_env.get("PYTHONPATH", "")
                                 timeout_val = timeout_s if timeout_s is not None else 10.0
                                 
