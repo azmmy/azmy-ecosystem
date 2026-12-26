@@ -46,6 +46,9 @@ azmy = ["*.json", "*.yaml", "*.yml", "*.md"]
 "azmy.backbone_real" = ["**/*.json", "**/*.yaml", "**/*.yml", "**/*.md", "**/*.txt"]
 
 [tool.black]
+force-exclude = """(?x)
+  ^src/azmy/backbone_real/
+"""
 extend-exclude = """(?x)
   ^src/azmy/backbone_real/
 """
