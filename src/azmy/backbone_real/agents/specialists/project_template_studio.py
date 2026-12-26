@@ -271,10 +271,10 @@ class ProjectTemplateStudio:
 
 def export_template_arabic_bundle(template_data: dict, output_dir: str | Path) -> dict[str, Path]:
     """يولّد بطاقة PNG عربية وتقريرين نصيين (.txt و .md) لملف القالب."""
-    from backbone_agents.agents.specialists.task_image_output_viewer import (
-        render_arabic_card_png,
-        write_readable_reports,
-    )
+    try:
+        from backbone_agents.agents.specialists.task_image_output_viewer import render_arabic_card_png, write_readable_reports
+    except ModuleNotFoundError:
+        from azmy.backbone_real.agents.specialists.task_image_output_viewer import render_arabic_card_png, write_readable_reports
 
     out = Path(output_dir)
     title = str(template_data.get("name") or "قالب مشروع")

@@ -1,6 +1,9 @@
 """مزودو LLM — Gemini, OpenAI, Offline."""
 from __future__ import annotations
-from backbone_agents.llm.constants import DEFAULT_LLM_MODEL
+try:
+    from backbone_agents.llm.constants import DEFAULT_LLM_MODEL
+except ModuleNotFoundError:
+    from azmy.backbone_real.llm.constants import DEFAULT_LLM_MODEL
 import json
 import urllib.request
 from typing import Optional

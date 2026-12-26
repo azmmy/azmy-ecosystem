@@ -16,35 +16,59 @@ def _ensure_src_on_path() -> None:
 def _create_agent(agent_key: str):
     key = agent_key.lower()
     if key == "video":
-        from backbone_agents.agents.specialists import VideoAgent
+        try:
+            from backbone_agents.agents.specialists import VideoAgent
+        except ModuleNotFoundError:
+            from azmy.backbone_real.agents.specialists import VideoAgent
 
         return VideoAgent()
     if key == "audio":
-        from backbone_agents.agents.specialists import AudioAgent
+        try:
+            from backbone_agents.agents.specialists import AudioAgent
+        except ModuleNotFoundError:
+            from azmy.backbone_real.agents.specialists import AudioAgent
 
         return AudioAgent()
     if key == "vision":
-        from backbone_agents.agents.specialists import VisionAgent
+        try:
+            from backbone_agents.agents.specialists import VisionAgent
+        except ModuleNotFoundError:
+            from azmy.backbone_real.agents.specialists import VisionAgent
 
         return VisionAgent()
     if key == "pdf":
-        from backbone_agents.agents.specialists import PDFAgent
+        try:
+            from backbone_agents.agents.specialists import PDFAgent
+        except ModuleNotFoundError:
+            from azmy.backbone_real.agents.specialists import PDFAgent
 
         return PDFAgent()
     if key == "xray":
-        from backbone_agents.agents.patterns import XRayAgent
+        try:
+            from backbone_agents.agents.patterns import XRayAgent
+        except ModuleNotFoundError:
+            from azmy.backbone_real.agents.patterns import XRayAgent
 
         return XRayAgent()
     if key == "thermal":
-        from backbone_agents.agents.patterns import ThermalSensorAgent
+        try:
+            from backbone_agents.agents.patterns import ThermalSensorAgent
+        except ModuleNotFoundError:
+            from azmy.backbone_real.agents.patterns import ThermalSensorAgent
 
         return ThermalSensorAgent()
     if key == "investment":
-        from backbone_agents.agents.patterns import InvestmentAgent
+        try:
+            from backbone_agents.agents.patterns import InvestmentAgent
+        except ModuleNotFoundError:
+            from azmy.backbone_real.agents.patterns import InvestmentAgent
 
         return InvestmentAgent()
     if key == "contract":
-        from backbone_agents.agents.patterns import ContractAgent
+        try:
+            from backbone_agents.agents.patterns import ContractAgent
+        except ModuleNotFoundError:
+            from azmy.backbone_real.agents.patterns import ContractAgent
 
         return ContractAgent()
     return None
@@ -76,7 +100,10 @@ async def process_item(request: ProcessRequest) -> Dict[str, Any]:
 @app.get("/health")
 async def health_check():
     """فحص شامل لصحة النظام."""
-    from backbone_agents.agents.monitoring.health_monitor_agent import HealthMonitorAgent
+    try:
+        from backbone_agents.agents.monitoring.health_monitor_agent import HealthMonitorAgent
+    except ModuleNotFoundError:
+        from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
     
     monitor = HealthMonitorAgent()
     report = monitor.check_system({"status": "healthy"})
@@ -95,7 +122,10 @@ async def health_check():
 @app.get("/health/detailed")
 async def detailed_health_check():
     """تقرير صحة مفصل."""
-    from backbone_agents.agents.monitoring.health_monitor_agent import HealthMonitorAgent
+    try:
+        from backbone_agents.agents.monitoring.health_monitor_agent import HealthMonitorAgent
+    except ModuleNotFoundError:
+        from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
     
     monitor = HealthMonitorAgent()
     return monitor.check_system({"status": "healthy"})

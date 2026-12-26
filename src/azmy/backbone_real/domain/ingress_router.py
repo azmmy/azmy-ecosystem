@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from backbone_agents.domain.domain_dispatcher import DomainAgentDispatcher, DomainExecutionPlan
+try:
+    from backbone_agents.domain.domain_dispatcher import DomainAgentDispatcher, DomainExecutionPlan
+except ModuleNotFoundError:
+    from azmy.backbone_real.domain.domain_dispatcher import DomainAgentDispatcher, DomainExecutionPlan
 
 
 @dataclass(frozen=True)

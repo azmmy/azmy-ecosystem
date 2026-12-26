@@ -4,7 +4,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from backbone_agents.assets import usb_loader
+try:
+    from backbone_agents.assets import usb_loader
+except ModuleNotFoundError:
+    from azmy.backbone_real.assets import usb_loader
 
 
 class DigitalAssetManager:

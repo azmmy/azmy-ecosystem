@@ -1,9 +1,21 @@
 from pathlib import Path
 from typing import Any, Dict, List
-from backbone_agents.backup.manager import AgentBackupSystem
-from backbone_agents.generator.agent_generator import AgentGenerator
-from backbone_agents.k8s.operator import AgentDeploymentSpec, KubernetesAgentOperator
-from backbone_agents.plugins.manager import PluginManager
+try:
+    from backbone_agents.backup.manager import AgentBackupSystem
+except ModuleNotFoundError:
+    from azmy.backbone_real.backup.manager import AgentBackupSystem
+try:
+    from backbone_agents.generator.agent_generator import AgentGenerator
+except ModuleNotFoundError:
+    from azmy.backbone_real.generator.agent_generator import AgentGenerator
+try:
+    from backbone_agents.k8s.operator import AgentDeploymentSpec, KubernetesAgentOperator
+except ModuleNotFoundError:
+    from azmy.backbone_real.k8s.operator import AgentDeploymentSpec, KubernetesAgentOperator
+try:
+    from backbone_agents.plugins.manager import PluginManager
+except ModuleNotFoundError:
+    from azmy.backbone_real.plugins.manager import PluginManager
 
 
 class ScalingHub:

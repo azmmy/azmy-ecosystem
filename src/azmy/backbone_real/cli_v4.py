@@ -2,7 +2,10 @@
 # -*- coding: utf-8 -*-
 """Backbone Agents CLI v4.0 — REGISTRY-based."""
 from __future__ import annotations
-from backbone_agents.llm.constants import DEFAULT_COMPILER_MODEL
+try:
+    from backbone_agents.llm.constants import DEFAULT_COMPILER_MODEL
+except ModuleNotFoundError:
+    from azmy.backbone_real.llm.constants import DEFAULT_COMPILER_MODEL
 
 import argparse
 import json

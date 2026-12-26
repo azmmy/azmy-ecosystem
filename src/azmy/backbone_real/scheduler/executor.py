@@ -1,7 +1,10 @@
 """الجدولة — تنفيذ المهام المستحقة."""
 from __future__ import annotations
 import logging
-from backbone_agents.paths import get_projects_dir
+try:
+    from backbone_agents.paths import get_projects_dir
+except ModuleNotFoundError:
+    from azmy.backbone_real.paths import get_projects_dir
 from datetime import datetime
 from pathlib import Path
 

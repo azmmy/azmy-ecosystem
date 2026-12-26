@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from backbone_agents.domain.manifest_protocol import (
-    DomainLibraryBroker,
-    DomainResourceRequest,
-    ScopedTestPlan,
-)
+try:
+    from backbone_agents.domain.manifest_protocol import DomainLibraryBroker, DomainResourceRequest, ScopedTestPlan
+except ModuleNotFoundError:
+    from azmy.backbone_real.domain.manifest_protocol import DomainLibraryBroker, DomainResourceRequest, ScopedTestPlan
 
 
 @dataclass(frozen=True)
