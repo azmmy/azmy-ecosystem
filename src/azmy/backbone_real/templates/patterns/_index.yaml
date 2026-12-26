@@ -1,0 +1,15 @@
+version: 1.1.0
+last_updated: 2026-10-30
+patterns:
+  - id: assembly-line
+    name_ar: خط التجميع
+    file: assembly-line.yaml
+  - id: commander
+    name_ar: القائد المركزي
+    file: commander.yaml
+  - id: router
+    name_ar: الموزع
+    file: router.yaml
+  - id: debate
+    name_ar: المناظرة
+    file: debate.yaml

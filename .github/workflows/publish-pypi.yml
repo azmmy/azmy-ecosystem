@@ -47,6 +47,39 @@ jobs:
       - name: Build sdist and wheel
         run: python -m build
 
+      - name: Guard wheel contents for backbone_real
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob
+          import zipfile
+
+          wheels = sorted(glob.glob("dist/azmy_ecosystem-*.whl"))
+          assert wheels, "No azmy_ecosystem wheel found in dist/"
+          whl_path = wheels[-1]
+          print(f"Checking wheel: {whl_path}")
+
+          with zipfile.ZipFile(whl_path) as zf:
+              names = zf.namelist()
+              symlinks = [
+                  info.filename
+                  for info in zf.infolist()
+                  if ((info.external_attr >> 16) & 0o170000) == 0o120000
+              ]
+              leaked_termux = [
+                  n for n in names if "data/com.termux" in n or "systems/backbone" in n
+              ]
+
+          required = "azmy/backbone_real/__init__.py"
+          real_entries = [n for n in names if n.startswith("azmy/backbone_real/")]
+          print(f"Total entries: {len(names)}, backbone_real entries: {len(real_entries)}")
+
+          assert required in names, f"Refusing publish: {required} is missing from {whl_path}"
+          assert not symlinks, f"Refusing publish: symlinks found in wheel: {symlinks}"
+          assert not leaked_termux, f"Refusing publish: Termux paths leaked in wheel: {leaked_termux}"
+          print("[OK] Wheel guard passed")
+          PY
+
       - name: Check package metadata
         run: twine check dist/*
 

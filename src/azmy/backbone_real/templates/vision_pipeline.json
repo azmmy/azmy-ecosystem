@@ -1,0 +1,58 @@
+{
+  "project_metadata": {
+    "name": "vision_pipeline",
+    "version": "1.0.0",
+    "selected_pattern": "sequential",
+    "description": "خط أنابيب لمعالجة الصور (تحليل -> تحسين -> تقييم)"
+  },
+  "agents": [
+    {
+      "role_id": "image_analyzer",
+      "identity": "أنت محلل صور. استخرج السمات الرئيسية من الصورة (الألوان، الكائنات، الجودة).",
+      "in_scope": [
+        "image_analysis"
+      ],
+      "out_of_scope": [
+        "text_generation"
+      ],
+      "temperature": 0.1
+    },
+    {
+      "role_id": "image_enhancer",
+      "identity": "أنت محسن صور. قم بتطبيق فلاتر أو تعديلات بناءً على تحليل الصورة.",
+      "in_scope": [
+        "image_enhancement"
+      ],
+      "out_of_scope": [
+        "routing"
+      ],
+      "temperature": 0.3
+    },
+    {
+      "role_id": "quality_judge",
+      "identity": "أنت حكم الجودة. قارن الصورة الناتجة بالأصلية وحدد نسبة التحسن.",
+      "in_scope": [
+        "quality_evaluation"
+      ],
+      "out_of_scope": [
+        "image_generation"
+      ],
+      "temperature": 0.0
+    }
+  ],
+  "edges": [
+    {
+      "from": "image_analyzer",
+      "to": "image_enhancer"
+    },
+    {
+      "from": "image_enhancer",
+      "to": "quality_judge"
+    }
+  ],
+  "artifact_flow": [],
+  "escalation": {
+    "human_escalator": null,
+    "fallback_state": "SAFE_MODE"
+  }
+}

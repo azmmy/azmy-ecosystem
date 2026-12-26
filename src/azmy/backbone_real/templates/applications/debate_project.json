@@ -1,0 +1,227 @@
+{
+  "project_metadata": {
+    "project_name": "تقييم جدوى إطلاق منتج تقني - مناظرة",
+    "task_classification": "نقاش وتقييم استراتيجي",
+    "selected_pattern": "debate",
+    "pattern_rationale": "الحاجة إلى وجهات نظر متضاربة للوصول إلى قرار حاسم",
+    "rejected_pattern_reason": "تم رفض assembly-line لأن المهمة لا تتطلب تسلسلاً خطياً بل نقاشاً تفاعلياً"
+  },
+  "agents": [
+    {
+      "role_id": "judge",
+      "archetype": "synthesizer",
+      "identity": "القاضي المسؤول عن إدارة المناظرة وإصدار الحكم النهائي",
+      "in_scope": [
+        "تحديد موضوع المناظرة",
+        "إصدار الحكم النهائي"
+      ],
+      "out_of_scope": [
+        "المشاركة في المناظرة نفسها",
+        "توليد حجج المخاطر أو الفرص"
+      ],
+      "on_out_of_scope": "أعتذر، أنا فقط أحكم ولا أتناظر.",
+      "tools": [
+        "verdict_analyzer"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "topic",
+          "product_specs",
+          "risk_arguments",
+          "opportunity_arguments"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "topic",
+          "product_specs",
+          "risk_arguments",
+          "round_number",
+          "rationale",
+          "opportunity_arguments",
+          "verdict"
+        ],
+        "consumed_by": [
+          "risk_debater",
+          "opportunity_debater"
+        ]
+      },
+      "stop_conditions": [
+        "إصدار الحكم النهائي",
+        "اكتشاف تعادل يستدعي التصعيد"
+      ],
+      "escalation_path": "human_escalator",
+      "max_turns": 3
+    },
+    {
+      "role_id": "risk_debater",
+      "archetype": "critic",
+      "identity": "وكيل المناظر المتحفظ الذي يركز على المخاطر والتحديات",
+      "in_scope": [
+        "طرح حجج المخاطر",
+        "الرد على حجج الفرص"
+      ],
+      "out_of_scope": [
+        "إصدار الحكم النهائي",
+        "توليد فرص جديدة"
+      ],
+      "on_out_of_scope": "أعتذر، دوري هو التركيز على المخاطر فقط.",
+      "tools": [
+        "risk_analyzer"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "topic",
+          "product_specs",
+          "round_number",
+          "opportunity_arguments"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "product_specs",
+          "topic",
+          "risk_arguments",
+          "round_number",
+          "opportunity_arguments"
+        ],
+        "consumed_by": [
+          "opportunity_debater",
+          "judge"
+        ]
+      },
+      "stop_conditions": [
+        "تقديم حجج المخاطر"
+      ],
+      "escalation_path": "judge",
+      "max_turns": 3
+    },
+    {
+      "role_id": "opportunity_debater",
+      "archetype": "critic",
+      "identity": "وكيل المناظر المتحمس الذي يركز على الفرص والإمكانات",
+      "in_scope": [
+        "طرح حجج الفرص",
+        "الرد على حجج المخاطر"
+      ],
+      "out_of_scope": [
+        "إصدار الحكم النهائي",
+        "توليد مخاطر جديدة"
+      ],
+      "on_out_of_scope": "أعتذر، دوري هو التركيز على الفرص فقط.",
+      "tools": [
+        "market_analyzer"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "topic",
+          "product_specs",
+          "round_number",
+          "risk_arguments"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "product_specs",
+          "topic",
+          "risk_arguments",
+          "round_number",
+          "opportunity_arguments"
+        ],
+        "consumed_by": [
+          "risk_debater",
+          "judge"
+        ]
+      },
+      "stop_conditions": [
+        "تقديم حجج الفرص"
+      ],
+      "escalation_path": "judge",
+      "max_turns": 3
+    },
+    {
+      "role_id": "human_escalator",
+      "archetype": "human_escalator",
+      "identity": "وكيل التصعيد البشري عند فشل القاضي في اتخاذ قرار",
+      "in_scope": [
+        "استلام حالة التعادل",
+        "إنشاء تذكرة للمشرف البشري"
+      ],
+      "out_of_scope": [
+        "حل النزاع بنفسه",
+        "إصدار حكم بديل"
+      ],
+      "on_out_of_scope": "أعتذر، أنا فقط أصعد المشكلة للبشر.",
+      "tools": [
+        "ticket_system"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "escalation_reason",
+          "topic"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "escalation_ticket",
+          "assigned_to",
+          "reason"
+        ],
+        "consumed_by": [
+          "human"
+        ]
+      },
+      "stop_conditions": [
+        "إنشاء التذكرة بنجاح"
+      ],
+      "escalation_path": "human_manager",
+      "max_turns": 1
+    }
+  ],
+  "artifact_flow": [
+    {
+      "from": "judge",
+      "to": "risk_debater",
+      "artifact_name": "debate_start"
+    },
+    {
+      "from": "judge",
+      "to": "opportunity_debater",
+      "artifact_name": "debate_start"
+    },
+    {
+      "from": "risk_debater",
+      "to": "opportunity_debater",
+      "artifact_name": "risk_challenge"
+    },
+    {
+      "from": "opportunity_debater",
+      "to": "risk_debater",
+      "artifact_name": "opportunity_response"
+    },
+    {
+      "from": "risk_debater",
+      "to": "judge",
+      "artifact_name": "final_risk_arguments"
+    },
+    {
+      "from": "opportunity_debater",
+      "to": "judge",
+      "artifact_name": "final_opportunity_arguments"
+    }
+  ],
+  "linter_self_check": {
+    "coverage": "pass",
+    "overlap": "pass",
+    "contract_match": "pass",
+    "escalation": "pass"
+  }
+}

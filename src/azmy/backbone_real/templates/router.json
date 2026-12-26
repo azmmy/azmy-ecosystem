@@ -1,0 +1,56 @@
+{
+  "project_metadata": {
+    "name": "hello_router",
+    "selected_pattern": "router",
+    "description": "مثال بسيط: وكيل تصنيف يوجّه بين تحية ووداع",
+    "version": "1.0.0"
+  },
+  "agents": [
+    {
+      "role_id": "message_router",
+      "identity": "أنت مصنف نوايا. مهمتك تصنيف رسالة المستخدم إلى: greeting أو farewell. أعد فقط التصنيف بدون شرح.",
+      "in_scope": [
+        "greeting",
+        "farewell"
+      ],
+      "out_of_scope": [
+        "coding",
+        "math",
+        "translation"
+      ],
+      "temperature": 0.1
+    },
+    {
+      "role_id": "greeter",
+      "identity": "أنت وكيل التحية. ترد على المستخدم بتحية حارة ومفيدة.",
+      "in_scope": [
+        "greeting"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.7
+    },
+    {
+      "role_id": "fareweller",
+      "identity": "أنت وكيل الوداع. ترد على المستخدم بوداع مهذب.",
+      "in_scope": [
+        "farewell"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.7
+    }
+  ],
+  "artifact_flow": [],
+  "escalation": {
+    "human_escalator": null
+  },
+  "edges": [
+    {
+      "from": "message_router",
+      "to": "greeter"
+    },
+    {
+      "from": "message_router",
+      "to": "fareweller"
+    }
+  ]
+}

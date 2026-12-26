@@ -1,0 +1,51 @@
+{
+  "project_metadata": {
+    "name": "photo_effect_debate",
+    "version": "1.0.0",
+    "selected_pattern": "debate",
+    "description": "مناظرة بين وكيلين لاختيار أفضل تأثير للصورة"
+  },
+  "agents": [
+    {
+      "role_id": "judge",
+      "identity": "أنت قاضٍ. أدير المناظرة وأصدر الحكم النهائي بأفضل تأثير.",
+      "in_scope": ["verdict", "moderation"],
+      "out_of_scope": ["effect_proposal"],
+      "temperature": 0.1
+    },
+    {
+      "role_id": "cinematic_debater",
+      "identity": "أنت مدافع عن التأثيرات السينمائية. اقترح تأثيراً سينمائياً مع التبرير.",
+      "in_scope": ["effect_proposal"],
+      "out_of_scope": ["verdict"],
+      "temperature": 0.7
+    },
+    {
+      "role_id": "artistic_debater",
+      "identity": "أنت مدافع عن التأثيرات الفنية. اقترح تأثيراً فنياً مع التبرير.",
+      "in_scope": ["effect_proposal"],
+      "out_of_scope": ["verdict"],
+      "temperature": 0.7
+    }
+  ],
+  "edges": [
+    {"from": "cinematic_debater", "to": "judge"},
+    {"from": "artistic_debater", "to": "judge"}
+  ],
+  "artifact_flow": [
+    {
+      "producer": "cinematic_debater",
+      "artifact": "cinematic_proposal",
+      "consumed_by": ["judge"]
+    },
+    {
+      "producer": "artistic_debater",
+      "artifact": "artistic_proposal",
+      "consumed_by": ["judge"]
+    }
+  ],
+  "escalation": {
+    "human_escalator": null,
+    "fallback_state": "SAFE_MODE"
+  }
+}

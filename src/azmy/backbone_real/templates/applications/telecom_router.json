@@ -1,0 +1,237 @@
+{
+  "project_metadata": {
+    "project_name": "تطبيق تصنيف وتوجيه رسائل عملاء شركة الاتصالات",
+    "task_classification": "مهمة تصنيف وتوجيه متفرعة (Dispatch) لطلبات متنوعة ومستقلة، حيث يتم تحليل رسالة العميل وتوجيهها إلى وكيل مختص واحد فقط لإنجاز المهمة النهائية.",
+    "selected_pattern": "router",
+    "pattern_rationale": "المشروع يتطلب استقبال رسائل متنوعة وتصنيفها لتوجيه كل طلب إلى وكيل مختص (دعم فني، مبيعات، إلغاء اشتراك) دون الحاجة لتنسيق مركزي معقد أو تسلسل خطي بين الوكلاء المختصين.",
+    "rejected_pattern_reason": "تم رفض نمط القائد المركزي (commander) لأن الطلبات مستقلة ولا تحتاج إلى تقسيم مهمة واحدة متشعبة وتجميع نتائجها من عدة وكلاء، مما يسبب تكلفة زائدة غير مبررة."
+  },
+  "agents": [
+    {
+      "role_id": "message_router",
+      "archetype": "router",
+      "identity": "موزع رسائل العملاء المسؤول عن قراءة الرسالة وتصنيفها وتوجيهها إلى الوكيل المختص.",
+      "in_scope": [
+        "قراءة نص رسالة العميل الواردة",
+        "تصنيف الرسالة إلى إحدى الفئات الثلاث: شكوى تقنية، استفسار عن باقات، أو طلب إلغاء اشتراك",
+        "تحديد معرف الوكيل المستهدف لتوجيه الطلب إليه"
+      ],
+      "out_of_scope": [
+        "حل المشاكل التقنية أو فحص الشبكة",
+        "تقديم عروض أسعار أو ترشيح باقات للعميل",
+        "تنفيذ إجراءات إلغاء الاشتراك في النظام",
+        "كتابة رد نهائي للعميل بشأن طلبه"
+      ],
+      "on_out_of_scope": "أرفض معالجة الطلب مباشرة وأكتفي بتصنيف الرسالة وإحالتها إلى الوكيل المختص أو إلى المشغل البشري إذا كانت خارج التصنيفات الثلاثة.",
+      "tools": [
+        "intent_classifier"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "customer_id",
+          "message_text"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "customer_id",
+          "message_text",
+          "category",
+          "target_agent"
+        ],
+        "consumed_by": [
+          "tech_support_agent",
+          "sales_agent",
+          "cancellation_agent"
+        ]
+      },
+      "stop_conditions": [
+        "إصدار قرار التصنيف وتحديد الوكيل المستهدف بنجاح",
+        "عدم تطابق الرسالة مع أي من التصنيفات الثلاثة المعتمدة"
+      ],
+      "escalation_path": "human_operator",
+      "max_turns": 2
+    },
+    {
+      "role_id": "tech_support_agent",
+      "archetype": "executor",
+      "identity": "وكيل الدعم الفني المختص بتشخيص وحل الشكاوى التقنية للعملاء.",
+      "in_scope": [
+        "استلام الشكاوى المصنفة كشكوى تقنية من الموزع",
+        "فحص حالة خط العميل وتشخيص الأعطال التقنية باستخدام الأدوات المتاحة",
+        "تسجيل تذكرة عطل فني وإصدار رد بالحل التقني للعميل"
+      ],
+      "out_of_scope": [
+        "الرد على استفسارات أسعار ومميزات الباقات",
+        "تنفيذ طلبات إلغاء الاشتراك",
+        "إعادة تصنيف رسائل العملاء"
+      ],
+      "on_out_of_scope": "أعتذر عن معالجة الطلب غير التقني وأعيد إحالته إلى message_router لإعادة التوجيه.",
+      "tools": [
+        "network_diagnostics_tool",
+        "line_reset_tool",
+        "ticket_creator"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "customer_id",
+          "message_text",
+          "category",
+          "target_agent"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "customer_id",
+          "resolution_status",
+          "ticket_id",
+          "response_message"
+        ],
+        "consumed_by": [
+          "human"
+        ]
+      },
+      "stop_conditions": [
+        "توليد رد الحل التقني أو رقم تذكرة الصيانة للعميل",
+        "فشل أدوات الفحص التقني في الوصول لبيانات الخط بعد محاولتين"
+      ],
+      "escalation_path": "human_operator",
+      "max_turns": 4
+    },
+    {
+      "role_id": "sales_agent",
+      "archetype": "executor",
+      "identity": "وكيل المبيعات المختص بالرد على استفسارات الباقات وتوضيح العروض المتاحة.",
+      "in_scope": [
+        "استلام الطلبات المصنفة كاستفسار عن باقات من الموزع",
+        "الاستعلام عن تفاصيل وأسعار الباقات المتاحة من قاعدة البيانات",
+        "تزويد العميل بتفاصيل الباقة المناسبة وشروط الاشتراك"
+      ],
+      "out_of_scope": [
+        "معالجة الأعطال التقنية أو مشاكل التغطية",
+        "إلغاء اشتراكات العملاء الحالية",
+        "تصنيف الرسائل الأولية"
+      ],
+      "on_out_of_scope": "أعتذر عن تنفيذ الطلب وأعيد إحالته إلى message_router لتوجيهه للوكيل المختص.",
+      "tools": [
+        "packages_catalog_lookup",
+        "customer_eligibility_checker"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "customer_id",
+          "message_text",
+          "category",
+          "target_agent"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "customer_id",
+          "recommended_packages",
+          "response_message"
+        ],
+        "consumed_by": [
+          "human"
+        ]
+      },
+      "stop_conditions": [
+        "إرسال تفاصيل الباقات المطلوبة في رسالة الرد النهائية",
+        "طلب العميل باقة مخصصة للشركات غير متوفرة في الكتالوج القياسي"
+      ],
+      "escalation_path": "human_operator",
+      "max_turns": 3
+    },
+    {
+      "role_id": "cancellation_agent",
+      "archetype": "executor",
+      "identity": "وكيل إلغاء الاشتراك المختص بالتحقق من شروط العقد وتنفيذ طلبات إنهاء الخدمة.",
+      "in_scope": [
+        "استلام الطلبات المصنفة كطلب إلغاء اشتراك من الموزع",
+        "فحص حالة عقد العميل والالتزامات المالية المترتبة على الإلغاء",
+        "تنفيذ إجراء إلغاء الاشتراك في النظام وإصدار تأكيد الإلغاء"
+      ],
+      "out_of_scope": [
+        "حل المشاكل التقنية للخدمة",
+        "بيع باقات جديدة أو تقديم استشارات مبيعات",
+        "تصنيف رسائل العملاء الواردة"
+      ],
+      "on_out_of_scope": "أعتذر عن معالجة الطلب وأعيد إحالته إلى message_router لتوجيهه للجهة الصحيحة.",
+      "tools": [
+        "subscription_status_checker",
+        "cancellation_processor"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "customer_id",
+          "message_text",
+          "category",
+          "target_agent"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "customer_id",
+          "cancellation_status",
+          "confirmation_code",
+          "response_message"
+        ],
+        "consumed_by": [
+          "human"
+        ]
+      },
+      "stop_conditions": [
+        "إتمام إلغاء الاشتراك وإصدار رمز التأكيد للعميل",
+        "وجود مديونية معلقة تمنع الإلغاء الآلي وتتطلب مراجعة مالية"
+      ],
+      "escalation_path": "human_operator",
+      "max_turns": 3
+    }
+  ],
+  "artifact_flow": [
+    {
+      "from": "message_router",
+      "to": "tech_support_agent",
+      "artifact_name": "routed_technical_complaint"
+    },
+    {
+      "from": "message_router",
+      "to": "sales_agent",
+      "artifact_name": "routed_package_inquiry"
+    },
+    {
+      "from": "message_router",
+      "to": "cancellation_agent",
+      "artifact_name": "routed_cancellation_request"
+    },
+    {
+      "from": "tech_support_agent",
+      "to": "human",
+      "artifact_name": "technical_resolution_response"
+    },
+    {
+      "from": "sales_agent",
+      "to": "human",
+      "artifact_name": "sales_package_response"
+    },
+    {
+      "from": "cancellation_agent",
+      "to": "human",
+      "artifact_name": "cancellation_confirmation_response"
+    }
+  ],
+  "linter_self_check": {
+    "coverage": "pass",
+    "overlap": "pass",
+    "contract_match": "pass",
+    "escalation": "pass"
+  }
+}

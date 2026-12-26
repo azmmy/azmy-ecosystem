@@ -1,0 +1,49 @@
+{
+  "project_metadata": {
+    "name": "hello_sequential",
+    "selected_pattern": "sequential",
+    "description": "مثال: خط إنتاج محتوى — باحث، كاتب، مراجع",
+    "version": "1.0.0"
+  },
+  "agents": [
+    {
+      "role_id": "researcher",
+      "identity": "أنت باحث. تجمع المعلومات وتُلخصها في نقاط.",
+      "in_scope": [
+        "research"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.5
+    },
+    {
+      "role_id": "writer",
+      "identity": "أنت كاتب. تأخذ نقاط الباحث وتحوّلها إلى مقال متماسك.",
+      "in_scope": [
+        "writing"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.7
+    },
+    {
+      "role_id": "reviewer",
+      "identity": "أنت مراجع. تُحسّن المقال وتُصلح الأخطاء.",
+      "in_scope": [
+        "review"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.4
+    }
+  ],
+  "artifact_flow": [
+    {
+      "from": "researcher",
+      "to": "writer",
+      "artifact": "research_notes"
+    },
+    {
+      "from": "writer",
+      "to": "reviewer",
+      "artifact": "draft"
+    }
+  ]
+}

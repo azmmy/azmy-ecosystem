@@ -1,0 +1,138 @@
+{
+  "agents": [
+    {
+      "role_id": "order_receiver",
+      "archetype": "planner",
+      "identity": "وكيل استقبال الطلب",
+      "in_scope": [
+        "استلام الطلب"
+      ],
+      "out_of_scope": [
+        "التحقق من المخزون"
+      ],
+      "on_out_of_scope": "أعتذر",
+      "tools": [
+        "order_parser_tool"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "raw_order"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "order_id",
+          "structured_items"
+        ],
+        "consumed_by": [
+          "inventory_verifier"
+        ]
+      },
+      "stop_conditions": [
+        "إنتاج الهيكل"
+      ],
+      "escalation_path": "human",
+      "max_turns": 2
+    },
+    {
+      "role_id": "inventory_verifier",
+      "archetype": "verifier",
+      "identity": "وكيل التحقق من المخزون",
+      "in_scope": [
+        "فحص المخزون"
+      ],
+      "out_of_scope": [
+        "تعديل الطلب"
+      ],
+      "on_out_of_scope": "أعتذر",
+      "tools": [
+        "inventory_db_query"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "order_id",
+          "structured_items"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "order_id",
+          "verified_items"
+        ],
+        "consumed_by": [
+          "invoice_calculator"
+        ]
+      },
+      "stop_conditions": [
+        "إصدار حكم"
+      ],
+      "escalation_path": "order_receiver",
+      "max_turns": 2
+    },
+    {
+      "role_id": "invoice_calculator",
+      "archetype": "calculator",
+      "identity": "وكيل حساب الفاتورة الذي يحسب الإجمالي والضرائب ويُصدر الفاتورة النهائية",
+      "in_scope": [
+        "حساب الإجمالي",
+        "إضافة الضرائب",
+        "إصدار الفاتورة"
+      ],
+      "out_of_scope": [
+        "التحقق من المخزون",
+        "استقبال الطلب"
+      ],
+      "on_out_of_scope": "أعتذر، دوري هو حساب الفاتورة فقط.",
+      "tools": [
+        "price_calculator",
+        "tax_engine"
+      ],
+      "input_contract": {
+        "format": "json",
+        "required_fields": [
+          "order_items",
+          "verified_inventory"
+        ]
+      },
+      "output_contract": {
+        "format": "json",
+        "required_fields": [
+          "order_items",
+          "total",
+          "tax",
+          "invoice_id"
+        ],
+        "consumed_by": [
+          "human"
+        ]
+      },
+      "stop_conditions": [
+        "إصدار الفاتورة النهائية"
+      ],
+      "escalation_path": "human",
+      "max_turns": 1
+    }
+  ],
+  "artifact_flow": [
+    {
+      "from": "order_receiver",
+      "to": "inventory_verifier",
+      "artifact_name": "structured_order"
+    },
+    {
+      "from": "inventory_verifier",
+      "to": "invoice_calculator",
+      "artifact_name": "verified_inventory"
+    }
+  ],
+  "project_metadata": {
+    "selected_pattern": "router",
+    "pattern_rationale": "المهمة تتطلب تصنيف طلبات الطعام وتوجيهها",
+    "task_classification": "معالجة طلبات مطعم",
+    "name": "food_ordering"
+  }
+}

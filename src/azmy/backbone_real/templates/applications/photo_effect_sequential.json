@@ -1,0 +1,56 @@
+{
+  "project_metadata": {
+    "name": "photo_effect_sequential",
+    "version": "1.0.0",
+    "selected_pattern": "sequential",
+    "description": "خط أنابيب متسلسل لمعالجة الصور: تحليل -> تحسين -> تقييم"
+  },
+  "acceleration": {
+    "backend": "NNAPI",
+    "npu": true,
+    "zero_copy": true
+  },
+  "agents": [
+    {
+      "role_id": "image_analyzer",
+      "identity": "أنت محلل صور. استخرج السمات الرئيسية (الألوان، الكائنات، الجودة) وأعد تقريراً.",
+      "in_scope": ["image_analysis"],
+      "out_of_scope": ["image_enhancement", "quality_evaluation"],
+      "temperature": 0.1
+    },
+    {
+      "role_id": "image_enhancer",
+      "identity": "أنت محسن صور. استلم تقرير التحليل وطبق الفلاتر المناسبة.",
+      "in_scope": ["image_enhancement"],
+      "out_of_scope": ["image_analysis", "quality_evaluation"],
+      "temperature": 0.3
+    },
+    {
+      "role_id": "quality_judge",
+      "identity": "أنت حكم جودة. قارن الصورة الناتجة بالأصلية وحدد نسبة التحسن.",
+      "in_scope": ["quality_evaluation"],
+      "out_of_scope": ["image_analysis", "image_enhancement"],
+      "temperature": 0.0
+    }
+  ],
+  "edges": [
+    {"from": "image_analyzer", "to": "image_enhancer"},
+    {"from": "image_enhancer", "to": "quality_judge"}
+  ],
+  "artifact_flow": [
+    {
+      "producer": "image_analyzer",
+      "artifact": "analysis_report",
+      "consumed_by": ["image_enhancer"]
+    },
+    {
+      "producer": "image_enhancer",
+      "artifact": "enhanced_image",
+      "consumed_by": ["quality_judge"]
+    }
+  ],
+  "escalation": {
+    "human_escalator": null,
+    "fallback_state": "SAFE_MODE"
+  }
+}

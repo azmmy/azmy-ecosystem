@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d1117;
+    color: #c9d1d9;
+    line-height: 1.6;
+}
+
+header {
+    background: #161b22;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #30363d;
+}
+
+header h1 {
+    color: #58a6ff;
+    margin-bottom: 0.5rem;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+}
+
+nav a {
+    color: #58a6ff;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+nav a:hover {
+    background: #21262d;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    color: #58a6ff;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.metric {
+    text-align: center;
+    padding: 1rem;
+    background: #21262d;
+    border-radius: 6px;
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #58a6ff;
+}
+
+.metric-label {
+    color: #8b949e;
+    margin-top: 0.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table th, table td {
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: right;
+    border-bottom: 1px solid #30363d;
+}
+
+th {
+    background: #21262d;
+    color: #58a6ff;
+    font-weight: 600;
+}
+
+tr:hover {
+    background: #21262d;
+}
+
+.status-ok {
+    color: #3fb950;
+}
+
+.status-error {
+    color: #f85149;
+}
+
+canvas {
+    max-width: 100%;
+    margin: 1rem 0;
+}
+
+ul {
+    list-style: none;
+}
+
+ul li {
+    padding: 0.5rem 0;
+}
+
+ul li a {
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+ul li a:hover {
+    text-decoration: underline;
+}
+
+/* === تحسينات الموبايل (Responsive) === */
+@media (max-width: 600px) {
+    header { padding: 1rem; }
+    header h1 { font-size: 1.3rem; }
+    nav { flex-wrap: wrap; gap: 0.5rem; }
+    nav a { padding: 0.4rem 0.7rem; font-size: 0.9rem; }
+    main { padding: 0 0.75rem; margin: 1rem auto; }
+    .card { padding: 1rem; margin-bottom: 1rem; }
+    .card h2 { font-size: 1.2rem; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+    .metric { padding: 0.75rem; }
+    .metric-value { font-size: 1.8rem; }
+    .metric-label { font-size: 0.8rem; }
+    table th, table td { padding: 0.5rem; font-size: 0.85rem; }
+    canvas { max-height: 280px; }
+}
+
+@media (max-width: 380px) {
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .metric-value { font-size: 1.5rem; }
+    .metric-label { font-size: 0.75rem; }
+}
+
+
+/* === تحسينات نسبية إضافية (موبايل) === */
+table th, table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table td:last-child { text-align: center; min-width: 70px; }
+@media (max-width: 480px) {
+    .metric-value { font-size: 1.4rem; }
+    .metric-label { font-size: 0.72rem; }
+    table th, table td { padding: 0.4rem 0.5rem; font-size: 0.8rem; }
+    canvas { max-height: 240px; }
+}
+
+
+
+
+
+
+/* === أيقونة التثبيت العائمة (FAB) — دائم الظهور === */
+#install-fab {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #58a6ff;
+    color: #0d1117;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 1000;
+    transition: transform 0.2s, background 0.2s;
+}
+#install-fab:hover { background: #79b8ff; transform: scale(1.05); }
+
+#install-toast {
+    position: fixed;
+    bottom: 88px;
+    left: 20px;
+    max-width: 260px;
+    background: #161b22;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 1001;
+    display: none;
+}
+
+
+/* === استوديو معالجة الصور === */
+.drop-zone {
+    border: 2px dashed #30363d;
+    border-radius: 8px;
+    padding: 2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.drop-zone:hover { border-color: #58a6ff; }
+
+.effect-select {
+    width: 100%;
+    padding: 0.75rem;
+    background: #21262d;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.process-btn {
+    width: 100%;
+    padding: 1rem;
+    background: #58a6ff;
+    color: #0d1117;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.process-btn:hover { background: #79b8ff; }
+.process-btn:disabled { background: #30363d; cursor: not-allowed; }
+
+.status-msg {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 6px;
+    text-align: center;
+}
+.status-msg.error { background: #3d1f1f; color: #f85149; }
+.status-msg.success { background: #1f3d1f; color: #3fb950; }
+.status-msg.loading { background: #1f2a3d; color: #58a6ff; }
+
+#result-json {
+    background: #21262d;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    direction: ltr;
+    text-align: left;
+}

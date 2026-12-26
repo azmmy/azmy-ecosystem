@@ -1,0 +1,23 @@
+id: debate
+version: 1.0.0
+name_ar: المناظرة
+name_en: Debate
+topology: peer-to-peer
+when_to_use:
+  - "اتخاذ قرارات استراتيجية معقدة"
+  - "المهام التي تتطلب تقييم مخاطر متعدد الأوجه"
+structure:
+  entry_agent: judge
+  worker_agents_count: "3 (وكيل A، وكيل B، قاضٍ)"
+flow:
+  1_user_request: "المستخدم → judge"
+  2_assign: "judge يحدد موضوع المناظرة"
+  3_debate: "وكيل A و وكيل B يتناظران (عدة جولات)"
+  4_verdict: "judge يصدر الحكم النهائي بناءً على المناظرة"
+contracts:
+  judge_output:
+    format: json
+    required_fields: ["topic", "verdict", "rationale"]
+linter_notes:
+  - "تحقق: يوجد max_iterations للمناظرة (مثلاً 3 جولات)"
+  - "تحقق: judge لا يشارك في المناظرة، فقط يحكم"
