@@ -17,6 +17,8 @@ jobs:
       id-token: write
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
       - name: Guard src/azmy/backbone_real
         run: |
           set -euo pipefail
@@ -28,8 +30,6 @@ jobs:
           assert (target / "__init__.py").is_file(), "missing backbone_real/__init__.py"
           PY
 
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
 
       - name: Set up Python
         uses: actions/setup-python@v7.1.0
