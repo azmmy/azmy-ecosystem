@@ -334,3 +334,48 @@ def test_local_task_delegation_can_re_register_agent_after_unregister(
     assert agents[0].agent_id == "agent-1"
     assert agents[0].capabilities == ["translate", "arabic"]
     assert agents[0].metadata == {"role": "translator"}
+
+
+def test_local_task_delegation_create_task_falls_back_to_id(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class _TaskWithIdOnly:
+        def __init__(self, task_id: str) -> None:
+            self.id = task_id
+
+    class _TaskIdOnlyDelegator(_FakeTaskDelegator):
+        def create_task(
+            self, description: str, capabilities: list[str]
+        ) -> _TaskWithIdOnly:
+            self._counter += 1
+            task_id = f"legacy-{self._counter}"
+            self._tasks[task_id] = (description, capabilities)
+            return _TaskWithIdOnly(task_id)
+
+    reg_mod = types.ModuleType("backbone_agents.orchestration.agent_registry")
+    reg_mod.AgentRegistry = _FakeAgentRegistry  # type: ignore[attr-defined]
+
+    del_mod = types.ModuleType("backbone_agents.orchestration.task_delegator")
+    del_mod.TaskDelegator = _TaskIdOnlyDelegator  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.agent_registry",
+        reg_mod,
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.task_delegator",
+        del_mod,
+    )
+
+    from azmy.delegation.contracts import DelegationTask
+    from azmy.delegation.local_delegation import LocalTaskDelegation
+
+    delegation = LocalTaskDelegation()
+    task = delegation.create_task("Fallback task", ["summarize"])
+
+    assert isinstance(task, DelegationTask)
+    assert task.task_id == "legacy-1"
+    assert task.description == "Fallback task"
+    assert task.required_capabilities == ("summarize",)
