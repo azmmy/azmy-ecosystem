@@ -20,4 +20,4 @@ azmy-ecosystem keeps backbone_real isolated behind lazy adapters and contract mo
       AgentContractAdapter,
   )
 
-Note: Optional backbone_real integrations fail explicitly (ok: False or pytest.importorskip in tests) when absent.
+Note: Starting in 3.17.7, backbone_real is bundled inside azmy.backbone_real (verified by the wheel guard); lazy adapters still expose explicit fallbacks when needed.

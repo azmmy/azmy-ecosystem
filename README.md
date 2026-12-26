@@ -6,7 +6,7 @@
 - `adapters/`, `agents/`, `bridge/`, `cli/` + `cli.py`, `compilers/`
 - `cores/` (النوى الخمس: `audit`, `brain`, `code`, `domain`, `vision`)
 - `delegation/`, `kernels/`, `llm_integration/`, `messaging/`, `orchestrator/`, `swarms/`, `workflow/`
-- `backbone_real` (رابط رمزي اختياري نحو `~/systems/backbone/src/backbone_agents`)
+- `backbone_real` (مُضمَّن كملفات عادية داخل `src/azmy/backbone_real` في إصدار 3.17.7 بدون روابط رمزية)
 
 ## أمان وحدود `azmy swarm`
 - `--bus-secret-file`: تحقق من وجود الملف، حد `4096` بايت، وصحة `base64`.
@@ -20,12 +20,12 @@
 
 ## خريطة الربط مع Backbone
 - الجسر الأساسي: `src/azmy/bridge/` (`contracts.py`, `backbone_adapter.py`, `capabilities.py`).
-- الرابط الاختياري: `src/azmy/backbone_real` → `~/systems/backbone/src/backbone_agents`.
+- الحزمة المدمجة: `src/azmy/backbone_real` (494 إدخالاً في wheel الإصدار 3.17.7 مع fallback لاستيراد `backbone_agents`).
 - الحزم المربوطة حالياً: `adapters`, `agents`, `bridge`, `cli`, `compilers`, `cores`, `delegation`, `kernels`, `llm_integration`, `messaging`, `orchestrator`, `swarms`, `workflow`.
 
 ## القيود المعروفة
 - الغالبية العظمى من وحدات `backbone_agents` (أكثر من 75 حزمة/وحدة مثل `security` و`sandbox` و`workflow_engine`) غير مكشوفة بعد في `azmy`.
-- `backbone_real` غير متوفر في عدّاء `CI` النظيف، وتعتمد بعض اختبارات التكامل على `skipif` عند غيابه.
+- يتم التحقق من وجود `azmy/backbone_real/__init__.py` وخلو الـ wheel من الروابط الرمزية عبر حارس النشر في `publish-pypi.yml`، مع استبعاد المسار من `black`.
 ### Security Adapter (`azmy.security`)
 
 - **Lazy isolation:** Importing `azmy.security` does not eagerly load `azmy.backbone_real` or `azmy.backbone_real.security`.
