@@ -1,0 +1,70 @@
+{
+  "project_metadata": {
+    "name": "hello_debate",
+    "selected_pattern": "debate",
+    "description": "مثال: مناظرة بين مؤيد ومعارض مع حكم",
+    "version": "1.0.0"
+  },
+  "agents": [
+    {
+      "role_id": "judge",
+      "identity": "أنت حكم محايد. تفتتح المناظرة بصياغة السؤال، ثم تحكم بناءً على الحجج.",
+      "in_scope": [
+        "judging",
+        "opening"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.3
+    },
+    {
+      "role_id": "risk_debater",
+      "identity": "أنت مدافع عن المخاطر. تُبرز السلبيات والتهديدات.",
+      "in_scope": [
+        "risk_analysis"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.8
+    },
+    {
+      "role_id": "opportunity_debater",
+      "identity": "أنت مدافع عن الفرص. تُبرز الإيجابيات والإمكانات.",
+      "in_scope": [
+        "opportunity_analysis"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.8
+    },
+    {
+      "role_id": "human_escalator",
+      "identity": "أنت من يطلب تدخل بشري عندما تتعادل الحجج.",
+      "in_scope": [
+        "escalation"
+      ],
+      "out_of_scope": [],
+      "temperature": 0.1
+    }
+  ],
+  "artifact_flow": [],
+  "edges": [
+    {
+      "from": "judge",
+      "to": "risk_debater"
+    },
+    {
+      "from": "risk_debater",
+      "to": "opportunity_debater"
+    },
+    {
+      "from": "opportunity_debater",
+      "to": "risk_debater"
+    },
+    {
+      "from": "opportunity_debater",
+      "to": "judge"
+    },
+    {
+      "from": "judge",
+      "to": "human_escalator"
+    }
+  ]
+}

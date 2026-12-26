@@ -1,0 +1,62 @@
+{
+  "project_metadata": {
+    "name": "surveillance",
+    "version": "1.0.0",
+    "selected_pattern": "sequential",
+    "description": "نظام مراقبة مدني: كاميرا + كشف حركة + إنذار"
+  },
+  "sensors": {
+    "camera": {
+      "enabled": true,
+      "resolution": "720p",
+      "fps": 15
+    },
+    "mic": {
+      "enabled": true,
+      "sample_rate": 16000
+    }
+  },
+  "agents": [
+    {
+      "role_id": "motion_detector",
+      "identity": "أنت كاشف حركة. حلل الإطار واكتشف إن كان هناك حركة (return: 'motion' or 'no_motion').",
+      "in_scope": [
+        "motion_detection"
+      ],
+      "out_of_scope": [
+        "alarm_trigger"
+      ],
+      "temperature": 0.1
+    },
+    {
+      "role_id": "alarm_agent",
+      "identity": "أنت وكيل إنذار. إذا اكتشفت حركة، أطلق تنبيهاً (return: 'ALARM').",
+      "in_scope": [
+        "alarm_trigger"
+      ],
+      "out_of_scope": [
+        "motion_detection"
+      ],
+      "temperature": 0.0
+    }
+  ],
+  "edges": [
+    {
+      "from": "motion_detector",
+      "to": "alarm_agent"
+    }
+  ],
+  "artifact_flow": [
+    {
+      "producer": "motion_detector",
+      "artifact": "motion_status",
+      "consumed_by": [
+        "alarm_agent"
+      ]
+    }
+  ],
+  "escalation": {
+    "human_escalator": null,
+    "fallback_state": "SAFE_MODE"
+  }
+}

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backbone OS — نظام تشغيل العقود</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --panel: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --primary: #58a6ff;
+            --green: #3fb950;
+            --red: #f85149;
+            --purple: #a371f7;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 260px;
+            background-color: var(--panel);
+            border-left: 1px solid var(--border);
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .logo { font-size: 1.5em; font-weight: bold; color: var(--primary); text-align: center; margin-bottom: 10px; }
+        .section-title { font-size: 0.85em; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        
+        .nav-item {
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-item:hover { background-color: #21262d; }
+        .nav-item.active { background-color: #1f6feb; color: white; }
+
+        /* المنطقة الرئيسية */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .top-bar {
+            padding: 15px 20px;
+            background-color: var(--panel);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-badge { display: flex; align-items: center; gap: 5px; font-size: 0.9em; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot.online { background-color: var(--green); box-shadow: 0 0 8px var(--green); }
+        .dot.offline { background-color: var(--red); }
+
+        .content-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* خانة الإدخال */
+        .input-box {
+            background-color: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .input-box textarea {
+            width: 100%;
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1.1em;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 15px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-primary { background-color: var(--primary); color: #0d1117; width: 100%; }
+        
+        /* النتائج */
+        .result-card {
+            background-color: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: none;
+        }
+        .result-card.show { display: block; }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .result-row:last-child { border-bottom: none; }
+        .result-label { color: #8b949e; }
+        .result-value { font-weight: bold; color: var(--primary); }
+        
+        .output-box {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin-top: 15px;
+            min-height: 50px;
+        }
+
+        /* الفئات في الشريط الجانبي */
+        .kernel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .kernel-item {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.8em;
+            cursor: pointer;
+        }
+        .kernel-item:hover { border-color: var(--primary); }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; max-height: 200px; flex-direction: row; overflow-x: auto; padding: 10px; }
+            .logo { display: none; }
+            .section-title { display: none; }
+            .nav-item { white-space: nowrap; }
+            .kernel-grid { display: flex; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط الجانبي -->
+    <div class="sidebar">
+        <div class="logo">🧬 Backbone</div>
+        
+        <div>
+            <div class="section-title">الأنوية الخمسة</div>
+            <div class="kernel-grid">
+                <div class="kernel-item" onclick="setStatus('النواة: التفكير (Brain)')">🧠 Brain</div>
+                <div class="kernel-item" onclick="setStatus('النواة: الرؤية (Vision)')">👁️ Vision</div>
+                <div class="kernel-item" onclick="setStatus('النواة: البرمجة (Code)')">💻 Code</div>
+                <div class="kernel-item" onclick="setStatus('النواة: المجال (Domain)')">📚 Domain</div>
+                <div class="kernel-item" onclick="setStatus('النواة: التدقيق (Audit)')">🛡️ Audit</div>
+            </div>
+        </div>
+
+        <div>
+            <div class="section-title">أنماط التنفيذ</div>
+            <div class="nav-item" onclick="setStatus('النمط: تسلسلي (Sequential)')">🔗 Sequential</div>
+            <div class="nav-item" onclick="setStatus('النمط: متوازي (Parallel)')">⚡ Parallel</div>
+            <div class="nav-item" onclick="setStatus('النمط: تكيفي (Adaptive)')">🔄 Adaptive</div>
+            <div class="nav-item" onclick="setStatus('النمط: نقاش (Debate)')">💬 Debate</div>
+            <div class="nav-item" onclick="setStatus('النمط: هرمي (Hierarchical)')">🏢 Hierarchical</div>
+        </div>
+
+        <div>
+            <div class="section-title">المجالات</div>
+            <div id="domains-sidebar" class="nav-item">جاري التحميل...</div>
+        </div>
+    </div>
+
+    <!-- المنطقة الرئيسية -->
+    <div class="main-content">
+        <!-- الشريط العلوي -->
+        <div class="top-bar">
+            <div class="status-badge">
+                <div class="dot online" id="net-dot"></div>
+                <span id="net-text">متصل</span>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn" style="background:var(--panel); border:1px solid var(--border); color:var(--text);" onclick="alert('سيتم فتح إدخال مفتاح API')">🔑 API</button>
+                <span style="color:#8b949e; font-size:0.9em; align-self:center;">v3.13.24</span>
+            </div>
+        </div>
+
+        <!-- منطقة المحتوى -->
+        <div class="content-area">
+            <!-- خانة الإدخال -->
+            <div class="input-box">
+                <h2 style="margin-top:0; color:var(--primary);">ماذا تريد أن تفعل؟</h2>
+                <textarea id="user-input" placeholder="مثال: أريد تحليل صورة طبية، أو كتابة منهج تعليمي، أو بناء تطبيق أندرويد..."></textarea>
+                
+                <!-- خانة إدخال الملفات -->
+                <div style="margin-top: 15px; background: #0d1117; border: 1px dashed #30363d; border-radius: 8px; padding: 15px; text-align: center;">
+                    <input type="file" id="file-input" style="display:none;" onchange="handleFileSelect(this)">
+                    <button class="btn" style="background: var(--panel); border: 1px solid var(--border); color: var(--text);" onclick="document.getElementById('file-input').click()">📎 إرفاق ملف (صورة، PDF، نص)</button>
+                    <div id="file-info" style="margin-top: 10px; color: #8b949e; font-size: 0.9em;"></div>
+                </div>
+                
+                <button class="btn btn-primary" id="btn-classify" style="margin-top: 15px;">تحليل وتنفيذ 🚀</button>
+            </div>
+
+            <!-- بطاقة تدفق العملية (Pipeline) -->
+            <div class="result-card" id="pipeline-card" style="display:none;">
+                <h3 style="margin-top:0;">🔄 تدفق العملية (Pipeline)</h3>
+                <div id="pipeline-steps"></div>
+            </div>
+
+            <!-- بطاقة النتائج -->
+            <div class="result-card" id="result-card">
+                <h3 style="margin-top:0;">نتيجة التحليل</h3>
+                <div class="result-row">
+                    <span class="result-label">المجال المكتشف:</span>
+                    <span class="result-value" id="res-domain">-</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">المهمة المستخرجة:</span>
+                    <span class="result-value" id="res-task">-</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">الوكيل المستدعى:</span>
+                    <span class="result-value" id="res-agent">-</span>
+                </div>
+                <div class="output-box" id="res-output">
+                    في انتظار التنفيذ...
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // تحديث الحالة العامة
+    function setStatus(msg) {
+        // يمكن استخدامها لتحديث شريط الحالة أو عرض رسالة
+        console.log("Status:", msg);
+    }
+
+    // حالة الشبكة
+    function updateNetworkStatus() {
+        const isOnline = navigator.onLine;
+        document.getElementById('net-dot').className = isOnline ? 'dot online' : 'dot offline';
+        document.getElementById('net-text').innerText = isOnline ? 'متصل (Online)' : 'غير متصل (Offline)';
+    }
+    window.addEventListener('online', updateNetworkStatus);
+    window.addEventListener('offline', updateNetworkStatus);
+    updateNetworkStatus();
+
+    // تحميل المجالات في الشريط الجانبي
+    async function loadDomains() {
+        const container = document.getElementById('domains-sidebar');
+        try {
+            const response = await fetch('/api/domains');
+            const domains = await response.json();
+            if (!domains || domains.length === 0) {
+                container.innerHTML = 'لا توجد مجالات';
+                return;
+            }
+            container.innerHTML = domains.map(d => `<div class="nav-item">${d.name}</div>`).join('');
+        } catch (e) {
+            container.innerHTML = 'فشل التحميل';
+        }
+    }
+    document.addEventListener('DOMContentLoaded', loadDomains);
+
+    // --- إدارة إرفاق الملفات ---
+    let attachedFile = null;
+
+    function handleFileSelect(input) {
+        if (input.files && input.files.length > 0) {
+            attachedFile = input.files[0];
+            const info = document.getElementById('file-info');
+            info.innerHTML = `✅ تم إرفاق: <strong>${attachedFile.name}</strong> (${(attachedFile.size / 1024).toFixed(1)} KB)`;
+        }
+    }
+
+    // --- التحليل والتنفيذ ---
+    document.getElementById('btn-classify').addEventListener('click', async function() {
+        const input = document.getElementById('user-input').value.trim();
+        const card = document.getElementById('result-card');
+        
+        if (!input) {
+            alert('يرجى إدخال نص أولاً.');
+            return;
+        }
+
+        // إظهار البطاقة
+        card.classList.add('show');
+        document.getElementById('res-domain').innerText = 'جاري التحليل...';
+        document.getElementById('res-task').innerText = '...';
+        document.getElementById('res-agent').innerText = '...';
+        document.getElementById('res-output').innerText = '⏳ جاري تنفيذ المهمة...';
+
+        // إخفاء بطاقة التدفق القديمة
+        const pipelineCard = document.getElementById('pipeline-card');
+        pipelineCard.style.display = 'none';
+
+        try {
+            // تحديد نوع الملف
+            let fileType = "";
+            let fileName = "";
+            if (attachedFile) {
+                fileType = attachedFile.type || "ملف";
+                fileName = attachedFile.name;
+            }
+            
+            // استدعاء مسار التحليل الشامل (Pipeline)
+            const url = `/api/analyze_pipeline?text=${encodeURIComponent(input)}&file_type=${encodeURIComponent(fileType)}&file_name=${encodeURIComponent(fileName)}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            // عرض نتائج التدفق
+            if (data.status === "success") {
+                // عرض النتائج الأساسية
+                document.getElementById('res-domain').innerText = data.classifier.domain;
+                document.getElementById('res-task').innerText = data.classifier.task;
+                document.getElementById('res-agent').innerText = data.output_agents.join(", ");
+                document.getElementById('res-output').innerText = 
+                    `✅ تم التحليل بنجاح.\n` +
+                    `📂 نوع الملف: ${data.intake.file_type}\n` +
+                    `📝 نوع المحتوى: ${data.intake.content_type}\n` +
+                    `🔍 طريقة التحليل: ${data.analyzer.method}\n` +
+                    `🤖 الوكلاء المستدعون: ${data.output_agents.join(", ")}`;
+                
+                // عرض تدفق العملية
+                pipelineCard.style.display = 'block';
+                const steps = document.getElementById('pipeline-steps');
+                steps.innerHTML = `
+                    <div class="result-row"><span class="result-label">1. وكيل الاستقبال (Intake)</span><span class="result-value">${data.intake.file_type} — ${data.intake.content_type}</span></div>
+                    <div class="result-row"><span class="result-label">2. وكيل الفرز (Classifier)</span><span class="result-value">${data.classifier.domain} — ${data.classifier.task}</span></div>
+                    <div class="result-row"><span class="result-label">3. وكيل التحليل (Analyzer)</span><span class="result-value">${data.analyzer.method}</span></div>
+                    <div class="result-row"><span class="result-label">4. وكلاء المخرجات (Output)</span><span class="result-value">${data.output_agents.join(" + ")}</span></div>
+                `;
+            } else {
+                document.getElementById('res-output').innerText = `❌ فشل التحليل: ${data.error}`;
+            }
+        } catch (e) {
+            document.getElementById('res-output').innerText = `❌ فشل الاتصال: ${e.message}`;
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#58a6ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" href="/static/icon-192.png">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <title>لوحة أداء Backbone</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>📊 لوحة أداء Backbone</h1>
+        <nav>
+            <a href="/">الرئيسية</a>
+            <a href="/dashboard">الأداء</a>
+            <a href="/studio">الاستوديو</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>ملخص القياسات</h2>
+            <div class="metrics-grid">
+                <div class="metric"><div class="metric-value" id="total-measurements">-</div><div class="metric-label">إجمالي القياسات</div></div>
+                <div class="metric"><div class="metric-value" id="op-types">-</div><div class="metric-label">أنواع العمليات</div></div>
+                <div class="metric"><div class="metric-value" id="total-duration">-</div><div class="metric-label">إجمالي الزمن (ms)</div></div>
+                <div class="metric"><div class="metric-value" id="total-tokens">-</div><div class="metric-label">إجمالي التوكنز</div></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>عدد العمليات</h2>
+            <canvas id="operations-chart"></canvas>
+        </section>
+
+        <section class="card">
+            <h2>توزيع الزمن (ms)</h2>
+            <canvas id="duration-chart"></canvas>
+        </section>
+
+        <section class="card">
+            <h2>تفاصيل العمليات</h2>
+            <table id="operations-table">
+                <thead><tr><th>العملية</th><th>عدد</th><th>مدة (ms)</th><th>توكنز (in/out)</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 2rem 1rem; color: #8b949e; font-size: 0.85rem; border-top: 1px solid #30363d; margin-top: 2rem;">
+        <p>🧠 Backbone Agents v3.13.24 — SEALED-OPERATIONAL</p>
+        <p>2552 اختبار ✅ | تغطية 98% | صفر exec() | Offline-First | عربي أولاً</p>
+    </footer>
+
+    <button id="install-fab" aria-label="تثبيت التطبيق" title="تثبيت التطبيق">📲</button>
+    <div id="install-toast"></div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

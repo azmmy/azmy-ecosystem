@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/backbone-system/backbone-agents/schema/contracts.schema.json",
+  "title": "Backbone Agents Contract",
+  "description": "Schema for Backbone Agent Compiler contracts.json",
+  "type": "object",
+  "required": [
+    "project_metadata",
+    "agents"
+  ],
+  "properties": {
+    "project_metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "selected_pattern",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "اسم المشروع"
+        },
+        "version": {
+          "type": "string",
+          "default": "1.0.0",
+          "description": "إصدار العقد"
+        },
+        "selected_pattern": {
+          "type": "string",
+          "enum": [
+            "router",
+            "debate",
+            "sequential"
+          ],
+          "description": "نمط تدفق الوكلاء"
+        },
+        "description": {
+          "type": "string",
+          "description": "وصف المشروع"
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "role_id",
+          "identity"
+        ],
+        "properties": {
+          "role_id": {
+            "type": "string",
+            "description": "معرف فريد للوكيل"
+          },
+          "identity": {
+            "type": "string",
+            "description": "نص التوجيه (System Prompt)"
+          },
+          "in_scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "out_of_scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "temperature": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2,
+            "default": 0.7
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "artifact_flow": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "producer",
+          "artifact",
+          "consumed_by"
+        ],
+        "properties": {
+          "producer": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": "string"
+          },
+          "consumed_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "human_escalator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fallback_state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "حالة الطوارئ (مثل SAFE_MODE) عند فشل النموذج"
+        }
+      }
+    }
+  }
+}

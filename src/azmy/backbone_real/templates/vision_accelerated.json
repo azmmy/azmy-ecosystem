@@ -1,0 +1,37 @@
+{
+  "project_metadata": {
+    "name": "vision_accelerated",
+    "version": "1.0.0",
+    "selected_pattern": "sequential",
+    "description": "خط أنابيب بصري مع تسريع عتاد (NNAPI/XNNPACK)"
+  },
+  "acceleration": {
+    "backend": "NNAPI",
+    "npu": true,
+    "zero_copy": true
+  },
+  "agents": [
+    {
+      "role_id": "vision_analyzer",
+      "identity": "أنت محلل صور. استخرج السمات الرئيسية باستخدام TensorFlow Lite.",
+      "in_scope": ["image_analysis"],
+      "out_of_scope": [],
+      "temperature": 0.1
+    },
+    {
+      "role_id": "vision_enhancer",
+      "identity": "أنت محسن صور. طبق الفلاتر باستخدام XNNPACK.",
+      "in_scope": ["image_enhancement"],
+      "out_of_scope": [],
+      "temperature": 0.3
+    }
+  ],
+  "edges": [
+    {"from": "vision_analyzer", "to": "vision_enhancer"}
+  ],
+  "artifact_flow": [],
+  "escalation": {
+    "human_escalator": null,
+    "fallback_state": "SAFE_MODE"
+  }
+}

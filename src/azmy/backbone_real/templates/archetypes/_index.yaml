@@ -1,0 +1,27 @@
+version: 1.1.0
+last_updated: 2026-10-30
+archetypes:
+  - id: planner
+    name_ar: المخطط
+    file: planner.md
+    core_rule: "التفكيك والتخطيط فقط."
+  - id: executor
+    name_ar: المنفذ
+    file: executor.md
+    core_rule: "التنفيذ المباشر باستخدام الأدوات."
+  - id: verifier
+    name_ar: المدقق
+    file: verifier.md
+    core_rule: "إصدار حكم، لا إنتاج محتوى."
+  - id: critic
+    name_ar: الناقد
+    file: critic.md
+    core_rule: "تقييم الجودة وتقديم ملاحظات."
+  - id: synthesizer
+    name_ar: المُركِّب
+    file: synthesizer.md
+    core_rule: "تجميع المخرجات المعتمدة."
+  - id: human_escalator
+    name_ar: المُصعِّد البشري
+    file: human_escalator.md
+    core_rule: "تحويل المهمة إلى مشرف بشري عند الفشل."
