@@ -233,3 +233,11 @@ def test_compile_spec_success_forwards_options_and_returns_result(
     assert captured == [
         ({"nodes": ["start", "end"]}, {"optimize": True, "target": "graph"})
     ]
+
+
+def test_auxiliary_compiler_modules_contract_matches_supported_compilers() -> None:
+    from azmy.compilers import AUXILIARY_COMPILER_MODULES, SUPPORTED_COMPILERS
+
+    assert AUXILIARY_COMPILER_MODULES == ("base", "test_generator")
+    assert len(SUPPORTED_COMPILERS) == 12
+    assert set(AUXILIARY_COMPILER_MODULES).issubset(SUPPORTED_COMPILERS)

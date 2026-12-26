@@ -20,6 +20,11 @@ SUPPORTED_COMPILERS: tuple[str, ...] = (
     "test_generator",
 )
 
+AUXILIARY_COMPILER_MODULES: tuple[str, ...] = (
+    "base",
+    "test_generator",
+)
+
 
 @dataclass(frozen=True)
 class CompilerRequest:
