@@ -379,3 +379,59 @@ def test_local_task_delegation_create_task_falls_back_to_id(
     assert task.task_id == "legacy-1"
     assert task.description == "Fallback task"
     assert task.required_capabilities == ("summarize",)
+
+
+def test_local_task_delegation_routes_tasks_to_new_capabilities_after_reregister(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reg_mod = types.ModuleType("backbone_agents.orchestration.agent_registry")
+    reg_mod.AgentRegistry = _FakeAgentRegistry  # type: ignore[attr-defined]
+
+    del_mod = types.ModuleType("backbone_agents.orchestration.task_delegator")
+    del_mod.TaskDelegator = _FakeTaskDelegator  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.agent_registry",
+        reg_mod,
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "backbone_agents.orchestration.task_delegator",
+        del_mod,
+    )
+
+    from azmy.delegation.contracts import AgentSpec, DelegationResult
+    from azmy.delegation.local_delegation import LocalTaskDelegation
+
+    delegation = LocalTaskDelegation()
+    delegation.register_agent(
+        AgentSpec(
+            agent_id="agent-1",
+            capabilities=("summarize",),
+            metadata={"role": "analyst"},
+        )
+    )
+
+    assert delegation.unregister_agent("agent-1") is True
+    delegation.register_agent(
+        AgentSpec(
+            agent_id="agent-1",
+            capabilities=("translate", "arabic"),
+            metadata={"role": "translator"},
+        )
+    )
+
+    old_task = delegation.create_task("Summarize brief", ["summarize"])
+    old_result = delegation.delegate(old_task.task_id)
+    assert isinstance(old_result, DelegationResult)
+    assert old_result.ok is False
+    assert old_result.agent_id is None
+    assert old_result.error == "no agent matched required capabilities"
+
+    new_task = delegation.create_task("Translate brief", ["translate", "arabic"])
+    new_result = delegation.delegate(new_task.task_id)
+    assert isinstance(new_result, DelegationResult)
+    assert new_result.ok is True
+    assert new_result.agent_id == "agent-1"
+    assert new_result.error is None
