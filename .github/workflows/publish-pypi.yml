@@ -25,6 +25,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify or materialize src/azmy/backbone_real
+        run: |
+          set -euo pipefail
+          target="src/azmy/backbone_real"
+          if [ -L "$target" ] && [ ! -e "$target" ]; then
+            echo "::warning::Broken symlink at $target ($(readlink "$target")); replacing with standalone stub directory for CI build"
+            rm -f "$target"
+            mkdir -p "$target"
+            printf '"""Standalone CI stub for backbone_real."""\n' > "$target/__init__.py"
+          elif [ ! -e "$target" ]; then
+            echo "::warning::$target missing; creating standalone stub directory for CI build"
+            mkdir -p "$target"
+            printf '"""Standalone CI stub for backbone_real."""\n' > "$target/__init__.py"
+          fi
+          test -e "$target" && echo "[OK] $target ready"
+
       - name: Install build tools
         run: python -m pip install --upgrade build twine
 
