@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from azmy.adapters._errors import AdapterUnavailableError
+
 from .contracts import LLMRequest, LLMResponse
 
 
@@ -26,10 +28,12 @@ class LLMIntegrationAdapter:
         api_endpoint: str,
         api_key: str,
         max_requests_per_minute: int = 10,
+        allow_fallback: bool = True,
     ) -> None:
         self._api_endpoint = api_endpoint
         self._api_key = api_key
         self._max_rpm = max_requests_per_minute
+        self._allow_fallback = allow_fallback
         self._impl: Any = None
 
     def _lazy_load(self) -> None:
@@ -55,12 +59,18 @@ class LLMIntegrationAdapter:
             OSError,
         ) as e:
             self._load_error = f"{type(e).__name__}: {e}"
+            if not self._allow_fallback:
+                raise AdapterUnavailableError(
+                    f"LLMOrchestrator unavailable (strict mode): {self._load_error}"
+                ) from e
 
     def query(self, request: LLMRequest) -> LLMResponse:
-        """Send request via LLMOrchestrator.query. Never raises."""
+        """Send request via LLMOrchestrator.query. Never raises unless fallback disabled."""
         if not self._loaded:
             self._lazy_load()
         if not self.backbone_linked:
+            if not self._allow_fallback:
+                raise AdapterUnavailableError(self._load_error or "backbone not linked")
             return LLMResponse(
                 ok=False,
                 error=self._load_error or "backbone not linked",
