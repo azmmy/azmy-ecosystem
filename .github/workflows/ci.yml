@@ -17,6 +17,17 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
+      - name: Guard src/azmy/backbone_real
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          target = Path("src/azmy/backbone_real")
+          assert target.exists(), "missing src/azmy/backbone_real"
+          assert not target.is_symlink(), "backbone_real must not be a symlink"
+          assert (target / "__init__.py").is_file(), "missing backbone_real/__init__.py"
+          PY
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
