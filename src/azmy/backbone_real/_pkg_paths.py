@@ -37,10 +37,20 @@ def import_backbone_module(suffix: str) -> ModuleType:
 def resolve_specialists_dir(project_root: Path | None = None) -> Path:
     """يحل مسار مجلد المتخصصين دون الاعتماد على مسار ثابت قديم."""
     if project_root is not None:
-        candidate = (
-            project_root / "src" / "azmy" / "backbone_real" / "agents" / "specialists"
+        prefix = resolve_backbone_prefix()
+        primary = (
+            project_root / "src" / "backbone_agents" / "agents" / "specialists"
+            if prefix == "backbone_agents"
+            else project_root / "src" / "azmy" / "backbone_real" / "agents" / "specialists"
         )
-        if candidate.parent.exists():
-            return candidate
-        return project_root / "src" / "backbone_agents" / "agents" / "specialists"
+        fallback = (
+            project_root / "src" / "azmy" / "backbone_real" / "agents" / "specialists"
+            if prefix == "backbone_agents"
+            else project_root / "src" / "backbone_agents" / "agents" / "specialists"
+        )
+        if primary.parent.exists():
+            return primary
+        if fallback.parent.exists():
+            return fallback
+        return primary
     return Path(__file__).resolve().parent / "agents" / "specialists"
