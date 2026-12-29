@@ -45,12 +45,16 @@ def test_resolve_specialists_dir_respects_active_prefix(
     (tmp_path / "src" / "azmy" / "backbone_real" / "agents").mkdir(parents=True)
     (tmp_path / "src" / "backbone_agents" / "agents").mkdir(parents=True)
 
-    monkeypatch.setattr(_pkg_paths, "resolve_backbone_prefix", lambda: "azmy.backbone_real")
+    monkeypatch.setattr(
+        _pkg_paths, "resolve_backbone_prefix", lambda: "azmy.backbone_real"
+    )
     assert _pkg_paths.resolve_specialists_dir(tmp_path) == (
         tmp_path / "src" / "azmy" / "backbone_real" / "agents" / "specialists"
     )
 
-    monkeypatch.setattr(_pkg_paths, "resolve_backbone_prefix", lambda: "backbone_agents")
+    monkeypatch.setattr(
+        _pkg_paths, "resolve_backbone_prefix", lambda: "backbone_agents"
+    )
     assert _pkg_paths.resolve_specialists_dir(tmp_path) == (
         tmp_path / "src" / "backbone_agents" / "agents" / "specialists"
     )
