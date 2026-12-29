@@ -6,3 +6,8 @@
 - **External backbone dependency:** `audit.sh` historically targeted `$HOME/systems/backbone`; local repo verification must also cover `src/azmy`, `tests`, and `black --check`.
 - **Legacy notes:** See `docs/FAILURES.md` for historical `src/azmy/cli/` archival and swarm security refusals.
 - **Backbone baseline failures (2026-12-29):** 6–7 failures out of 2627 tests (`test_haystack_compiler.py` x3, `test_semantic_kernel_compiler.py`, `test_profiler.py`, `test_typecheck_pipeline.py`; 1 intermittent).
+
+## Termux / Python 3.14 — mypy `ast_serialize` dlopen failure
+- Baseline: `azmy-ecosystem` `main` (`f4ffb06` prior to `a637c32`), `systems/backbone` `main` (`25da7ba` / `ce512fe`).
+- Symptom: `mypy` internal crash (`INTERNAL ERROR` / `PyExc_TypeError` during `ast_serialize` / `dlopen`) on Android Termux Python 3.14.
+- Mitigation: `typecheck_pipeline` reports `status="error"` on internal `mypy` failures, Termux tests guard with `_skip_if_mypy_dlopen_broken`, and `audit.sh` runs `backbone` pytest with `-m "not slow"`.
