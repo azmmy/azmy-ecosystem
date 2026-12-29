@@ -33,6 +33,22 @@ if [ -d "$HOME/systems/backbone" ]; then
     cd - > /dev/null
 fi
 
+echo "## Ecosystem (local)" >> "$OUT"
+echo "- src/azmy/*.py: $(find src/azmy -name '*.py' | wc -l)" >> "$OUT"
+echo "- tests/*.py: $(find tests -name '*.py' | wc -l)" >> "$OUT"
+if ! black --check --exclude 'src/azmy/backbone_real' src/azmy tests azmy-web tests/web >/dev/null 2>&1; then
+    echo "- black --check: FAILED" >> "$OUT"
+    FAILED=1
+else
+    echo "- black --check: OK" >> "$OUT"
+fi
+if ! pytest -q tests/test_backbone_pkg_paths.py >/dev/null 2>&1; then
+    echo "- pkg_paths tests: FAILED" >> "$OUT"
+    FAILED=1
+else
+    echo "- pkg_paths tests: OK" >> "$OUT"
+fi
+
 if [ "$FAILED" -ne 0 ]; then
     echo "❌ audit: اختبارات فاشلة — لا تعتمد على REALITY_AUTO.md" >&2
     exit 1
