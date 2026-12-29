@@ -491,7 +491,7 @@ class LangGraphCompiler(CompilerPlugin):
             code.append(
                 "workflow.add_conditional_edges("
                 "'opportunity_debater', should_continue, "
-                "{'continue': 'risk_debater', 'end': 'judge_final'})\n"
+                "{'risk_debater': 'risk_debater', 'judge_final': 'judge_final'})\n"
             )
             code.append(
                 "workflow.add_edge('judge_final', END)\n"

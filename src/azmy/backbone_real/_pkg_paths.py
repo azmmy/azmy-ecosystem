@@ -6,6 +6,16 @@ from pathlib import Path
 from types import ModuleType
 
 
+def resolve_backbone_pkg_root() -> str:
+    """يعيد جذر الحزمة المناسب لإضافته إلى PYTHONPATH في عمليات الـ subprocess."""
+    prefix = resolve_backbone_prefix()
+    if prefix == "backbone_agents":
+        import backbone_agents
+        return str(Path(backbone_agents.__file__).resolve().parent.parent)
+    import azmy.backbone_real as _backbone_real
+    return str(Path(_backbone_real.__file__).resolve().parents[2])
+
+
 def resolve_backbone_prefix() -> str:
     """يعيد بادئة الحزمة المتاحة فعلياً في البيئة الحالية."""
     if importlib.util.find_spec("backbone_agents") is not None:
