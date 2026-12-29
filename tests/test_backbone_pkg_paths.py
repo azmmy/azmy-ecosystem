@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib
 import importlib.util
+from pathlib import Path
 from types import ModuleType
 
 import pytest
@@ -35,3 +36,21 @@ def test_import_backbone_module_falls_back_when_backbone_agents_missing(
     loaded = _pkg_paths.import_backbone_module(suffix)
     assert loaded is expected_mod
     assert loaded.__name__ == expected_name
+
+
+def test_resolve_specialists_dir_respects_active_prefix(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    (tmp_path / "src" / "azmy" / "backbone_real" / "agents").mkdir(parents=True)
+    (tmp_path / "src" / "backbone_agents" / "agents").mkdir(parents=True)
+
+    monkeypatch.setattr(_pkg_paths, "resolve_backbone_prefix", lambda: "azmy.backbone_real")
+    assert _pkg_paths.resolve_specialists_dir(tmp_path) == (
+        tmp_path / "src" / "azmy" / "backbone_real" / "agents" / "specialists"
+    )
+
+    monkeypatch.setattr(_pkg_paths, "resolve_backbone_prefix", lambda: "backbone_agents")
+    assert _pkg_paths.resolve_specialists_dir(tmp_path) == (
+        tmp_path / "src" / "backbone_agents" / "agents" / "specialists"
+    )
