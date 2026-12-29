@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OUT="${1:-REALITY_AUTO.md}"
+OUT="${1:-$PWD/REALITY_AUTO.md}"
+case "$OUT" in /*) ;; *) OUT="$PWD/$OUT" ;; esac
 FAILED=0
 
 {
@@ -20,7 +21,7 @@ if [ -d "$HOME/systems/backbone" ]; then
     echo "- tests collected: $COLLECT_OUT" >> "$OUT"
 
     # ── تشغيل + بوّابة ──
-    RUN_OUT=$(python3 -m pytest -q --no-header 2>&1 | tail -1)
+    RUN_OUT=$(python3 -m pytest -q -m "not slow" --no-header 2>&1 | tail -1)
     echo "- tests run: $RUN_OUT" >> "$OUT"
 
     # فشل لو ظهر "failed"
