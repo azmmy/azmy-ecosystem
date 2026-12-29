@@ -9,6 +9,7 @@ when_to_use:
 structure:
   entry_agent: judge
   worker_agents_count: "3 (وكيل A، وكيل B، قاضٍ)"
+  max_iterations: 3
 flow:
   1_user_request: "المستخدم → judge"
   2_assign: "judge يحدد موضوع المناظرة"
