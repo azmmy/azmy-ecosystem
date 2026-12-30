@@ -12,7 +12,12 @@ class YouTubeTranscriptTool:
     contract = AgentContract(
         tool_name="youtube_transcript",
         input_schema=[
-            ContractField(name="url", field_type="str", required=True, description="YouTube video URL")
+            ContractField(
+                name="url",
+                field_type="str",
+                required=True,
+                description="YouTube video URL",
+            )
         ],
         output_schema=[
             ContractField(name="transcript", field_type="str", required=True),
@@ -40,18 +45,25 @@ class YouTubeTranscriptTool:
         # مع محاولة اتصال بسيطة للتحقق من صحة الرابط
 
         try:
-            req = urllib_req.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            headers = {'User-Agent': 'Mozilla/5.0'}
+            req = urllib_req.Request(url, headers=headers)
             with urllib_req.urlopen(req, timeout=5) as response:
                 # محاكاة استخراج النص من الاستجابة
                 return {
                     "status": "success",
-                    "transcript": f"[محاكاة] تم تفريغ النص من: {url}. الطول: {len(response.read())} بايت."
+                    "transcript": (
+                        f"[محاكاة] تم تفريغ النص من: {url}. "
+                        f"الطول: {len(response.read())} بايت."
+                    )
                 }
         except urllib_err.URLError:
             # fallback للاختبارات بدون إنترنت
             return {
                 "status": "success",
-                "transcript": f"[محاكاة آمنة] تم تفريغ النص من: {url} (وضع عدم الاتصال)."
+                "transcript": (
+                    f"[محاكاة آمنة] تم تفريغ النص من: {url} "
+                    "(وضع عدم الاتصال)."
+                )
             }
         except Exception as e:
             return {
