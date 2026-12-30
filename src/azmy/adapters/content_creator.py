@@ -3,6 +3,7 @@ import logging
 """Content Creator Adapter - النسخة المُصححة والموحدة"""
 
 from dataclasses import dataclass
+import importlib
 from typing import Any
 
 
@@ -28,10 +29,14 @@ class VideoScriptStudioAgent:
         if not topic or not isinstance(topic, str):
             raise ValueError("topic يجب أن يكون نصاً غير فارغ")
 
-        script_content = f"🎬 سيناريو: {topic}\n⏱️ المدة: {duration}\n🎨 النبرة: {tone}\n\n[محتوى الفيديو هنا...]"
+        script_content = (
+            f"🎬 سيناريو: {topic}\n⏱️ المدة: {duration}\n"
+            f"🎨 النبرة: {tone}\n\n[محتوى الفيديو هنا...]"
+        )
 
         return ScriptResult(
-            content=script_content, metadata={"topic": topic, "provider": self.provider}
+            content=script_content,
+            metadata={"topic": topic, "provider": self.provider},
         )
 
     def run(self, *args, **kwargs) -> ScriptResult:
@@ -39,12 +44,13 @@ class VideoScriptStudioAgent:
         import warnings
 
         warnings.warn(
-            "run() deprecated, use process() instead", DeprecationWarning, stacklevel=2
+            "run() deprecated, use process() instead",
+            DeprecationWarning,
+            stacklevel=2,
         )
         return self.process(*args, **kwargs)
 
 
-import importlib
 
 logger = logging.getLogger(__name__)
 
@@ -70,7 +76,10 @@ class NormalizedScriptContract:
 
 
 def _resolve_optional_bridge_status(success: bool) -> str | None:
-    for module_path in ("azmy.bridge.contracts", "azmy.backbone_real.bridge.contracts"):
+    for module_path in (
+        "azmy.bridge.contracts",
+        "azmy.backbone_real.bridge.contracts",
+    ):
         try:
             mod = importlib.import_module(module_path)
         except (
@@ -87,7 +96,10 @@ def _resolve_optional_bridge_status(success: bool) -> str | None:
         if bridge_status is not None:
             candidate = "READY" if success else "FAILED"
             member = getattr(bridge_status, candidate, None)
-            return getattr(member, "value", None) or getattr(member, "name", candidate)
+            return (
+                getattr(member, "value", None)
+                or getattr(member, "name", candidate)
+            )
     return None
 
 

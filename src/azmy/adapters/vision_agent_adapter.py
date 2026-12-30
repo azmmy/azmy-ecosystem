@@ -18,7 +18,9 @@ class VisionAgentAdapter:
         if self._loaded:
             return
         try:
-            from azmy.backbone_real.agents.specialists.vision_agent import VisionAgent
+            from azmy.backbone_real.agents.specialists.vision_agent import (
+                VisionAgent,
+            )
 
             self._agent = VisionAgent()
         except (

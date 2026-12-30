@@ -18,7 +18,9 @@ class CodeAgentAdapter:
         if self._loaded:
             return
         try:
-            from azmy.backbone_real.agents.specialists.code_agent import CodeAgent
+            from azmy.backbone_real.agents.specialists.code_agent import (
+                CodeAgent,
+            )
 
             self._agent = CodeAgent()
         except (
