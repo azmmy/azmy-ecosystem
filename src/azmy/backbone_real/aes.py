@@ -5,7 +5,6 @@ Key derivation: PBKDF2-HMAC-SHA256 with random salt (200k iters).
 Format: b'BACK' || salt(16) || nonce(12) || tag(16) || ciphertext.
 """
 from __future__ import annotations
-import os
 from hashlib import pbkdf2_hmac
 
 
