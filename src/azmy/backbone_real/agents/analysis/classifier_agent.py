@@ -6,6 +6,8 @@ from ..base import BaseAgent
 
 
 # --- CODE_PATTERN_CLASSIFIER_SUPPORT ---
+
+
 _CODE_MARKERS = (
     "def ",
     "async def ",
@@ -22,6 +24,7 @@ _CODE_MARKERS = (
     "public class ",
     "console.log(",
 )
+
 
 def _looks_like_code(item) -> bool:
     if not isinstance(item, str):
