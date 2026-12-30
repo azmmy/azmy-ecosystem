@@ -19,7 +19,11 @@ class ToolRegistry:
 
     def register(self, name: str, tool_class: Type[Any]) -> None:
         """تسجيل فئة أداة جديدة"""
-        if not hasattr(tool_class, 'contract') or not isinstance(tool_class.contract, AgentContract):
+        has_contract = hasattr(tool_class, 'contract')
+        valid_contract = has_contract and isinstance(
+            tool_class.contract, AgentContract
+        )
+        if not valid_contract:
             raise ValueError(f"Tool '{name}' must have a valid AgentContract")
         self._tools[name] = tool_class
 
