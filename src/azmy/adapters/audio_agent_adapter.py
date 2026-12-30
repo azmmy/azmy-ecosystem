@@ -19,7 +19,9 @@ class AudioAgentAdapter:
         if self._loaded:
             return
         try:
-            from azmy.backbone_real.agents.specialists.audio_agent import AudioAgent  # type: ignore[import-not-found]
+            from azmy.backbone_real.agents.specialists.audio_agent import (  # type: ignore[import-not-found]
+                AudioAgent,
+            )
 
             self._agent = AudioAgent()
         except (

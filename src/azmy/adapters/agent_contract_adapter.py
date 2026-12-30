@@ -19,7 +19,9 @@ class AgentContractAdapter:
         if self._loaded:
             return
         try:
-            from azmy.backbone_real.agent_tools.agent_contract import AgentContract
+            from azmy.backbone_real.agent_tools.agent_contract import (
+                AgentContract,
+            )
 
             self._contract = AgentContract(tool_name="test")
             self._load_error = None
