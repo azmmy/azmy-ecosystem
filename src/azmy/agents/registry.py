@@ -64,7 +64,9 @@ class SpecialistAgentRegistry:
             return
         self._loaded = True
         try:
-            self._agents_pkg = importlib.import_module("backbone_agents.agents")
+            self._agents_pkg = importlib.import_module(
+                "backbone_agents.agents"
+            )
             self.backbone_linked = True
         except (
             ImportError,
@@ -78,7 +80,8 @@ class SpecialistAgentRegistry:
             self._load_error = f"{type(exc).__name__}: {exc}"
             if not self._allow_fallback:
                 raise AdapterUnavailableError(
-                    f"backbone_agents.agents unavailable (strict mode): {self._load_error}"
+                    f"backbone_agents.agents unavailable "
+                    f"(strict mode): {self._load_error}"
                 ) from exc
 
     def list_specialists(self) -> list[str]:
@@ -118,7 +121,8 @@ class SpecialistAgentRegistry:
             err = f"{type(exc).__name__}: {exc}"
             if not self._allow_fallback:
                 raise AdapterUnavailableError(
-                    f"Specialist agent '{name}' unavailable (strict mode): {err}"
+                    f"Specialist agent '{name}' unavailable "
+                f"(strict mode): {err}"
                 ) from exc
             return None
         self._cache[name] = mod
