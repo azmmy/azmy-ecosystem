@@ -3,7 +3,7 @@ Agent Contract - عقد الوكيل
 يحدد بشكل صارم المدخلات والمخرجات المطلوبة لأي أداة وكيلية.
 Zero external dependencies.
 """
-from typing import Dict, Any, List, Optional
+from typing import Any, Dict, List
 from dataclasses import dataclass, field
 
 
@@ -42,14 +42,19 @@ class AgentContract:
                 expected_type = self._get_python_type(field_def.field_type)
                 if not isinstance(value, expected_type):
                     errors.append(
-                        f"Invalid type for '{field_def.name}': expected {field_def.field_type}, "
+                        f"Invalid type for '{field_def.name}': "
+                        f"expected {field_def.field_type}, "
                         f"got {type(value).__name__}"
                     )
                 else:
                     validated[field_def.name] = value
 
         if errors:
-            raise ValueError(f"Contract validation failed for '{self.tool_name}': {'; '.join(errors)}")
+            joined = "; ".join(errors)
+            raise ValueError(
+                f"Contract validation failed for '{self.tool_name}': "
+                f"{joined}"
+            )
 
         return validated
 
