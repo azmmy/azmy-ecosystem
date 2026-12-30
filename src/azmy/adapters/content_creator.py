@@ -50,8 +50,6 @@ class VideoScriptStudioAgent:
         )
         return self.process(*args, **kwargs)
 
-
-
 logger = logging.getLogger(__name__)
 
 

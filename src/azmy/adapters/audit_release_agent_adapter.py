@@ -18,7 +18,9 @@ class AuditReleaseAgentAdapter:
         if self._loaded:
             return
         try:
-            from azmy.backbone_real.agents.specialists.audit_release_agent import (
+            from (
+                azmy.backbone_real.agents.specialists.audit_release_agent
+            ) import (
                 AuditReleaseAgent,
             )
 

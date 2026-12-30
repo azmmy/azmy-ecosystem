@@ -19,7 +19,9 @@ class HealthMonitorAdapter:
         if self._loaded:
             return
         try:
-            from azmy.backbone_real.agents.monitoring.health_monitor_agent import (
+            from (
+                azmy.backbone_real.agents.monitoring.health_monitor_agent
+            ) import (
                 HealthMonitorAgent,
             )
 
