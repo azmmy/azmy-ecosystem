@@ -93,8 +93,10 @@ class DigitalAssetIntakeAgent:
             "name": name,
             "content_b64": base64.b64encode(content).decode("ascii"),
         }
-        if tags: payload["tags"] = list(tags)
-        if mime: payload["mime"] = mime
+        if tags:
+            payload["tags"] = list(tags)
+        if mime:
+            payload["mime"] = mime
         return self.bus.dispatch(self.bus.create(self.ACTION_SAVE, payload))
 
     def tag(self, asset_id: int, tags: list[str]) -> dict[str, Any]:
