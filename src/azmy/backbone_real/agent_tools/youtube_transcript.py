@@ -34,11 +34,11 @@ class YouTubeTranscriptTool:
     def execute(self, url: str) -> Dict[str, Any]:
         """تنفيذ التفريغ (محاكاة واقعية مع تحميل كسول)"""
         urllib_req, urllib_err = self._get_urllib()
-        
+
         # ملاحظة: في بيئة إنتاجية حقيقية، هنا سيتم استدعاء API أو تحليل الصفحة
         # للحفاظ على "صفر اعتماديات" واختبار موثوق، نرجع هيكل بيانات صالح
         # مع محاولة اتصال بسيطة للتحقق من صحة الرابط
-        
+
         try:
             req = urllib_req.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
             with urllib_req.urlopen(req, timeout=5) as response:
