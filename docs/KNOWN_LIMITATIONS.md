@@ -11,3 +11,8 @@
 - Baseline: `azmy-ecosystem` `main` (`e32c97e` pushed to `origin/main`, superseding `f4ffb06` and `a637c32`), `systems/backbone` `main` (`ce512fe`, after `25da7ba`).
 - Symptom: `mypy` internal crash (`INTERNAL ERROR` / `PyExc_TypeError` during `ast_serialize` / `dlopen`) on Android Termux Python 3.14.
 - Mitigation: `typecheck_pipeline` reports `status="error"` on internal `mypy` failures, Termux tests guard with `_skip_if_mypy_dlopen_broken`, and `audit.sh` runs `backbone` pytest with `-m "not slow"`.
+
+## Resolved Security & Isolation Items
+
+- **`test_system_manager_specialist_env_isolation_gap` (Closed in `systems/backbone` @ `3345fe6`):**
+  `SystemManager` defaults to `SandboxPolicy(allow_network=False)` for `SpecialistRef` environment filtering and blocks in-process `callable` specialists under an active `sandbox_policy` with `SecurityError`. Full suite verified at `2620 passed, 5 skipped, 2 deselected, 0 xfailed`.
