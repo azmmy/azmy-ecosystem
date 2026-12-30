@@ -1,4 +1,7 @@
-"""Lazy public pattern detection and registry APIs delegating to backbone_real."""
+"""Lazy public pattern detection and registry APIs.
+
+Delegates to backbone_real.
+"""
 
 from importlib import import_module
 from typing import Any

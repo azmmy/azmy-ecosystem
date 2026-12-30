@@ -45,7 +45,10 @@ SPECIALIST_AGENTS: tuple[str, ...] = (
 
 
 class SpecialistAgentRegistry:
-    """Isolation-safe lazy loader for specialist agents under backbone_agents.agents."""
+    """Isolation-safe lazy loader for specialist agents.
+
+    Targets modules under backbone_agents.agents.
+    """
 
     backbone_linked: bool = False
     _loaded: bool = False
