@@ -3,7 +3,7 @@ Tool Registry - سجل الأدوات
 يسجل ويستدعي الأدوات الوكيلية باستخدام نمط المصنع (Factory Pattern).
 Zero external dependencies.
 """
-from typing import Dict, Type, Any, Callable
+from typing import Dict, Type, Any
 from .agent_contract import AgentContract
 
 
@@ -27,10 +27,10 @@ class ToolRegistry:
         """الحصول على نسخة من الأداة (Singleton per name)"""
         if name not in self._tools:
             raise ValueError(f"Tool '{name}' not registered")
-        
+
         if name not in self._instances:
             self._instances[name] = self._tools[name](**kwargs)
-            
+
         return self._instances[name]
 
     def execute(self, tool_name: str, **kwargs) -> Any:
