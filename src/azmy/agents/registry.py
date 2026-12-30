@@ -122,7 +122,7 @@ class SpecialistAgentRegistry:
             if not self._allow_fallback:
                 raise AdapterUnavailableError(
                     f"Specialist agent '{name}' unavailable "
-                f"(strict mode): {err}"
+                    f"(strict mode): {err}"
                 ) from exc
             return None
         self._cache[name] = mod
