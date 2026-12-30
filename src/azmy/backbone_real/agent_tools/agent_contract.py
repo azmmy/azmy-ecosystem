@@ -30,7 +30,7 @@ class AgentContract:
         # التحقق من الحقول المطلوبة
         required_fields = {f.name for f in self.input_schema if f.required}
         provided_fields = set(kwargs.keys())
-        
+
         missing = required_fields - provided_fields
         if missing:
             errors.append(f"Missing required fields: {', '.join(missing)}")
@@ -50,7 +50,7 @@ class AgentContract:
 
         if errors:
             raise ValueError(f"Contract validation failed for '{self.tool_name}': {'; '.join(errors)}")
-        
+
         return validated
 
     def _get_python_type(self, type_str: str) -> type:
