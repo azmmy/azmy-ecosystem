@@ -7,7 +7,10 @@ from types import ModuleType
 
 
 def resolve_backbone_pkg_root() -> str:
-    """يعيد جذر الحزمة المناسب لإضافته إلى PYTHONPATH في عمليات الـ subprocess."""
+    """يعيد جذر الحزمة المناسب لإضافته إلى PYTHONPATH
+
+    في عمليات الـ subprocess.
+    """
     prefix = resolve_backbone_prefix()
     if prefix == "backbone_agents":
         import backbone_agents
@@ -24,13 +27,20 @@ def resolve_backbone_prefix() -> str:
 
 
 def import_backbone_module(suffix: str) -> ModuleType:
-    """يستورد وحدة فرعية مثل 'agents.specialists.vision_agent' مع fallback آمن."""
+    """يستورد وحدة فرعية مع fallback آمن.
+
+    مثال: 'agents.specialists.vision_agent'.
+    """
     clean_suffix = suffix.lstrip(".")
     prefix = resolve_backbone_prefix()
     try:
         return importlib.import_module(f"{prefix}.{clean_suffix}")
     except ModuleNotFoundError:
-        alt = "azmy.backbone_real" if prefix == "backbone_agents" else "backbone_agents"
+        alt = (
+            "azmy.backbone_real"
+            if prefix == "backbone_agents"
+            else "backbone_agents"
+        )
         return importlib.import_module(f"{alt}.{clean_suffix}")
 
 
@@ -41,12 +51,19 @@ def resolve_specialists_dir(project_root: Path | None = None) -> Path:
         primary = (
             project_root / "src" / "backbone_agents" / "agents" / "specialists"
             if prefix == "backbone_agents"
-            else project_root / "src" / "azmy" / "backbone_real" / "agents" / "specialists"
+            else (
+                project_root / "src" / "azmy" / "backbone_real"
+                / "agents" / "specialists"
+            )
         )
         fallback = (
-            project_root / "src" / "azmy" / "backbone_real" / "agents" / "specialists"
+            project_root / "src" / "azmy" / "backbone_real"
+            / "agents" / "specialists"
             if prefix == "backbone_agents"
-            else project_root / "src" / "backbone_agents" / "agents" / "specialists"
+            else (
+                project_root / "src" / "backbone_agents"
+                / "agents" / "specialists"
+            )
         )
         if primary.parent.exists():
             return primary
