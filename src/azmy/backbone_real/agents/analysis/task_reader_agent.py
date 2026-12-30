@@ -35,5 +35,9 @@ class TaskReaderAgent(BaseAgent):
                 task = t_name
                 break
 
-        self.make_decision("task_identified", f"Identified task: {task}", confidence=0.9)
+        self.make_decision(
+            "task_identified",
+            f"Identified task: {task}",
+            confidence=0.9,
+        )
         return task
