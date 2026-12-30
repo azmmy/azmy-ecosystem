@@ -1,3 +1,9 @@
+"""وكيل تصنيف المدخلات — يحدد نوع المحتوى."""
+from pathlib import Path
+from typing import Any
+
+from ..base import BaseAgent
+
 
 # --- CODE_PATTERN_CLASSIFIER_SUPPORT ---
 _CODE_MARKERS = (
@@ -26,14 +32,14 @@ def _looks_like_code(item) -> bool:
     if any(tok in text for tok in _CODE_MARKERS):
         return True
     lines = text.splitlines()
-    if len(lines) >= 2 and any(line.lstrip().startswith(("def ", "class ", "if ", "for ", "while ", "import ", "from ")) for line in lines):
+    code_prefixes = (
+        "def ", "class ", "if ", "for ", "while ", "import ", "from ",
+    )
+    if len(lines) >= 2 and any(
+        line.lstrip().startswith(code_prefixes) for line in lines
+    ):
         return True
     return False
-
-"""وكيل تصنيف المدخلات — يحدد نوع المحتوى."""
-from typing import Any
-from ..base import BaseAgent
-from pathlib import Path
 
 
 class ClassifierAgent(BaseAgent):
@@ -70,7 +76,11 @@ class ClassifierAgent(BaseAgent):
                     input_type = itype
                     break
 
-        self.make_decision("classified", f"Identified as {input_type}", confidence=0.9)
+        self.make_decision(
+            "classified",
+            f"Identified as {input_type}",
+            confidence=0.9,
+        )
         return input_type
 
     def classify(self, item):
