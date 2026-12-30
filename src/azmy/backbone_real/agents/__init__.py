@@ -9,7 +9,10 @@ _LAZY_EXPORTS = {
     "TestSelectorAgent": (".selection.test_selector", "TestSelectorAgent"),
     "HealthMonitorAgent": (".monitoring", "HealthMonitorAgent"),
     "SafetyValidator": (".monitoring", "SafetyValidator"),
-    "SpecialistSelectorAgent": (".selection.specialist_selector", "SpecialistSelectorAgent"),
+    "SpecialistSelectorAgent": (
+        ".selection.specialist_selector",
+        "SpecialistSelectorAgent",
+    ),
     "InputSplitter": (".ingest.input_splitter", "InputSplitter"),
     "ClassifierAgent": (".analysis.classifier_agent", "ClassifierAgent"),
     "TaskReaderAgent": (".analysis.task_reader_agent", "TaskReaderAgent"),
