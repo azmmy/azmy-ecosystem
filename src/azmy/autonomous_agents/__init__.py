@@ -4,10 +4,16 @@ from importlib import import_module
 from typing import Any
 
 _EXPORTS = {
-    "AgentCodeGenerator": "azmy.backbone_real.autonomous_agents.agent_code_generator",
-    "AutonomousAgentRegistry": "azmy.backbone_real.autonomous_agents.agent_registry",
+    "AgentCodeGenerator": (
+        "azmy.backbone_real.autonomous_agents.agent_code_generator"
+    ),
+    "AutonomousAgentRegistry": (
+        "azmy.backbone_real.autonomous_agents.agent_registry"
+    ),
     "AgentSpec": "azmy.backbone_real.autonomous_agents.agent_spec_parser",
-    "AgentSpecParser": "azmy.backbone_real.autonomous_agents.agent_spec_parser",
+    "AgentSpecParser": (
+        "azmy.backbone_real.autonomous_agents.agent_spec_parser"
+    ),
     "ValidationReport": "azmy.backbone_real.autonomous_agents.agent_validator",
     "AgentValidator": "azmy.backbone_real.autonomous_agents.agent_validator",
 }
