@@ -15,4 +15,4 @@
 ## Resolved Security & Isolation Items
 
 - **`test_system_manager_specialist_env_isolation_gap` (Closed in `systems/backbone` @ `3345fe6`):**
-  `SystemManager` defaults to `SandboxPolicy(allow_network=False)` for `SpecialistRef` environment filtering and blocks in-process `callable` specialists under an active `sandbox_policy` with `SecurityError`. Full suite verified at `2620 passed, 5 skipped, 2 deselected, 0 xfailed`.
+  `SystemManager` defaults to `SandboxPolicy(allow_network=False)` for `SpecialistRef` environment filtering and blocks in-process `callable` specialists under an active `sandbox_policy` with `SecurityError`. Full suite verified at `2621 passed, 4 skipped, 2 deselected, 0 xfailed`.
