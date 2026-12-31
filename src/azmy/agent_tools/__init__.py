@@ -12,12 +12,8 @@ _EXPORTS = {
     ),
     "ToolRegistry": "azmy.backbone_real.agent_tools.tool_registry",
     "TranslationTool": "azmy.backbone_real.agent_tools.translation_tool",
-    "register_translation_tool": (
-        "azmy.backbone_real.agent_tools.translation_tool"
-    ),
-    "YouTubeTranscriptTool": (
-        "azmy.backbone_real.agent_tools.youtube_transcript"
-    ),
+    "register_translation_tool": ("azmy.backbone_real.agent_tools.translation_tool"),
+    "YouTubeTranscriptTool": ("azmy.backbone_real.agent_tools.youtube_transcript"),
     "register_youtube_transcript": (
         "azmy.backbone_real.agent_tools.youtube_transcript"
     ),

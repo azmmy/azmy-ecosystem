@@ -95,10 +95,7 @@ def _resolve_optional_bridge_status(success: bool) -> str | None:
         if bridge_status is not None:
             candidate = "READY" if success else "FAILED"
             member = getattr(bridge_status, candidate, None)
-            return (
-                getattr(member, "value", None)
-                or getattr(member, "name", candidate)
-            )
+            return getattr(member, "value", None) or getattr(member, "name", candidate)
     return None
 
 
