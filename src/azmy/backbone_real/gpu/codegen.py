@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from .compute_ir import ComputeGraph
 try:
-    from backbone_agents.cache import compute_hash, get_cached, set_cached, clear_cache, delete_cached
+    from backbone_agents.cache import compute_hash, get_cached, set_cached, delete_cached
 except ModuleNotFoundError:
     from azmy.backbone_real.cache import compute_hash, get_cached, set_cached, delete_cached
 

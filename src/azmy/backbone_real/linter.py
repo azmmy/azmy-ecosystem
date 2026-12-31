@@ -12,6 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 from .safety import check_network_isolation, check_fallback_state
 
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 from .paths import get_projects_dir
 PROJECTS_DIR = str(get_projects_dir())
