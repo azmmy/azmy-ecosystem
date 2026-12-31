@@ -35,6 +35,10 @@ jobs:
           pip install pytest pytest-cov black mypy flake8
       - name: Check formatting
         run: black --check --exclude 'src/azmy/backbone_real' src/azmy tests azmy-web tests/web
+      - name: Lint with flake8
+        run: |
+          flake8 src/azmy --exclude=src/azmy/backbone_real --max-line-length=120 --extend-ignore=E203,W503
+          flake8 src/azmy/backbone_real --select=F401,F821,E402,W293,F541,W291,E401,E741,W391
       - name: Type check bridge
         run: mypy --ignore-missing-imports --follow-imports=silent --explicit-package-bases --exclude backbone_real src/azmy/bridge/contracts.py src/azmy/bridge/backbone_adapter.py
       - name: Run unit tests
