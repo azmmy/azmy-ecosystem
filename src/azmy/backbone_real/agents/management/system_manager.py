@@ -24,7 +24,9 @@ from ..patterns.specialist_ref import SpecialistRef
 
 
 # === AUTO_PATTERN_FALLBACK_HELPER ===
-def _auto_scaffold_missing_pattern(registry, input_type: str, context: str, project_dir):
+def _auto_scaffold_missing_pattern(
+    registry, input_type: str, context: str, project_dir
+):
     """ينشئ ويسجل باترناً ووكيلاً مختصاً تلقائياً عند عدم وجود باترن مطابق."""
     if registry is None or not input_type:
         return None
@@ -170,7 +172,9 @@ class SystemManager(BaseAgent):
             specialist_info = selection.get("specialist", {})
             if execute_specialists and selection.get("found") and specialist_info.get("found"):
                 callable_fn = specialist_info.get("agent_callable")
-                if callable(callable_fn) or isinstance(callable_fn, SpecialistRef):
+                if callable(callable_fn) or isinstance(
+                    callable_fn, SpecialistRef
+                ):
                     active_policy = sandbox_policy or self.sandbox_policy
                     active_limits = resource_limits or self.resource_limits
                     timeout_s = getattr(active_limits, "timeout_s", None) if active_limits is not None else None
@@ -208,12 +212,19 @@ except Exception as e:
                                 script_path = f.name
 
                             try:
-                                filtered_env = active_policy.filter_env(dict(os.environ)) if active_policy else dict(os.environ)
+                                env_snapshot = dict(os.environ)
+                                filtered_env = (
+                                    active_policy.filter_env(env_snapshot)
+                                    if active_policy
+                                    else env_snapshot
+                                )
 
                                 # إضافة PYTHONPATH المشتق من موقع الحزمة الفعلي لضمان عمل الاستيراد في الـ subprocess
                                 pkg_root = resolve_backbone_pkg_root()
                                 filtered_env["PYTHONPATH"] = pkg_root + os.pathsep + filtered_env.get("PYTHONPATH", "")
-                                timeout_val = timeout_s if timeout_s is not None else 10.0
+                                timeout_val = (
+                                    timeout_s if timeout_s is not None else 10.0
+                                )
 
                                 result = subprocess.run(
                                     [sys.executable, script_path],
@@ -287,7 +298,9 @@ except Exception as e:
 
         gate_report: Optional[Dict[str, Any]] = None
         if run_scoped_tests:
-            gate_report = self.test_gate.run_scoped(selected_tests, timeout=scoped_test_timeout)
+            gate_report = self.test_gate.run_scoped(
+                selected_tests, timeout=scoped_test_timeout
+            )
 
         healing_report: Optional[Dict[str, Any]] = None
         if healing_candidate and "test_content" in healing_candidate:
@@ -342,7 +355,12 @@ except Exception as e:
         _pdir = getattr(self, 'project_dir', None)
         _ctx = context or 'analyze'
         _raw_items = inputs
-        _seq_items = _raw_items if isinstance(_raw_items, (list, tuple)) else ([_raw_items] if _raw_items is not None else [])
+        if isinstance(_raw_items, (list, tuple)):
+            _seq_items = _raw_items
+        elif _raw_items is not None:
+            _seq_items = [_raw_items]
+        else:
+            _seq_items = []
         if _reg is not None:
             for _it in _seq_items:
                 _cl = getattr(self, 'classifier', None)

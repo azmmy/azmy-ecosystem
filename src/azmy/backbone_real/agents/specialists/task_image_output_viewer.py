@@ -131,7 +131,10 @@ class TaskImageOutputViewer:
 
         if fmt == "svg":
             raw_bytes = self._build_svg_bytes(
-                req.task_title.strip(), req.summary_lines, req.width, req.height
+                req.task_title.strip(),
+                req.summary_lines,
+                req.width,
+                req.height,
             )
             mime = "image/svg+xml"
         else:
@@ -154,7 +157,9 @@ class TaskImageOutputViewer:
         )
         return True, item, "Task result rendered and saved as image."
 
-    def inspect_artifact(self, path_str: str, title: str | None = None) -> OutputArtifactItem:
+    def inspect_artifact(
+        self, path_str: str, title: str | None = None
+    ) -> OutputArtifactItem:
         p = Path(path_str).expanduser()
         ext = p.suffix.lower() if p.suffix else ".bin"
         kind = self.EXT_TO_KIND.get(ext, "other")
@@ -246,7 +251,9 @@ def render_arabic_card_png(
 
     img = Image.new("RGB", (width, height), color=(15, 23, 42))
     draw = ImageDraw.Draw(img)
-    draw.rectangle([32, 32, width - 32, height - 32], outline=(56, 189, 248), width=3)
+    draw.rectangle(
+        [32, 32, width - 32, height - 32], outline=(56, 189, 248), width=3
+    )
     draw.rectangle([32, 32, width - 32, 124], fill=(30, 41, 59))
 
     font_candidates = [
@@ -268,7 +275,12 @@ def render_arabic_card_png(
     title_font = _load(36)
     body_font = _load(25)
 
-    draw.text((60, 58), shape_for_display(title), fill=(248, 250, 252), font=title_font)
+    draw.text(
+        (60, 58),
+        shape_for_display(title),
+        fill=(248, 250, 252),
+        font=title_font,
+    )
     y = 156
     for line in lines:
         draw.rounded_rectangle(
@@ -278,7 +290,12 @@ def render_arabic_card_png(
             outline=(71, 85, 105),
             width=1,
         )
-        draw.text((80, y + 2), shape_for_display(line), fill=(226, 232, 240), font=body_font)
+        draw.text(
+            (80, y + 2),
+            shape_for_display(line),
+            fill=(226, 232, 240),
+            font=body_font,
+        )
         y += 68
 
     img.save(target, format="PNG")

@@ -29,9 +29,18 @@ class ArabicContextProfile:
 class PatternSelector:
     """Dynamically selects an execution pattern based on task structure or explicit plan."""
 
-    def select(self, task: str, preferred_pattern: Optional[str] = None) -> str:
+    def select(
+        self, task: str, preferred_pattern: Optional[str] = None
+    ) -> str:
         if preferred_pattern:
-            matched = next((p for p in EXECUTION_PATTERNS if p.lower() == preferred_pattern.lower()), None)
+            matched = next(
+                (
+                    p
+                    for p in EXECUTION_PATTERNS
+                    if p.lower() == preferred_pattern.lower()
+                ),
+                None,
+            )
             if matched:
                 return matched
             raise ValueError(f"Unsupported execution pattern: {preferred_pattern!r}")
@@ -89,7 +98,9 @@ class SpecialistSelector:
 class Router:
     """Routes wrapped Arabic tasks through an LLM callable or lazy orchestrator fallback."""
 
-    def __init__(self, llm_callable: Optional[Callable[[str], str]] = None) -> None:
+    def __init__(
+        self, llm_callable: Optional[Callable[[str], str]] = None
+    ) -> None:
         self._llm_callable = llm_callable
 
     def set_llm_callable(self, llm_callable: Callable[[str], str]) -> None:
@@ -103,7 +114,9 @@ class Router:
             pass
         return f"استجابة عربية منسقة للموجه التالي:\n{prompt}"
 
-    def route(self, prompt: str, pattern: str, specialist: str) -> Dict[str, Any]:
+    def route(
+        self, prompt: str, pattern: str, specialist: str
+    ) -> Dict[str, Any]:
         audit_kernel.inspect_text(prompt, source="brain_prompt")
         handler = self._llm_callable or self._default_arabic_llm
         raw_output = handler(prompt)
@@ -122,7 +135,9 @@ class BrainKernel(BaseKernel):
 
     name: str = "brain"
 
-    def __init__(self, llm_callable: Optional[Callable[[str], str]] = None) -> None:
+    def __init__(
+        self, llm_callable: Optional[Callable[[str], str]] = None
+    ) -> None:
         super().__init__()
         self._loaded = True
         self.arabic_profile = ArabicContextProfile()
@@ -139,7 +154,9 @@ class BrainKernel(BaseKernel):
     ) -> Dict[str, Any]:
         if llm_callable is not None:
             self.router.set_llm_callable(llm_callable)
-        pattern = self.pattern_selector.select(task, preferred_pattern=preferred_pattern)
+        pattern = self.pattern_selector.select(
+            task, preferred_pattern=preferred_pattern
+        )
         spec_info = self.specialist_selector.select(task)
         wrapped_prompt = self.arabic_profile.wrap_prompt(
             task=task,
