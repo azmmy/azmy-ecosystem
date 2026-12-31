@@ -60,12 +60,30 @@ def parse_ruby_code(source: str) -> List[CodeEntity]:
         pos = len("\n".join(lines[: line_num - 1]))
         c_match = class_re.match(stripped)
         if c_match:
-            entities.append(CodeEntity(type="class", name=c_match.group(1), line_number=line_num, doc=extract_doc(source, pos), parameters=[]))
+            entities.append(
+                CodeEntity(
+                    type="class",
+                    name=c_match.group(1),
+                    line_number=line_num,
+                    doc=extract_doc(source,
+                    pos),
+                    parameters=[],
+                )
+            )
             continue
 
         mod_match = module_re.match(stripped)
         if mod_match:
-            entities.append(CodeEntity(type="module", name=mod_match.group(1), line_number=line_num, doc=extract_doc(source, pos), parameters=[]))
+            entities.append(
+                CodeEntity(
+                    type="module",
+                    name=mod_match.group(1),
+                    line_number=line_num,
+                    doc=extract_doc(source,
+                    pos),
+                    parameters=[],
+                )
+            )
             continue
 
         m_match = method_re.match(stripped)
@@ -81,7 +99,16 @@ def parse_ruby_code(source: str) -> List[CodeEntity]:
                     params.append(p.split(":", 1)[0].strip())
                 else:
                     params.append(p.split("=", 1)[0].strip())
-            entities.append(CodeEntity(type="method", name=name, line_number=line_num, doc=extract_doc(source, pos), parameters=params))
+            entities.append(
+                CodeEntity(
+                    type="method",
+                    name=name,
+                    line_number=line_num,
+                    doc=extract_doc(source,
+                    pos),
+                    parameters=params,
+                )
+            )
 
     return entities
 

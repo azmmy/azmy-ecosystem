@@ -26,7 +26,13 @@ class ContractNetManager:
         self._active_tasks: Dict[str, List[Bid]] = {}
         self._task_deadlines: Dict[str, float] = {}
 
-    async def announce_task(self, task_id: str, contractors: List[str], requirements: Dict[str, Any], deadline_seconds: float = 5.0) -> bool:
+    async def announce_task(
+        self,
+        task_id: str,
+        contractors: List[str],
+        requirements: Dict[str, Any],
+        deadline_seconds: float = 5.0,
+    ) -> bool:
         """الإعلان عن مهمة وجمع العروض"""
         self._active_tasks[task_id] = []
         self._task_deadlines[task_id] = asyncio.get_event_loop().time() + deadline_seconds
@@ -57,7 +63,8 @@ class ContractNetManager:
         best_score = -1.0
 
         for bid in bids:
-            trust_score = self.bus._agents.get(bid.contractor_id, type('obj', (object,), {'trust_score': 1.0})()).trust_score
+            default_agent = type('obj', (object,), {'trust_score': 1.0})()
+            trust_score = self.bus._agents.get(bid.contractor_id, default_agent).trust_score
             # تجنب القسمة على صفر
             cost_factor = 1.0 / (bid.cost_score + 0.1)
             score = (trust_score * 0.4) + (cost_factor * 0.6)
@@ -94,7 +101,14 @@ class ContractNetManager:
             bids_received=len(bids)
         )
 
-    async def submit_bid(self, contractor_id: str, task_id: str, cost: float, time_est: float, metadata: Dict[str, Any] = None) -> bool:
+    async def submit_bid(
+        self,
+        contractor_id: str,
+        task_id: str,
+        cost: float,
+        time_est: float,
+        metadata: Dict[str, Any] = None,
+    ) -> bool:
         """إرسال عرض من قبل المقاول"""
         # التحقق من أن المهمة لا تزال نشطة
         self._task_deadlines.get(task_id)

@@ -71,7 +71,10 @@ class TelemetryTrendBioGatePattern:
                     code="CRITICAL_LOW_VALUE",
                     severity="blocking",
                     message=(
-                        f"{marker} ({brief.current_value:g} {unit}) is below critical threshold ({brief.critical_low:g})."
+                        (
+                    f"{marker} ({brief.current_value:g} {unit}) is below "
+                    f"critical threshold ({brief.critical_low:g})."
+                )
                     ),
                 )
             )
@@ -81,7 +84,10 @@ class TelemetryTrendBioGatePattern:
                     code="CRITICAL_HIGH_VALUE",
                     severity="blocking",
                     message=(
-                        f"{marker} ({brief.current_value:g} {unit}) exceeds critical threshold ({brief.critical_high:g})."
+                        (
+                    f"{marker} ({brief.current_value:g} {unit}) exceeds "
+                    f"critical threshold ({brief.critical_high:g})."
+                )
                     ),
                 )
             )
@@ -91,7 +97,10 @@ class TelemetryTrendBioGatePattern:
                     code="OUT_OF_TARGET_RANGE",
                     severity="warning",
                     message=(
-                        f"{marker} ({brief.current_value:g} {unit}) is outside target band [{brief.min_target:g}, {brief.max_target:g}]."
+                        (
+                    f"{marker} ({brief.current_value:g} {unit}) is outside "
+                    f"target band [{brief.min_target:g}, {brief.max_target:g}]."
+                )
                     ),
                 )
             )

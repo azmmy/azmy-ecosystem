@@ -50,7 +50,13 @@ class TaskTrace:
         return sum(s.duration_ms for s in self.spans) if self.spans else 0.0
 
     def to_dict(self) -> Dict[str, Any]:
-        return {"task_id": self.task_id, "started_at": self.started_at, "total_duration_ms": round(self.total_duration_ms, 2), "status": self.status, "spans": [s.to_dict() for s in self.spans]}
+        return {
+            "task_id": self.task_id,
+            "started_at": self.started_at,
+            "total_duration_ms": round(self.total_duration_ms, 2),
+            "status": self.status,
+            "spans": [s.to_dict() for s in self.spans],
+        }
 
 class FlowTracer:
     def __init__(self, max_traces: int = 10000):
@@ -73,7 +79,14 @@ class FlowTracer:
 
     @contextmanager
     def span(self, task_id: str, agent_id: str, action: str, **metadata):
-        span = TraceSpan(span_id=str(uuid.uuid4()), task_id=task_id, agent_id=agent_id, action=action, start_time=time.time(), metadata=metadata)
+        span = TraceSpan(
+            span_id=str(uuid.uuid4()),
+            task_id=task_id,
+            agent_id=agent_id,
+            action=action,
+            start_time=time.time(),
+            metadata=metadata,
+        )
         with self._lock:
             # إنشاء trace تلقائياً إذا لم يكن موجوداً
             if task_id not in self._traces:
@@ -96,7 +109,8 @@ class FlowTracer:
 
     def get_all_traces(self, limit: int = 100) -> List[Dict[str, Any]]:
         with self._lock:
-            return [t.to_dict() for t in sorted(self._traces.values(), key=lambda t: t.started_at, reverse=True)[:limit]]
+            traces = sorted(self._traces.values(), key=lambda t: t.started_at, reverse=True)[:limit]
+            return [t.to_dict() for t in traces]
 
 _global_tracer: Optional[FlowTracer] = None
 def get_flow_tracer() -> FlowTracer:

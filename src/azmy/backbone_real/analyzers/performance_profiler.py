@@ -71,7 +71,13 @@ class _PerformanceVisitor(ast.NodeVisitor):
         if isinstance(node.test, ast.Compare):
             if isinstance(node.test.left, ast.Call):
                 if isinstance(node.test.left.func, ast.Name) and node.test.left.func.id == 'len':
-                    self._add_finding("LOW", "PERF103", "Calling len() in while condition may be redundant if the collection size doesn't change", node.test)
+                    self._add_finding(
+                        "LOW",
+                        "PERF103",
+                        "Calling len() in while condition may be redundant "
+                        "if the collection size doesn't change",
+                        node.test,
+                    )
         self.generic_visit(node)
         self._in_loop = prev_in_loop
 
@@ -80,7 +86,13 @@ class _PerformanceVisitor(ast.NodeVisitor):
         if self._in_loop and isinstance(node.op, ast.Add):
             # Heuristic: if target is a Name and we are in a loop, flag it as potential string concat
             if isinstance(node.target, ast.Name):
-                self._add_finding("MEDIUM", "PERF101", "Potential inefficient string concatenation in loop (consider using ''.join())", node)
+                self._add_finding(
+                    "MEDIUM",
+                    "PERF101",
+                    "Potential inefficient string concatenation in loop "
+                    "(consider using ''.join())",
+                    node,
+                )
         self.generic_visit(node)
 
     def visit_Compare(self, node: ast.Compare):
@@ -89,7 +101,12 @@ class _PerformanceVisitor(ast.NodeVisitor):
             if isinstance(node.left.func, ast.Name) and node.left.func.id == 'type':
                 for op in node.ops:
                     if isinstance(op, (ast.Eq, ast.NotEq)):
-                        self._add_finding("LOW", "PERF102", "Use isinstance() instead of type() == for type checking", node)
+                        self._add_finding(
+                        "LOW",
+                        "PERF102",
+                        "Use isinstance() instead of type() == for type checking",
+                        node,
+                    )
                         break
         self.generic_visit(node)
 
