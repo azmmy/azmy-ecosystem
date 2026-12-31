@@ -153,7 +153,6 @@ def cmd_run(args):
 
 def cmd_patterns(args):
     from .compilers import REGISTRY
-    from .compilers import REGISTRY
     print("📐 الأنماط المدعومة:")
     print("   1. router     — وكيل تصنيف + توجيه شرطي")
     print("   2. debate     — مناظرة 3 أدوار + حلقة + حكم")
@@ -952,7 +951,7 @@ def cmd_benchmark(args):
     for target in targets:
         try:
             compiler = get_compiler(target)
-        except Exception as e:
+        except Exception:
             print(f"{target:<15} {'(unavailable)':>20}")
             continue
 
@@ -964,7 +963,7 @@ def cmd_benchmark(args):
                 compiler.compile(contract, tmp)
                 t1 = _time.perf_counter()
                 times.append((t1 - t0) * 1000)
-            except Exception as e:
+            except Exception:
                 times.append(-1)
             finally:
                 shutil.rmtree(tmp, ignore_errors=True)

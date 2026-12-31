@@ -97,7 +97,7 @@ class ContractNetManager:
     async def submit_bid(self, contractor_id: str, task_id: str, cost: float, time_est: float, metadata: Dict[str, Any] = None) -> bool:
         """إرسال عرض من قبل المقاول"""
         # التحقق من أن المهمة لا تزال نشطة
-        deadline = self._task_deadlines.get(task_id)
+        self._task_deadlines.get(task_id)
         # ملاحظة: في التطبيق الفعلي، المقاول يرسل الرسالة عبر الـ Bus، والمدير يجمعها. 
         # هنا نحاكي إضافة العرض للسجل المحلي للمدير للتبسيط في الاختبار، أو يمكن للمدير الاستماع للـ Bus.
         # للتوافق مع معمارية الـ Bus، سنرسل الرسالة عبر الـ Bus والمدير يستمع لها.

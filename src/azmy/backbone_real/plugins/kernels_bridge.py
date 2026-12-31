@@ -197,7 +197,7 @@ class UnifiedGateway:
                 # AgentAPIGateway يستخدم GatewayRequest
                 from ..kernels.api_gateway import GatewayRequest
                 import uuid
-                request = GatewayRequest(
+                GatewayRequest(
                     request_id=str(uuid.uuid4()),
                     agent_id=addon_id,
                     kernel=kernel_id,

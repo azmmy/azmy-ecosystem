@@ -11,10 +11,6 @@ from pathlib import Path
 from flask import Flask, request, jsonify
 
 # ملاحظة: هذا يتطلب تثبيت flask (pip install flask)
-try:
-    from flask import Flask, request, jsonify
-except ImportError:
-    raise ImportError("Please install flask: pip install flask")
 
 from .ir.analyze import analyze
 from .crypto import verify_contract
@@ -47,7 +43,7 @@ def handle_intent():
         return jsonify({"error": f"Contract not found: {contract_path}"}), 404
     
     try:
-        contract = json.loads(contract_path.read_text(encoding="utf-8"))
+        json.loads(contract_path.read_text(encoding="utf-8"))
         # هنا يمكن استدعاء الوكيل الحقيقي (Gemini) عبر cmd_run
         # لكن للتبسيط، سنعيد نتيجة تجريبية بناءً على الكلمات المفتاحية
         # في الإصدار الكامل، سنستدعي client.models.generate_content

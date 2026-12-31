@@ -121,7 +121,6 @@ def sequential_fusion(ir: IRGraph) -> IRGraph:
         return ir
 
     # بناء map من id إلى node
-    nodes_map = {n.id: n for n in ir.nodes}
 
     # البحث عن حواف sequential
     edges = list(ir.edges)

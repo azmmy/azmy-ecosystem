@@ -2,7 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 from ..pipelines import TestPipeline
 
@@ -12,7 +12,7 @@ class HealingDecision:
     """قرار الوكيل بعد فحص الكود."""
     accepted: bool
     reason: str
-    test_report: Optional[TestPipeline.__annotations__['return']] = None
+    test_report: Optional[Any] = None
 
 
 class SelfHealingAgent:

@@ -42,7 +42,7 @@ def analyze_png_metadata(file_path: str) -> Dict[str, Any]:
             if f.read(8) != b'\x89PNG\r\n\x1a\n':
                 return {"format": "PNG", "error": "Invalid signature"}
             # 2. قراءة طول chunk (4 بايتات)
-            length = struct.unpack('>I', f.read(4))[0]
+            struct.unpack('>I', f.read(4))[0]
             # 3. قراءة نوع chunk (4 بايتات)
             chunk_type = f.read(4)
             if chunk_type == b'IHDR':

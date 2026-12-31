@@ -31,7 +31,6 @@ def _edge_set(contract: dict) -> set[tuple[str, str]]:
 def compare(project1: str, project2: str, projects_dir: Path | None = None) -> dict:
     """Compare two contracts. Returns dict of differences."""
     if projects_dir is None:
-        from .paths import get_projects_dir
         projects_dir = get_projects_dir()
     c1 = _load_contract(projects_dir / project1)
     c2 = _load_contract(projects_dir / project2)

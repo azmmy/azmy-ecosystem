@@ -23,7 +23,6 @@ def snapshot(project: str, projects_dir: Path | None = None,
              output_dir: Path | None = None) -> dict:
     """Create a checksum snapshot of a project."""
     if projects_dir is None:
-        from .paths import get_projects_dir
         projects_dir = get_projects_dir()
     if output_dir is None:
         output_dir = projects_dir / project / "snapshots"

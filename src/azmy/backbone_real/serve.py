@@ -234,7 +234,6 @@ class Handler(BaseHTTPRequestHandler):
                 query = parse_qs(urlparse(self.path).query)
                 text = query.get("text", [""])[0]
                 file_type = query.get("file_type", [""])[0]
-                file_name = query.get("file_name", [""])[0]
                 
                 # محاكاة لتدفق العملية (Pipeline)
                 # 1. وكيل الاستقبال (Intake Agent) — يحدد نوع الملف

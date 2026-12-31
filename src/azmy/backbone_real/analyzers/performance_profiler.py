@@ -67,6 +67,11 @@ class _PerformanceVisitor(ast.NodeVisitor):
     def visit_While(self, node: ast.While):
         prev_in_loop = self._in_loop
         self._in_loop = True
+        # Detect len() in while condition (potential redundant call)
+        if isinstance(node.test, ast.Compare):
+            if isinstance(node.test.left, ast.Call):
+                if isinstance(node.test.left.func, ast.Name) and node.test.left.func.id == 'len':
+                    self._add_finding("LOW", "PERF103", "Calling len() in while condition may be redundant if the collection size doesn't change", node.test)
         self.generic_visit(node)
         self._in_loop = prev_in_loop
 
@@ -88,13 +93,7 @@ class _PerformanceVisitor(ast.NodeVisitor):
                         break
         self.generic_visit(node)
 
-    def visit_While(self, node: ast.While):
-        # Detect len() in while condition (potential redundant call)
-        if isinstance(node.test, ast.Compare):
-            if isinstance(node.test.left, ast.Call):
-                if isinstance(node.test.left.func, ast.Name) and node.test.left.func.id == 'len':
-                    self._add_finding("LOW", "PERF103", "Calling len() in while condition may be redundant if the collection size doesn't change", node.test)
-        self.generic_visit(node)
+
 
 def profile_code(source: str, file_path: str = "<string>") -> PerformanceReport:
     """Profiles Python source code for performance anti-patterns."""

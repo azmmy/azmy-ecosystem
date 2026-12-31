@@ -38,7 +38,7 @@ class Mic:
             if os.path.exists(tmp):
                 os.unlink(tmp)
             try:
-                proc = subprocess.run(
+                subprocess.run(
                     ["termux-microphone-record", "-f", tmp, "-l", str(int(self.duration))],
                     check=True, capture_output=True, timeout=15
                 )
