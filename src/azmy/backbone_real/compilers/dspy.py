@@ -12,7 +12,12 @@ Zero external dependencies. Strictly lazy-loaded. Static code generation only.
 from typing import Dict, Any, List
 
 
-def generate_signature_code(signature_name: str, input_fields: List[str], output_fields: List[str], docstring: str) -> str:
+def generate_signature_code(
+    signature_name: str,
+    input_fields: List[str],
+    output_fields: List[str],
+    docstring: str,
+) -> str:
     """Generates a DSPy Signature class."""
     lines = [
         "import dspy",
@@ -82,7 +87,14 @@ def compile_to_dspy(contract: Dict[str, Any]) -> str:
         input_fields = tools if tools else ["query: str"]
         output_fields = ["response: str", "reasoning: str"]
 
-        output_lines.append(generate_signature_code(sig_name, input_fields, output_fields, f"Signature for {name} agent: {desc}"))
+        output_lines.append(
+            generate_signature_code(
+                sig_name,
+                input_fields,
+                output_fields,
+                f"Signature for {name} agent: {desc}",
+            )
+        )
         output_lines.append("")
         output_lines.append("# " + "="*58)
         output_lines.append("")

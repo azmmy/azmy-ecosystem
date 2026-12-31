@@ -31,7 +31,16 @@ class ComputeGraph:
     edges: tuple[ComputeEdge, ...] = ()
     metadata: tuple[tuple[str, Any], ...] = ()
     def to_dict(self) -> dict:
-        return {"name": self.name, "nodes": [n.to_dict() for n in self.nodes], "edges": [e.to_dict() for e in self.edges], "metadata": dict(self.metadata)}
+        return {
+            "name": self.name,
+            "nodes": [n.to_dict() for n in self.nodes],
+            "edges": [e.to_dict() for e in self.edges],
+            "metadata": dict(self.metadata),
+        }
     def total_flops(self) -> int: return 0
     def total_memory_bytes(self) -> int:
-        return sum(n.output_type.size_bytes() for n in self.nodes if n.output_type and isinstance(n.output_type, TensorType))
+        return sum(
+            n.output_type.size_bytes()
+            for n in self.nodes
+            if n.output_type and isinstance(n.output_type, TensorType)
+        )

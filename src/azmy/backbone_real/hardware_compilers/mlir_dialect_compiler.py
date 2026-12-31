@@ -57,11 +57,22 @@ class MLIR_Dialect_Compiler:
 
         for op in self._operations:
             if op.dialect == "linalg":
-                lines.append(f"    {op.results[0]} = linalg.{op.name} ins({', '.join(op.operands)} : tensor<128x128xf32>, tensor<128x128xf32>) outs({op.results[0]} : tensor<128x128xf32>)")
+                ops_str = ', '.join(op.operands)
+                lines.append(
+                    f"    {op.results[0]} = linalg.{op.name} "
+                    f"ins({ops_str} : tensor<128x128xf32>, tensor<128x128xf32>) "
+                    f"outs({op.results[0]} : tensor<128x128xf32>)"
+                )
             elif op.dialect == "arith":
                 lines.append(f"    {op.results[0]} = arith.constant {op.attributes['value']} : {op.attributes['type']}")
             elif op.dialect == "gpu":
-                lines.append(f"    gpu.launch_func @{op.operands[0]} blocks({op.attributes['grid'][0]}, {op.attributes['grid'][1]}, {op.attributes['grid'][2]}) threads({op.attributes['block'][0]}, {op.attributes['block'][1]}, {op.attributes['block'][2]})")
+                grid = op.attributes["grid"]
+                block = op.attributes["block"]
+                lines.append(
+                    f"    gpu.launch_func @{op.operands[0]} "
+                    f"blocks({grid[0]}, {grid[1]}, {grid[2]}) "
+                    f"threads({block[0]}, {block[1]}, {block[2]})"
+                )
 
         lines.append("  }")
         lines.append("}")
