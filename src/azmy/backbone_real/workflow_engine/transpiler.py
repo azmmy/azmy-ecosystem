@@ -39,14 +39,22 @@ class CodeTranspiler:
         py_code = re.sub(r'data\.(\w+)', r'data["\1"]', py_code)
 
         # 4. تحويل typeof x === 'number' إلى isinstance
-        py_code = re.sub(r"typeof\s+(\w+(?:\[\"[^\"]+\"\])?)\s*===\s*'number'", r"isinstance(\1, (int, float))", py_code)
+        py_code = re.sub(
+            r"typeof\s+(\w+(?:\[\"[^\"]+\"\])?)\s*===\s*'number'",
+            r"isinstance(\1, (int, float))",
+            py_code,
+        )
 
         # 5. تحويل Math.round(x * 10) / 10 إلى round(x, 1)
         # يتعامل مع data["field"] و var العادي
         py_code = re.sub(r"Math\.round\s*\(\s*([^)]+)\s*\*\s*(\d+)\s*\)\s*/\s*\2", r"round(\1, 1)", py_code)
 
         # 6. تحويل new Date(x).toISOString()
-        py_code = re.sub(r"new\s+Date\s*\(\s*([^)]+)\s*\)\.toISOString\(\)", r"datetime.fromisoformat(\1.replace('Z', '+00:00')).isoformat()", py_code)
+        py_code = re.sub(
+            r"new\s+Date\s*\(\s*([^)]+)\s*\)\.toISOString\(\)",
+            r"datetime.fromisoformat(\1.replace('Z', '+00:00')).isoformat()",
+            py_code,
+        )
 
         # 7. تحويل throw new Error
         py_code = re.sub(r"throw\s+new\s+Error\s*\(\s*'([^']+)'\s*\)", r"raise ValueError('\1')", py_code)

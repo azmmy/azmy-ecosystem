@@ -103,7 +103,9 @@ class WorkflowParser:
             )
             nodes.append(node)
             if i > 0:
-                connections.append(WorkflowConnection(str(modules[i-1].get("id", "")), str(mod.get("id", "")), "sequential"))
+                connections.append(
+                    WorkflowConnection(str(modules[i-1].get("id", "")), str(mod.get("id", "")), "sequential")
+                )
 
         return ParsedWorkflow(
             id=str(data.get("id", data.get("scenario", {}).get("id", "make-unknown"))).strip(),
@@ -129,7 +131,9 @@ class WorkflowParser:
             )
             nodes.append(node)
             if i > 0:
-                connections.append(WorkflowConnection(str(steps[i-1].get("id", "")), str(step.get("id", "")), "sequential"))
+                connections.append(
+                    WorkflowConnection(str(steps[i-1].get("id", "")), str(step.get("id", "")), "sequential")
+                )
 
         return ParsedWorkflow(
             id=str(data.get("id", "zapier-unknown")).strip(),

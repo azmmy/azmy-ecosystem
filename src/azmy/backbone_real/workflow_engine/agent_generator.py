@@ -31,7 +31,8 @@ class WorkflowAgentGenerator:
         media_execute = ""
 
         if has_media_processing:
-            media_imports = """from backbone_agents.multimodal import IngestionGateway, SandboxRunner, LazyMediaLoader, get_native_metadata
+            media_imports = """from backbone_agents.multimodal import (
+                IngestionGateway, SandboxRunner, LazyMediaLoader, get_native_metadata
 """
             media_init = """        self.media_gateway = IngestionGateway()
         self.media_sandbox = SandboxRunner(max_memory_mb=100, max_time_seconds=10)
@@ -50,7 +51,10 @@ class WorkflowAgentGenerator:
                 meta_result = self.media_sandbox.execute(get_native_metadata, file_path, analysis.media_type.value)
                 if meta_result.success:
                     self.logger.info(f"تم تحليل الوسائط بنجاح: {meta_result.result}")
-                    self.monitor.record_execution("success", payload_sample={"file_type": analysis.media_type.value, "size": analysis.size_bytes})
+                    self.monitor.record_execution(
+                        "success",
+                        payload_sample={"file_type": analysis.media_type.value, "size": analysis.size_bytes},
+                    )
                 else:
                     self.logger.error(f"فشل تحليل الوسائط: {meta_result.error}")
                     self.monitor.record_execution("error")

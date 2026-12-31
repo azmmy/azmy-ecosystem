@@ -12,7 +12,11 @@ class CodeRefiner:
         if re.search(is_valid_pattern, refined, flags=re.DOTALL):
             def replacer(match):
                 indent, v, mn, mx = match.groups()
-                return f"{indent}def _is_valid({v}, {mn}, {mx}):\n{indent}    return isinstance({v}, (int, float)) and {v} >= {mn} and {v} <= {mx}"
+                return (
+                    f"{indent}def _is_valid({v}, {mn}, {mx}):\n"
+                    f"{indent}    return isinstance({v}, (int, float)) "
+                    f"and {v} >= {mn} and {v} <= {mx}"
+                )
             refined = re.sub(is_valid_pattern, replacer, refined, flags=re.DOTALL)
 
         # استبدال جميع استدعاءات isValid بـ _is_valid
@@ -29,7 +33,11 @@ class CodeRefiner:
         refined = re.sub(r'^\s*\}\s*$', '', refined, flags=re.MULTILINE)
 
         # 4. تحسين الكائنات (Dictionaries)
-        reserved = {'def', 'class', 'return', 'if', 'else', 'for', 'while', 'import', 'from', 'as', 'not', 'and', 'or', 'is', 'in', 'lambda', 'True', 'False', 'None'}
+        reserved = {
+            'def', 'class', 'return', 'if', 'else', 'for', 'while',
+            'import', 'from', 'as', 'not', 'and', 'or', 'is', 'in',
+            'lambda', 'True', 'False', 'None',
+        }
         def replace_key(match):
             key = match.group(1)
             if key in reserved:

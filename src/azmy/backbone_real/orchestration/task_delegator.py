@@ -39,8 +39,18 @@ class TaskDelegator:
     def generate_task_id(self, description: str) -> str:
         return hashlib.sha256(f"task:{description}:{datetime.now().isoformat()}".encode()).hexdigest()[:16]
 
-    def create_task(self, description: str, required_capabilities: List[str], metadata: Optional[Dict[str, Any]] = None) -> Task:
-        task = Task(task_id=self.generate_task_id(description), description=description, required_capabilities=required_capabilities, metadata=metadata or {})
+    def create_task(
+        self,
+        description: str,
+        required_capabilities: List[str],
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> Task:
+        task = Task(
+            task_id=self.generate_task_id(description),
+            description=description,
+            required_capabilities=required_capabilities,
+            metadata=metadata or {},
+        )
         self._tasks[task.task_id] = task
         return task
 
