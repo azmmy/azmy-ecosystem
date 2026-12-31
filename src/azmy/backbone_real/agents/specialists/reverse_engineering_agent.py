@@ -138,7 +138,10 @@ class SignalDecodeRevEngGatePattern:
                 RevEngCheck(
                     code="HIGH_ENTROPY_PACKED_OR_ENCRYPTED",
                     severity="warning",
-                    message=f"High Shannon entropy ({entropy:.4f} bits/B) suggests compression, encryption, or random noise.",
+                    message=(
+                    f"High Shannon entropy ({entropy:.4f} bits/B) "
+                    "suggests compression, encryption, or random noise."
+                ),
                 )
             )
         elif entropy == 0.0 and byte_len >= 4:

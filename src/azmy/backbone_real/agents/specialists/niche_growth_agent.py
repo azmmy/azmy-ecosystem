@@ -87,7 +87,10 @@ class ScopeGrowthInfographicGatePattern:
                     code="DUAL_CONTRACTION",
                     severity="blocking",
                     message=(
-                        f"Both usage ({brief.usage_growth_pct:+.2f}%) and demand ({brief.demand_growth_pct:+.2f}%) are declining."
+                        (
+                f"Both usage ({brief.usage_growth_pct:+.2f}%) and "
+                f"demand ({brief.demand_growth_pct:+.2f}%) are declining."
+            )
                     ),
                 )
             )

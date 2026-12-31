@@ -15,7 +15,13 @@ class SpecialistSelectorAgent(BaseAgent):
         # قاموس الوكلاء الفعليين: agent_name -> callable
         self._agents: Dict[str, Union[Callable, SpecialistRef]] = {}
 
-    def register_specialist(self, input_type: str, task: str, agent_name: str, agent_callable: Union[Callable, SpecialistRef]) -> None:
+    def register_specialist(
+        self,
+        input_type: str,
+        task: str,
+        agent_name: str,
+        agent_callable: Union[Callable, SpecialistRef],
+    ) -> None:
         """
         تسجيل وكيل مختص لنوع مهمة معين.
 

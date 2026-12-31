@@ -59,7 +59,11 @@ class SyllabusLessonMasteryGatePattern(BaseGatePattern):
             ))
 
         prereq_str = ", ".join(brief.prerequisites) if brief.prerequisites else "none"
-        summary = f"[{mode.upper()}] Subject: {subj} | Topic: {topic} | Grade: {brief.grade_level} | Duration: {brief.duration_minutes}m | Prerequisites: {prereq_str}"
+        summary = (
+            f"[{mode.upper()}] Subject: {subj} | Topic: {topic} | "
+            f"Grade: {brief.grade_level} | Duration: {brief.duration_minutes}m | "
+            f"Prerequisites: {prereq_str}"
+        )
 
         return summary, checks
 

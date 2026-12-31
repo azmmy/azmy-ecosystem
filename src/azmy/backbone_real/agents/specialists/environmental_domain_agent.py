@@ -62,7 +62,10 @@ class AssessMitigateEcoGatePattern(BaseGatePattern):
                 message=f"Affected area ({brief.affected_area_sqkm} sqkm) is extensive.",
             ))
 
-        summary = f"[{mode.upper()}] Site: {site} | Type: {brief.assessment_type} | Pollution: {brief.pollution_level} | Area: {brief.affected_area_sqkm} sqkm"
+        summary = (
+            f"[{mode.upper()}] Site: {site} | Type: {brief.assessment_type} | "
+            f"Pollution: {brief.pollution_level} | Area: {brief.affected_area_sqkm} sqkm"
+        )
 
         return summary, checks
 

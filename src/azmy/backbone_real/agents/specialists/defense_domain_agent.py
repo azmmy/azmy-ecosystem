@@ -61,7 +61,12 @@ class MissionRiskCommandGatePattern(BaseGatePattern):
 
         clean_hazards = [h.strip() for h in brief.hazards if h and h.strip()]
         haz_str = ", ".join(clean_hazards) if clean_hazards else "none"
-        summary = f"[{mode.upper()}] Operation: {op} | Objective: {obj} | ROE_Verified: {brief.rules_of_engagement_verified} | Supply: {brief.supply_days_cover:g}d/{brief.min_supply_days:g}d | Hazards: {haz_str}"
+        summary = (
+            f"[{mode.upper()}] Operation: {op} | Objective: {obj} | "
+            f"ROE_Verified: {brief.rules_of_engagement_verified} | "
+            f"Supply: {brief.supply_days_cover:g}d/{brief.min_supply_days:g}d | "
+            f"Hazards: {haz_str}"
+        )
 
         return summary, checks
 
