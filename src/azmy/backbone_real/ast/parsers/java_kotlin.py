@@ -52,11 +52,21 @@ def parse_java_kotlin_code(source: str) -> List[CodeEntity]:
     # Patterns for Java/Kotlin declarations (applied to stripped lines)
     patterns = [
         # Class: public class Name or class Name
-        (r'^(?:public\s+|private\s+|protected\s+|internal\s+)?(?:abstract\s+|data\s+|sealed\s+)?class\s+([a-zA-Z0-9_]+)', 'class'),
+        (
+        r'^(?:public\s+|private\s+|protected\s+|internal\s+)?'
+        r'(?:abstract\s+|data\s+|sealed\s+)?class\s+([a-zA-Z0-9_]+)',
+        'class',
+    ),
         # Interface: public interface Name or interface Name
         (r'^(?:public\s+|private\s+|protected\s+|internal\s+)?interface\s+([a-zA-Z0-9_]+)', 'interface'),
         # Method/Function: public void name(params) or fun name(params)
-        (r'^(?:public\s+|private\s+|protected\s+|internal\s+|override\s+|suspend\s+)?(?:static\s+)?(?:[a-zA-Z0-9_<>\[\],\s]+\s+)?([a-zA-Z0-9_]+)\s*\(([^)]*)\)', 'method_or_func')
+        (
+            r'^(?:public\s+|private\s+|protected\s+|internal\s+|'
+            r'override\s+|suspend\s+)?(?:static\s+)?'
+            r'(?:[a-zA-Z0-9_<>{}\[\],\s]+\s+)?'
+            r'([a-zA-Z0-9_]+)\s*\(([^)]*)\)',
+            'method_or_func',
+        )
     ]
 
     for line_num, line in enumerate(lines, 1):
@@ -75,11 +85,18 @@ def parse_java_kotlin_code(source: str) -> List[CodeEntity]:
                     name = match.group(1)
                     params_str = match.group(2)
                     # Simple parameter extraction
-                    params = [p.strip().split(':')[0].split(' ')[-1].strip() for p in params_str.split(',') if p.strip()]
+                    params = [
+                        p.strip().split(':')[0].split(' ')[-1].strip()
+                        for p in params_str.split(',')
+                        if p.strip()
+                    ]
 
                     # Distinguish between method (inside class) and top-level function (Kotlin)
                     # Heuristic: if it has a return type before the name in Java, or 'fun' in Kotlin
-                    if 'fun ' in stripped or (' ' in stripped.split(name)[0] and not stripped.startswith(('public', 'private', 'protected', 'override', 'suspend'))):
+                    prefixes = ('public', 'private', 'protected', 'override', 'suspend')
+                    if 'fun ' in stripped or (
+                        ' ' in stripped.split(name)[0] and not stripped.startswith(prefixes)
+                    ):
                         actual_type = 'function'
                     else:
                         actual_type = 'method'

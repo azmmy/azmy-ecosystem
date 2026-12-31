@@ -21,7 +21,7 @@ class VisualPromptSpec:
 
 @dataclass(frozen=True)
 class CapabilityExecutionRequest:
-    capability_name: str  # "image_prompt" | "prototype_to_image" | "domain_prototype" | "template_save" | "web_discovery"
+    capability_name: str  # image_prompt | prototype_to_image | domain_prototype | template_save | web_discovery
     domain_name: str
     output_dir: str | None = None
     title: str = ""
@@ -46,7 +46,8 @@ class CapabilityExecutionResult:
 
 
 class BackboneFullCapabilitiesStudio:
-    """Unifies and extends Backbone capabilities: visual prompt generation, prototype-to-image export, domain workflows, and template choices."""
+    """Unifies and extends Backbone capabilities: visual prompt generation,
+    prototype-to-image export, domain workflows, and template choices."""
 
     SUPPORTED_CAPABILITIES: tuple[str, ...] = (
         "image_prompt",
@@ -161,8 +162,15 @@ class BackboneFullCapabilitiesStudio:
             svg_doc = (
                 f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
                 f'<rect width="100%" height="100%" rx="16" fill="#0b1120"/>'
-                f'<rect x="24" y="24" width="{w - 48}" height="{h - 48}" rx="12" fill="#111827" stroke="#22d3ee" stroke-width="2"/>'
-                f'<text x="48" y="62" font-size="24" font-weight="bold" fill="#22d3ee">{self._escape_xml(title[:75])} [{self._escape_xml(domain_name)}]</text>'
+                (
+                f'<rect x="24" y="24" width="{w - 48}" height="{h - 48}" '
+                'rx="12" fill="#111827" stroke="#22d3ee" stroke-width="2"/>'
+            )
+                (
+                f'<text x="48" y="62" font-size="24" font-weight="bold" '
+                f'fill="#22d3ee">{self._escape_xml(title[:75])} '
+                f'[{self._escape_xml(domain_name)}]</text>'
+            )
                 + "".join(tspans)
                 + "</svg>"
             )
