@@ -39,7 +39,11 @@ class InputValidator:
     ]
 
     SQLI_PATTERNS = [
-        re.compile(r"(\b(union|select|insert|update|delete|drop|alter|create)\b.*\b(from|into|table|database)\b)", re.IGNORECASE),
+        re.compile(
+        r"(\b(union|select|insert|update|delete|drop|alter|create)\b.*"
+        r"\b(from|into|table|database)\b)",
+        re.IGNORECASE,
+    ),
         re.compile(r"(--|#|/\*).*$", re.MULTILINE),
         re.compile(r"(\b(or|and)\b\s+\d+\s*=\s*\d+)", re.IGNORECASE),
         re.compile(r"'\s*(or|and)\s+'", re.IGNORECASE),

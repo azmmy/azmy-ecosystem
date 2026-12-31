@@ -28,6 +28,13 @@ class AgentBehaviorMonitor:
             decision = "alert"
         else:
             decision = "normal"
-        record = {"timestamp": datetime.now(timezone.utc).isoformat(), "agent_id": agent_id, "action": action, "metrics": m, "reasons": reasons, "decision": decision}
+        record = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "agent_id": agent_id,
+            "action": action,
+            "metrics": m,
+            "reasons": reasons,
+            "decision": decision,
+        }
         self.history.setdefault(agent_id, []).append(record)
         return record

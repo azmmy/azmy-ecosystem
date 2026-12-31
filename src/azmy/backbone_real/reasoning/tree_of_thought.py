@@ -93,7 +93,13 @@ class TreeOfThoughtEngine:
     def generate_node_id(self, tree_id: str, content: str) -> str:
         return hashlib.md5(f"{tree_id}:{content}".encode()).hexdigest()[:12]
 
-    def create_tree(self, problem: str, root_content: str, root_reasoning: str, metadata: Optional[Dict[str, Any]] = None) -> TreeOfThought:
+    def create_tree(
+        self,
+        problem: str,
+        root_content: str,
+        root_reasoning: str,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> TreeOfThought:
         tree_id = self.generate_tree_id(problem)
         # تصحيح: توليد معرف الجذر أولاً لتمريره إلى TreeOfThought
         root_node_id = self.generate_node_id(tree_id, root_content)

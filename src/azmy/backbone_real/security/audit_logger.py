@@ -66,7 +66,11 @@ class AuditLogger:
 
     def _compute_checksum(self, entry: AuditEntry) -> str:
         """حساب checksum للحدث"""
-        payload = f"{entry.event_id}|{entry.event_type}|{entry.actor_id}|{entry.action}|{entry.resource}|{entry.outcome}|{entry.timestamp.isoformat()}"
+        payload = (
+            f"{entry.event_id}|{entry.event_type}|{entry.actor_id}|"
+            f"{entry.action}|{entry.resource}|{entry.outcome}|"
+            f"{entry.timestamp.isoformat()}"
+        )
         return hashlib.sha256(payload.encode()).hexdigest()[:16]
 
     def log(

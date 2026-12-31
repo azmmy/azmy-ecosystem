@@ -94,7 +94,11 @@ class KernelTaskDispatcher:
         if not parallel:
             return [self.dispatch(task) for task in tasks]
 
-        ExecutorClass = concurrent.futures.ProcessPoolExecutor if use_processes else concurrent.futures.ThreadPoolExecutor
+        ExecutorClass = (
+            concurrent.futures.ProcessPoolExecutor
+            if use_processes
+            else concurrent.futures.ThreadPoolExecutor
+        )
         results = []
         with ExecutorClass(max_workers=5) as executor:
             futures = {executor.submit(self.dispatch, task): task for task in tasks}

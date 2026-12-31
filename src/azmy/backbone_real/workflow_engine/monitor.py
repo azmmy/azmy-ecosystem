@@ -41,7 +41,11 @@ class WorkflowAgentMonitor:
 
     def get_secure_report(self) -> str:
         """يولد تقريراً آمناً خالياً من أي بيانات حساسة"""
-        success_rate = (self.metrics.successful_executions / self.metrics.total_executions * 100) if self.metrics.total_executions > 0 else 0.0
+        success_rate = (
+            self.metrics.successful_executions / self.metrics.total_executions * 100
+            if self.metrics.total_executions > 0
+            else 0.0
+        )
 
         report = [
             f"📊 تقرير المراقبة الآمن للوكيل: {self.agent_name}",

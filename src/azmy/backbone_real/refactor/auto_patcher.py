@@ -89,7 +89,10 @@ class AutoPatcher:
                         severity="MEDIUM",
                         line_number=i,
                         original_code=stripped,
-                        suggested_code=f"# Consider collecting items in a list and using ''.join() instead of {var_name} += ...",
+                        suggested_code=(
+                            f"# Consider collecting items in a list and "
+                            f"using ''.join() instead of {var_name} += ..."
+                        ),
                         description="Potential inefficient string concatenation in loop"
                     ))
                 # Simple heuristic to exit loop block

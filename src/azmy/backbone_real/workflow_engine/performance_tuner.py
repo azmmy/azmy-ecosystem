@@ -64,7 +64,10 @@ class PerformanceTuner:
                 self.task_queue.get_nowait()
 """
         tuned_code = re.sub(
-            r'async def execute\(self, payload: Dict\[str, Any\]\) -> Dict\[str, Any\]:.*?return \{"status": "error", "message": str\(e\)\}',
+            (
+                r'async def execute\(self, payload: Dict\[str, Any\]\) -> Dict\[str, Any\]:.*?'
+                r'return \{"status": "error", "message": str\(e\)\}'
+            ),
             execute_replacement,
             tuned_code,
             flags=re.DOTALL

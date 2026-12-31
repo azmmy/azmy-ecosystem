@@ -116,7 +116,11 @@ def run_distributed_tests(
         for kid, marker in KERNEL_MARKERS.items():
             report.results[kid] = _run_kernel_tests_worker(kid, marker, extra_args)
     else:
-        ExecutorClass = concurrent.futures.ProcessPoolExecutor if use_processes else concurrent.futures.ThreadPoolExecutor
+        ExecutorClass = (
+            concurrent.futures.ProcessPoolExecutor
+            if use_processes
+            else concurrent.futures.ThreadPoolExecutor
+        )
         with ExecutorClass(max_workers=5) as executor:
             futures = {
                 executor.submit(_run_kernel_tests_worker, kid, marker, extra_args): kid

@@ -25,7 +25,12 @@ class ScalingHub:
         self.backup = AgentBackupSystem(backup_dir=backup_dir)
         self.generator = AgentGenerator(root=root)
 
-    def provision_and_deploy(self, name: str, capabilities: List[str] | None = None, replicas: int = 1) -> Dict[str, Any]:
+    def provision_and_deploy(
+        self,
+        name: str,
+        capabilities: List[str] | None = None,
+        replicas: int = 1,
+    ) -> Dict[str, Any]:
         generated = self.generator.generate(name, capabilities or [])
         slug = Path(generated["agent"]).stem
         dep = self.k8s.reconcile(AgentDeploymentSpec(name=slug, replicas=replicas))

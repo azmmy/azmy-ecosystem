@@ -36,7 +36,8 @@ def cosine_similarity(text1: str, text2: str) -> float:
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
     headers = {"Content-Type": "application/json; charset=utf-8", "x-goog-api-key": api_key}
 
-    prompt = f"""Compare the meaning of these two texts and give a similarity score from 0.0 to 1.0 (0.0 = completely different, 1.0 = identical meaning).
+    prompt = f"""Compare the meaning of these two texts and give a similarity score from 0.0 to 1.0 \
+(0.0 = completely different, 1.0 = identical meaning).
 Text 1: "{text1}"
 Text 2: "{text2}"
 Return ONLY the number (e.g., 0.85)."""

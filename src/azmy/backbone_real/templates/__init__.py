@@ -11,7 +11,19 @@ from pathlib import Path
 
 __all__ = ["TEMPLATES", "get_template"]
 
-TEMPLATES = ("router", "debate", "sequential", "vision_pipeline", "vision_accelerated", "surveillance", "ecommerce_router", "telecom_router", "debate_project", "photo_effect_sequential", "photo_effect_debate")
+TEMPLATES = (
+    "router",
+    "debate",
+    "sequential",
+    "vision_pipeline",
+    "vision_accelerated",
+    "surveillance",
+    "ecommerce_router",
+    "telecom_router",
+    "debate_project",
+    "photo_effect_sequential",
+    "photo_effect_debate",
+)
 
 _TEMPLATE_DIR = Path(__file__).parent
 
