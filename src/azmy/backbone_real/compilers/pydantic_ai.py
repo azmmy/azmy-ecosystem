@@ -77,7 +77,10 @@ def emit_sequential(code, agents):
         identity = escape_py_string(agent["identity"])
         in_scope = "، ".join(agent.get("in_scope", []))
         out_scope = "، ".join(agent.get("out_of_scope", []))
-        sp = "أنت " + identity + ". مهامك: " + in_scope + ". خارج نطاقك: " + out_scope + ". اكتب بالعربية الفصحى (٣-٦ جمل)."
+        sp = (
+            "أنت " + identity + ". مهامك: " + in_scope
+            + ". خارج نطاقك: " + out_scope + ". اكتب بالعربية الفصحى (٣-٦ جمل)."
+        )
         tools = agent.get("tools") or []
         emit_agent(code, role, sp, tools=tools)
 
@@ -177,7 +180,10 @@ def emit_debate(code, agents):
     emit_agent(code, "opportunity_debater", sp_opp, tools=opp.get("tools") or [], deps_type=_dt, retries=_retries)
 
     # judge_final
-    sp_final = "أنت " + jid + ". بناءً على المناظرة، أصدر حكماً نهائياً بصيغة JSON: {\"verdict\": \"approve|reject|tie\", \"rationale\": \"...\"}"
+    sp_final = (
+        "أنت " + jid + ". بناءً على المناظرة، أصدر حكماً نهائياً بصيغة JSON: "
+        '{"verdict": "approve|reject|tie", "rationale": "..."}'
+    )
     # Optional structured output for judge_final
     if os.getenv("BACKBONE_STRUCTURED", "0") == "1":
         code.append("from pydantic import BaseModel\n\n")

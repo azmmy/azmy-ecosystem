@@ -597,7 +597,12 @@ def lint_project(contracts_path):
         ("Contract Signed",  _lazy_check("crypto_checks", "check_contract_signed", project)),
         ("Signature Valid", _lazy_check("crypto_checks", "check_signature_valid", project)),
         ("Edge Compatible",  _lazy_check("edge_checks", "check_edge_compatible", project)),
-        ("No Network Imports", _lazy_check("edge_checks", "check_no_network_imports", project, Path(contracts_path).parent)),
+        (
+            "No Network Imports",
+            _lazy_check(
+                "edge_checks", "check_no_network_imports", project, Path(contracts_path).parent
+            ),
+        ),
         ("Acceleration Backend", _lazy_check("acceleration_checks", "check_acceleration_backend", project)),
         ("Zero Copy",           _lazy_check("acceleration_checks", "check_zero_copy", project)),
         ("Model Path",         _lazy_check("vision_checks", "check_model_path", project, Path(contracts_path).parent)),
@@ -628,14 +633,33 @@ def lint_all(project_dir):
         try:
             registry = load_json(registry_path)
         except Exception as e:
-            result["subtasks"] = [("__error__", {"passed": False, "checks": [], "summary": f"tasks_registry.json غير صالح: {e}"})]
+            result["subtasks"] = [
+                (
+                    "__error__",
+                    {
+                        "passed": False,
+                        "checks": [],
+                        "summary": f"tasks_registry.json غير صالح: {e}",
+                    },
+                )
+            ]
             return result
 
         subtasks = []
         for task_id, task_info in registry.get("tasks", {}).items():
             task_file = os.path.join(project_dir, task_info.get("task_file", ""))
             if not os.path.exists(task_file):
-                subtasks.append((task_id, {"passed": False, "checks": [], "summary": f"ملف مفقود: {task_info.get("task_file", "?")}"}))
+                missing_file = task_info.get("task_file", "?")
+                subtasks.append(
+                    (
+                        task_id,
+                        {
+                            "passed": False,
+                            "checks": [],
+                            "summary": f"ملف مفقود: {missing_file}",
+                        },
+                    )
+                )
                 continue
             sub_result = lint_project(task_file)
             subtasks.append((task_id, sub_result))
