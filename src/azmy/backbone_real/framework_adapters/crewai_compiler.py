@@ -4,7 +4,6 @@ CrewAI Compiler - محول CrewAI
 Zero external dependencies.
 """
 import textwrap
-from typing import Dict
 
 class CrewAICompiler:
     def generate_agent_code(self, name: str, role: str, goal: str, backstory: str, tools: list) -> str:

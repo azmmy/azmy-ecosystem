@@ -4,7 +4,6 @@ Specification Parser - محلل المواصفات
 Zero external dependencies. Uses built-in 're'.
 """
 import re
-from typing import Dict
 from .workflow_ir import WorkflowIR, WorkflowNode
 
 

@@ -5,7 +5,7 @@ from .compute_ir import ComputeGraph
 try:
     from backbone_agents.cache import compute_hash, get_cached, set_cached, clear_cache, delete_cached
 except ModuleNotFoundError:
-    from azmy.backbone_real.cache import compute_hash, get_cached, set_cached, clear_cache, delete_cached
+    from azmy.backbone_real.cache import compute_hash, get_cached, set_cached, delete_cached
 
 class CUDACodeGenerator:
     def __init__(self, graph: ComputeGraph, use_cache: bool = True, auto_tune: bool = False, auto_clear: bool = False, context_id: str = "default"):

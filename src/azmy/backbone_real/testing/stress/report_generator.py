@@ -1,7 +1,6 @@
 """مولد التقرير النهائي (Report Generator)"""
 import json
 import logging
-from typing import Dict
 from datetime import datetime
 from .load_generator import StressTestResult
 from .metrics_collector import SecureMetricsCollector

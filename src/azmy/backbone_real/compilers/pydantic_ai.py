@@ -5,7 +5,7 @@ import os
 import sys
 
 
-from .base import DEFAULT_DEBATE_MAX_ROUNDS, DEFAULT_LLM_MODEL
+from .base import DEFAULT_LLM_MODEL
 DEFAULT_MODEL = os.getenv("BACKBONE_LLM_MODEL", DEFAULT_LLM_MODEL)
 
 

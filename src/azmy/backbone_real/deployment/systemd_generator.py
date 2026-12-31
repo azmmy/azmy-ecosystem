@@ -1,6 +1,5 @@
 """مولد ملفات systemd الآمن (Secure Systemd Service Generator)"""
 import logging
-from typing import Dict
 from dataclasses import dataclass
 
 @dataclass

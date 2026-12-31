@@ -4,7 +4,7 @@ Input Validator - مدقق مدخلات صارم
 Zero external dependencies. Uses only built-in 're' module.
 """
 import re
-from typing import Tuple, List, Dict, Any
+from typing import List, Dict, Any
 from dataclasses import dataclass, field
 from datetime import datetime
 

@@ -4,7 +4,6 @@ Agent Code Generator - مولد كود الوكلاء
 Zero external dependencies.
 """
 import textwrap
-from typing import Dict
 from .agent_spec_parser import AgentSpec
 
 

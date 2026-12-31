@@ -18,7 +18,7 @@ from .capabilities import (
     KernelPermissionPolicy,
 )
 from .isolation import AddonExecutionContext
-from .registry import AddonManifest, AddonRegistry
+from .registry import AddonRegistry
 
 
 # ═══════════════════════════════════════════════════════════════

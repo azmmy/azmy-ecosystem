@@ -4,7 +4,7 @@ Reverse Engine - محرك التحليل العكسي
 Zero external dependencies.
 """
 import ast
-from typing import List, Dict, Any
+from typing import Dict, Any
 
 class ReverseEngine:
     def __init__(self, source_code: str):

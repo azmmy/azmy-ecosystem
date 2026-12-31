@@ -7,14 +7,13 @@ import json
 import os
 
 # v4.0: linter is now a sibling module in the package
-from ..linter import lint_project
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = CURRENT_DIR
 
 # --- إعدادات المشروع ---
 
-from .base import DEFAULT_DEBATE_MAX_ROUNDS, DEFAULT_LLM_MODEL
+from .base import DEFAULT_LLM_MODEL
 DEFAULT_MODEL = os.getenv("BACKBONE_LLM_MODEL", DEFAULT_LLM_MODEL)
 
 
