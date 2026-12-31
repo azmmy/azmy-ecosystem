@@ -30,6 +30,7 @@ class SwarmContract(Protocol):
         self, agent_id: str, agent_secret: bytes | None = None
     ) -> bool: ...
     def unregister_agent(self, agent_id: str) -> bool: ...
+
     def announce_task(
         self,
         task_id: str,
