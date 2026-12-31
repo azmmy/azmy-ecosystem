@@ -64,7 +64,11 @@ class LoadReadinessLoadGatePattern(BaseGatePattern):
                 message=f"Athlete has injury history: {', '.join(brief.injury_history)}.",
             ))
 
-        summary = f"[{mode.upper()}] Athlete: {athlete} | Sport: {brief.sport} | Load: {brief.current_load}/{brief.max_capacity} | Injuries: {len(brief.injury_history)}"
+        summary = (
+            f"[{mode.upper()}] Athlete: {athlete} | Sport: {brief.sport} | "
+            f"Load: {brief.current_load}/{brief.max_capacity} | "
+            f"Injuries: {len(brief.injury_history)}"
+        )
 
         return summary, checks
 

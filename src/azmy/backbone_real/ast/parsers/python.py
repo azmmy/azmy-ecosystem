@@ -66,7 +66,15 @@ def parse_python_code(source: str) -> List[CodeEntity]:
                 etype = "function"
                 params = [p.split(":")[0].split("=")[0].strip() for p in (raw_params or "").split(",") if p.strip()]
             desc = _extract_leading_comments(lines, line_num)
-            entities.append(CodeEntity(type=etype, name=name, line_number=line_num, doc=DocInfo(description=desc), parameters=params))
+            entities.append(
+            CodeEntity(
+                type=etype,
+                name=name,
+                line_number=line_num,
+                doc=DocInfo(description=desc),
+                parameters=params,
+            )
+        )
         return entities
 
     for node in ast.walk(tree):

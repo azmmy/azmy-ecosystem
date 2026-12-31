@@ -26,7 +26,11 @@ def cmd_agents(api_url: str, token: Optional[str] = None) -> int:
             print("No agents registered yet.")
         else:
             for agent_id, metrics in data.items():
-                print(f"{agent_id:<20} {metrics['tasks_completed']:<10} {metrics['tasks_failed']:<10} {metrics['success_rate']}%{'':<5} {metrics['avg_duration_ms']:<10}")
+                print(
+                f"{agent_id:<20} {metrics['tasks_completed']:<10} "
+                f"{metrics['tasks_failed']:<10} {metrics['success_rate']}%{'':<5} "
+                f"{metrics['avg_duration_ms']:<10}"
+            )
 
         print("=" * 80)
         return 0

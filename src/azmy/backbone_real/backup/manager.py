@@ -18,7 +18,10 @@ class AgentBackupSystem:
             "created_at": datetime.now(timezone.utc).isoformat(),
             "state": state or {},
         }
-        (self.backup_dir / f"{backup_id}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        (self.backup_dir / f"{backup_id}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
         return backup_id
 
     def restore(self, backup_id: str, target_env: str = "default") -> Dict[str, Any]:

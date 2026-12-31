@@ -44,7 +44,10 @@ class DependencyGraph:
 
     def to_dot(self) -> str:
         """Generates Graphviz DOT format representation (text only, no library required)."""
-        lines = ["digraph dependencies {", "    rankdir=LR;", '    node [shape=box, style=filled, fillcolor=lightblue];']
+        lines = [
+            "digraph dependencies {", "    rankdir=LR;",
+            '    node [shape=box, style=filled, fillcolor=lightblue];',
+        ]
 
         for node in self.nodes:
             safe_module = node.module_path.replace('"', '\\"')

@@ -18,7 +18,8 @@ class JSDocInfo:
 @dataclass
 class CodeEntity:
     """Represents a parsed function, method, or class."""
-    type: str  # 'function', 'async_function', 'arrow_function', 'async_arrow_function', 'class', 'method', 'async_method'
+    # 'function', 'async_function', 'arrow_function', 'async_arrow_function', 'class', 'method', 'async_method'
+    type: str
     name: str
     line_number: int
     jsdoc: JSDocInfo
