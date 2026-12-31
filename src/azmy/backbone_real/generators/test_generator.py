@@ -62,7 +62,11 @@ def generate_test_skeleton(source: str, file_path: str = "<string>") -> str:
         test_lines.append(f"    # Arrange: Setup mock data or fixtures for {args_str}")
         test_lines.append("    ")
         test_lines.append("    # Act: Call the function")
-        test_lines.append(f"    # result = await {func_name}({args_str})" if func["is_async"] else f"    # result = {func_name}({args_str})")
+        test_lines.append(
+            f"    # result = await {func_name}({args_str})"
+            if func["is_async"]
+            else f"    # result = {func_name}({args_str})"
+        )
         test_lines.append("    ")
         test_lines.append("    # Assert: Verify the expected behavior")
         test_lines.append("    assert True  # Placeholder: Replace with actual assertions")
