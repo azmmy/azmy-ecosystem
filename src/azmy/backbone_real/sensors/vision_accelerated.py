@@ -4,7 +4,6 @@ Simulates hardware acceleration (NNAPI, XNNPACK) on Termux.
 On real Edge devices (Android + NNAPI), this would use the actual API.
 """
 from __future__ import annotations
-import os
 import time
 
 

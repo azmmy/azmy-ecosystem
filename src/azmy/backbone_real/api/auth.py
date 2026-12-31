@@ -1,6 +1,5 @@
 """مصادقة وتحكم في معدل الطلبات (OAuth2 Bearer + Rate Limiting)."""
 from __future__ import annotations
-import hashlib
 import secrets
 import time
 import threading

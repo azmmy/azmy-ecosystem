@@ -10,7 +10,6 @@ Philosophy (Rule 86): the brain does not silently probe the network.
 from __future__ import annotations
 import os
 import json
-import math
 
 
 def cosine_similarity(text1: str, text2: str) -> float:

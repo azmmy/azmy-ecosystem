@@ -162,7 +162,6 @@ def cmd_patterns(args):
 def cmd_schema(args):
     """طباعة JSON Schema للعقود."""
     from pathlib import Path
-    import json
     schema_path = Path(__file__).parent / "schema" / "contracts.schema.json"
     if not schema_path.is_file():
         print("❌ لم أجد المخطط", file=sys.stderr)

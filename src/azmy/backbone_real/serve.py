@@ -295,7 +295,6 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "application/json", json.dumps(_studio_data(), ensure_ascii=False))
         elif path.startswith("/static/"):
             # تقديم الملفات الثابتة (CSS/JS) إن وجدت
-            import os
             static_file = Path("src/backbone_agents/web_ui") / path.replace("/static/", "")
             if static_file.exists() and static_file.is_file():
                 content_type = "text/css" if static_file.suffix == ".css" else "application/javascript"

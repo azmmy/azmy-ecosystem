@@ -1,6 +1,5 @@
 """Self-Check — validate outputs after each operation."""
 from __future__ import annotations
-import subprocess
 try:
     from backbone_agents.paths import get_projects_dir
 except ModuleNotFoundError:

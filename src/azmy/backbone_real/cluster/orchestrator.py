@@ -9,9 +9,6 @@ Protocol: TaskMessage (command -> scout), ResultMessage (scout -> command),
 HeartbeatMessage (any -> any).
 """
 from __future__ import annotations
-import json
-import os
-import socket
 import threading
 import time
 from typing import Any

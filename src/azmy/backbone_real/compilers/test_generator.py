@@ -4,7 +4,6 @@
 """
 from __future__ import annotations
 
-import json
 import pprint
 from typing import Any
 

@@ -1,6 +1,5 @@
 """محرك لوحة المراقبة الحية (Live Dashboard Core) - باستخدام curses فقط"""
 import curses
-import time
 import logging
 from .secure_reader import SecureMetricsReader
 

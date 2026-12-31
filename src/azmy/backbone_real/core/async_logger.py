@@ -4,7 +4,6 @@
 import logging
 import logging.handlers
 import queue
-import threading
 
 class AsyncLoggerSetup:
     _initialized = False

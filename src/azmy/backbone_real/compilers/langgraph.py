@@ -5,7 +5,6 @@ from .base import CompilerPlugin
 
 import json
 import os
-import sys
 
 # v4.0: linter is now a sibling module in the package
 from ..linter import lint_project, print_report

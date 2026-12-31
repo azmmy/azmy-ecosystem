@@ -1,6 +1,5 @@
 """محلل PDF الآمن (Secure PDF Analyzer) - باستخدام المكتبة القياسية فقط"""
 import logging
-import struct
 from typing import Dict, Any
 
 logger = logging.getLogger("backbone.multimodal.complex.pdf")

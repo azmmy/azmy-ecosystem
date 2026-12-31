@@ -7,7 +7,6 @@ from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field
 from datetime import datetime
 import hashlib
-import json
 
 @dataclass
 class ThoughtNode:

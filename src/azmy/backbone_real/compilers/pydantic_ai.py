@@ -1,7 +1,6 @@
 from .base import CompilerPlugin
 # -*- coding: utf-8 -*-
 # export_pydantic_ai.py — v3.1c: يدعم sequential + router + debate
-import json
 import os
 import sys
 
