@@ -27,27 +27,27 @@ class NegotiationMessage:
     timestamp: float = field(default_factory=time.time)
     signature: Optional[str] = None
     ttl_seconds: int = 300  # صلاحية الرسالة 5 دقائق
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
-    
+
     def to_json(self) -> str:
         return json.dumps(self.to_dict(), ensure_ascii=False)
-    
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'NegotiationMessage':
         required = {'message_type', 'sender_id', 'receiver_id', 'task_id'}
         if not required.issubset(data.keys()):
             raise ValueError(f"رسالة غير صالحة: الحقول الإلزامية مفقودة {required - data.keys()}")
-        
+
         if data['message_type'] not in [t.value for t in MessageType]:
             raise ValueError(f"نوع رسالة غير معروف: {data['message_type']}")
-        
+
         return cls(**data)
-    
+
     def is_expired(self) -> bool:
         return (time.time() - self.timestamp) > self.ttl_seconds
-    
+
     def get_signable_content(self) -> str:
         """المحتوى الذي يتم توقيعه (بدون التوقيع نفسه)"""
         content = {

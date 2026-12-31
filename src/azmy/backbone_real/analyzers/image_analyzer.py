@@ -14,7 +14,7 @@ def analyze_image(file_path: str) -> Dict[str, Any]:
         from PIL import Image
     except ImportError:
         return {"success": False, "error": "Pillow (PIL) is not installed."}
-        
+
     try:
         with Image.open(file_path) as img:
             return {

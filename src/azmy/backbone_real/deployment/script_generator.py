@@ -10,10 +10,10 @@ class SimpleDeploymentConfig:
 
 class SimpleScriptGenerator:
     """يولد سكريبتات تشغيل بسيطة للبيئات غير المدعومة من systemd"""
-    
+
     def __init__(self):
         self.logger = logging.getLogger("backbone.deployment.script")
-    
+
     def generate_run_script(self, config: SimpleDeploymentConfig) -> str:
         """توليد سكريبت تشغيل آمن"""
         script = f"""#!/bin/bash
@@ -63,7 +63,7 @@ echo "📋 لعرض السجلات: tail -f $LOG_FILE"
 echo "🛑 لإيقاف الوكيل: kill $AGENT_PID"
 """
         return script
-    
+
     def generate_stop_script(self, config: SimpleDeploymentConfig) -> str:
         """توليد سكريبت إيقاف آمن"""
         script = f"""#!/bin/bash
@@ -85,7 +85,7 @@ PID=$(cat "$PID_FILE")
 if ps -p "$PID" > /dev/null; then
     echo "📤 إرسال إشارة الإيقاف (PID: $PID)"
     kill "$PID"
-    
+
     # انتظار حتى يتوقف
     for i in {{1..10}}; do
         if ! ps -p "$PID" > /dev/null; then
@@ -95,7 +95,7 @@ if ps -p "$PID" > /dev/null; then
         fi
         sleep 1
     done
-    
+
     echo "⚠️ الوكيل لم يتوقف، إرسال إشارة强制"
     kill -9 "$PID"
     rm -f "$PID_FILE"

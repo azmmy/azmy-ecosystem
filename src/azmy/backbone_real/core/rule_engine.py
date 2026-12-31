@@ -12,7 +12,7 @@ class RuleEvaluationError(Exception):
 
 class RuleEngine:
     """Evaluates simple logical rules against a given context."""
-    
+
     # Allowed AST node types for safe evaluation
     _ALLOWED_NODES = (
         ast.Expression, ast.BoolOp, ast.And, ast.Or,
@@ -28,7 +28,7 @@ class RuleEngine:
             tree = ast.parse(expression, mode='eval')
         except SyntaxError as e:
             raise RuleEvaluationError(f"Invalid syntax in rule: {e}")
-            
+
         self._validate_tree(tree)
         return bool(self._eval_node(tree.body, context))
 
@@ -36,7 +36,7 @@ class RuleEngine:
         """Recursively validates that the AST contains only allowed, safe nodes."""
         if not isinstance(tree, self._ALLOWED_NODES):
             raise RuleEvaluationError(f"Unsafe or unsupported operation detected: {type(tree).__name__}")
-            
+
         for child in ast.iter_child_nodes(tree):
             self._validate_tree(child)
 
@@ -70,7 +70,7 @@ class RuleEngine:
                 elif isinstance(op, ast.GtE) and not (left >= right):
                     return False
             return True
-            
+
         raise RuleEvaluationError(f"Unsupported node type during evaluation: {type(node).__name__}")
 
 # Default global rule engine instance

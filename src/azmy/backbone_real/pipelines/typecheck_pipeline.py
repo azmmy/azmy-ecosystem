@@ -56,7 +56,7 @@ class TypeCheckPipeline(BasePipeline):
             return TypeCheckReport(status="tool_missing", stderr=stderr, duration_seconds=duration)
 
         report = TypeCheckReport(stdout=stdout, stderr=stderr, duration_seconds=duration)
-        
+
         # mypy يطبع: "Found X errors in Y files (checked Z source files)"
         err_match = re.search(r"Found\s+(\d+)\s+errors?\s+in\s+(\d+)\s+files?", stdout)
         if err_match:
@@ -64,5 +64,5 @@ class TypeCheckPipeline(BasePipeline):
             report.files_checked = int(err_match.group(2))
         elif proc.returncode != 0:
             report.errors = 1 # فشل عام بدون ملخص واضح
-            
+
         return report

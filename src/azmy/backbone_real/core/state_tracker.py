@@ -11,7 +11,7 @@ from typing import Any, Dict, Optional
 
 class StateTracker:
     """Manages persistent state for agents with integrity verification."""
-    
+
     def __init__(self, state_dir: str = ".backbone_state", default_ttl: int = 86400):
         self.state_dir = Path(state_dir)
         self.state_dir.mkdir(parents=True, exist_ok=True)
@@ -35,7 +35,7 @@ class StateTracker:
                 "data": state
             }
             payload["signature"] = self._generate_signature(payload["data"])
-            
+
             state_path = self._get_state_path(agent_id)
             state_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
             return True
@@ -48,23 +48,23 @@ class StateTracker:
         state_path = self._get_state_path(agent_id)
         if not state_path.exists():
             return None
-            
+
         try:
             payload = json.loads(state_path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             return None
-            
+
         # Check expiration
         if time.time() > payload.get("expires_at", 0):
             state_path.unlink(missing_ok=True) # Clean up expired state
             return None
-            
+
         # Verify integrity
         expected_sig = self._generate_signature(payload["data"])
         if payload.get("signature") != expected_sig:
             print(f"State integrity check failed for {agent_id}. Possible tampering.")
             return None
-            
+
         return payload["data"]
 
     def clear_state(self, agent_id: str) -> bool:

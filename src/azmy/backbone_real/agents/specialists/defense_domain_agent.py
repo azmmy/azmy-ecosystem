@@ -41,7 +41,7 @@ class MissionRiskCommandGatePattern(BaseGatePattern):
         checks: List[DefenseCheck] = []
         op = " ".join(brief.operation_name.split()).strip()
         obj = " ".join(brief.objective.split()).strip()
-        
+
         if brief.min_supply_days <= 0:
             raise ValueError("min_supply_days must be greater than zero")
 
@@ -62,7 +62,7 @@ class MissionRiskCommandGatePattern(BaseGatePattern):
         clean_hazards = [h.strip() for h in brief.hazards if h and h.strip()]
         haz_str = ", ".join(clean_hazards) if clean_hazards else "none"
         summary = f"[{mode.upper()}] Operation: {op} | Objective: {obj} | ROE_Verified: {brief.rules_of_engagement_verified} | Supply: {brief.supply_days_cover:g}d/{brief.min_supply_days:g}d | Hazards: {haz_str}"
-        
+
         return summary, checks
 
 
@@ -79,7 +79,7 @@ class DefenseDomainAgent:
             raise ValueError("operation_name cannot be empty")
         if not brief.objective or not brief.objective.strip():
             raise ValueError("objective cannot be empty")
-            
+
         mode = self.pattern.normalize_mode(brief.domain_mode)
         summary, raw_checks = self.pattern.build(brief, mode)
         status, decision, all_checks = self.pattern.gate(raw_checks)

@@ -179,17 +179,17 @@ def sequential_fusion(ir: IRGraph) -> IRGraph:
 # Order matters: dce first (remove dead), then constant_folding (v6.0).
 def optimize(ir: IRGraph, passes: list | None = None) -> IRGraph:
     """Pass Manager — يُطبّق passes بالترتيب.
-    
+
     Args:
         ir: IRGraph الأصلي.
         passes: قائمة passes (default: [dce]).
-    
+
     Returns:
         IRGraph بعد التحسين.
     """
     if passes is None:
         passes = [dce, constant_folding, sequential_fusion]
-    
+
     result = ir
     for p in passes:
         result = p(result)

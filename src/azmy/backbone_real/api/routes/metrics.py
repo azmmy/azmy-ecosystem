@@ -6,9 +6,9 @@ from ...observability.tracing import get_flow_tracer
 
 def register_metrics_routes(handler_class):
     """تسجيل مسارات المقاسات في المعالج."""
-    
+
     original_do_get = handler_class.do_GET
-    
+
     def do_get_with_metrics(self):
         if self.path == "/api/v1/metrics/system":
             self._send_json(get_metrics_collector().get_system_summary())
@@ -27,5 +27,5 @@ def register_metrics_routes(handler_class):
             self._send_json(t.to_dict() if t else {"error": "not_found"}, 200 if t else 404)
         else:
             original_do_get(self)
-    
+
     handler_class.do_GET = do_get_with_metrics

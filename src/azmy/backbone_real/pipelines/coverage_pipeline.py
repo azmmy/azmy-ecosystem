@@ -30,14 +30,14 @@ class CoverageReport:
 
 class CoveragePipeline(BasePipeline):
     """تنفيذ قياس التغطية في عملية فرعية معزولة."""
-    
+
     __test__ = False
 
     @classmethod
     def run(cls, project_dir: Path | str, timeout: int = 60) -> CoverageReport:
         """
         تشغيل pytest مع --cov لقياس التغطية.
-        
+
         Args:
             project_dir: مسار المشروع.
             timeout: مهلة التنفيذ بالثواني.
@@ -81,7 +81,7 @@ class CoveragePipeline(BasePipeline):
         duration = time.time() - start
         stdout = proc.stdout or ""
         stderr = proc.stderr or ""
-        
+
         # التحقق إذا كانت الأداة غير مثبتة
         if "No module named" in stderr or "not found" in stderr.lower():
             return CoverageReport(
@@ -89,16 +89,16 @@ class CoveragePipeline(BasePipeline):
                 stderr=stderr,
                 duration_seconds=duration
             )
-        
+
         report = CoverageReport(
             stdout=stdout,
             stderr=stderr,
             duration_seconds=duration
         )
-        
+
         # البحث عن سطر TOTAL في مخرجات coverage
         import re
-        
+
         # نمط: "TOTAL      1000    50    95%"
         match = re.search(r"TOTAL\s+(\d+)\s+(\d+)\s+(\d+)%", stdout)
         if match:
@@ -106,5 +106,5 @@ class CoveragePipeline(BasePipeline):
             report.missing_statements = int(match.group(2))
             report.percentage = float(match.group(3))
             report.covered_statements = report.total_statements - report.missing_statements
-            
+
         return report

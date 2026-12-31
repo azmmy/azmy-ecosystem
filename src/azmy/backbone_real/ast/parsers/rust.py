@@ -26,7 +26,7 @@ def extract_rustdoc(text: str, end_pos: int) -> RustDocInfo:
     """Extracts the nearest Rust doc comment (/// or //!) before a given position."""
     preceding_text = text[:end_pos].rstrip()
     lines = preceding_text.split('\n')
-    
+
     doc_lines = []
     for line in reversed(lines):
         stripped = line.strip()
@@ -39,7 +39,7 @@ def extract_rustdoc(text: str, end_pos: int) -> RustDocInfo:
             break
         else:
             break
-            
+
     return RustDocInfo(description=" ".join(doc_lines).strip())
 
 def parse_rust_code(source: str) -> List[RustEntity]:
@@ -70,7 +70,7 @@ def parse_rust_code(source: str) -> List[RustEntity]:
                 else:
                     name = match.group(1)
                     params_str = match.group(2)
-                    
+
                     # Extract parameter names (simplified heuristic)
                     params = []
                     for p in params_str.split(','):
@@ -86,7 +86,7 @@ def parse_rust_code(source: str) -> List[RustEntity]:
                                 # Might be 'self', '&self', or '&mut self'
                                 if 'self' in p:
                                     params.append('self')
-                    
+
                     # Check if it's a method (has self as first param)
                     if params and 'self' in params[0]:
                         actual_type = 'method'

@@ -27,7 +27,7 @@ def main():
         try:
             with open(args.input, "r", encoding="utf-8") as f:
                 raw_sass = f.read()
-            
+
             inspector = SASSInspector(raw_sass)
             instructions = inspector.parse_instructions()
             print(f"[+] Parsed {len(instructions)} SASS instructions successfully.")

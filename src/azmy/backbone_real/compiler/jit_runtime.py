@@ -28,11 +28,11 @@ class JITExecutionRuntime:
 
 if __name__ == "__main__":
     runtime = JITExecutionRuntime()
-    
+
     # محاكاة تسجيل وتشغيل نواة حوسبة ديناميكياً
     code_snippet = "__global__ void test() {}"
     key = runtime.compile_and_register("agent_dynamic_kernel", code_snippet)
-    
+
     result = runtime.execute(key, "Tensor_Batch_01")
     print(f"[JIT Runtime Status] Registered Key: {key}")
     print(f"[JIT Runtime Execution] Result -> {result}")

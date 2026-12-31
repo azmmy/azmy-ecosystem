@@ -27,7 +27,7 @@ def extract_godoc(text: str, end_pos: int) -> GoDocInfo:
     """Extracts the nearest Go comment (// or /* */) before a given position."""
     preceding_text = text[:end_pos].rstrip()
     lines = preceding_text.split('\n')
-    
+
     doc_lines = []
     # Read backwards to collect contiguous comment lines
     for line in reversed(lines):
@@ -45,7 +45,7 @@ def extract_godoc(text: str, end_pos: int) -> GoDocInfo:
             break
         else:
             break
-            
+
     return GoDocInfo(description=" ".join(doc_lines).strip())
 
 def parse_go_code(source: str) -> List[GoEntity]:
@@ -78,10 +78,10 @@ def parse_go_code(source: str) -> List[GoEntity]:
                     receiver_str = match.group(1)
                     name = match.group(2)
                     params_str = match.group(3)
-                    
+
                     receiver = receiver_str.strip() if receiver_str else None
                     actual_type = 'method' if receiver else 'function'
-                    
+
                     # Extract parameter names (simplified)
                     params = []
                     for p in params_str.split(','):

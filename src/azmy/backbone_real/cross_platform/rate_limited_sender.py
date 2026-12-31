@@ -19,11 +19,11 @@ class RateLimitedSender:
             now = time.time()
             # إزالة الاستدعاءات الأقدم من الفترة المحددة
             self._calls = [t for t in self._calls if now - t < self.period_seconds]
-            
+
             if len(self._calls) >= self.max_calls:
                 wait_time = self.period_seconds - (now - self._calls[0])
                 raise RuntimeError(f"Rate limit exceeded. Wait {wait_time:.2f} seconds.")
-            
+
             self._calls.append(now)
-            
+
         return func(*args, **kwargs)

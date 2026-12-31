@@ -31,13 +31,13 @@ class PatternTestRunner(BaseAgent):
     ) -> Dict[str, Any]:
         """
         انتقاء الاختبارات المناسبة للسياق ثم تشغيلها انتقائياً.
-        
+
         Args:
             input_type: نوع المدخل (image, video, code, ...)
             task: المهمة المطلوبة (extract_text, analyze, ...)
             preferred_pattern: اسم الباترن المفضل (اختياري)
             timeout: مهلة التشغيل بالثواني
-            
+
         Returns:
             قاموس يحتوي على نتائج الانتقاء والتشغيل
         """

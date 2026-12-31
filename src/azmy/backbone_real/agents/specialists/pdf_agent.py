@@ -15,7 +15,7 @@ class PDFAgent(BaseAgent):
         self.add_step("process", f"{self.name} handling task='{task}'")
         target = str(item)
         ext = Path(target).suffix.lower()
-        
+
         result = {
             "agent": self.name,
             "domain": self.domain,
@@ -26,6 +26,6 @@ class PDFAgent(BaseAgent):
             "method": "simulated",
             "note": "Install PyPDF2 or PyMuPDF (fitz) for real text extraction"
         }
-        
+
         self.make_decision("processed", f"{self.name} completed '{task}'", confidence=0.9, domain=self.domain)
         return result

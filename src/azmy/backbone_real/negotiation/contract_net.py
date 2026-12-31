@@ -18,19 +18,19 @@ class Bid:
 
 class ContractNetManager:
     """مدير يتحكم في دورة حياة التفاوض (إعلان، جمع عروض، منح عقد)"""
-    
+
     def __init__(self, bus: SecureNegotiationBus, manager_id: str):
         self.bus = bus
         self.manager_id = manager_id
         self.logger = logging.getLogger(f"backbone.negotiation.manager.{manager_id}")
         self._active_tasks: Dict[str, List[Bid]] = {}
         self._task_deadlines: Dict[str, float] = {}
-    
+
     async def announce_task(self, task_id: str, contractors: List[str], requirements: Dict[str, Any], deadline_seconds: float = 5.0) -> bool:
         """الإعلان عن مهمة وجمع العروض"""
         self._active_tasks[task_id] = []
         self._task_deadlines[task_id] = asyncio.get_event_loop().time() + deadline_seconds
-        
+
         for contractor_id in contractors:
             msg = NegotiationMessage(
                 message_type=MessageType.CFP.value,
@@ -40,34 +40,34 @@ class ContractNetManager:
                 payload=requirements
             )
             await self.bus.send_message(msg)
-            
+
         self.logger.info(f"تم الإعلان عن المهمة {task_id} لـ {len(contractors)} وكلاء")
         return True
 
     async def process_bids(self, task_id: str) -> NegotiationResult:
         """معالجة العروض واختيار الأفضل بناءً على السمعة والتكلفة"""
         await asyncio.sleep(0.5)  # انتظار قصير لوصول العروض (في الواقع يتم عبر event-driven)
-        
+
         bids = self._active_tasks.get(task_id, [])
         if not bids:
             return NegotiationResult(task_id=task_id, winner_id=None, status="failed", bids_received=0)
-        
+
         # خوارزمية ترجيح بسيطة: (السمعة * 0.4) + (1 / التكلفة * 0.6)
         best_contractor = None
         best_score = -1.0
-        
+
         for bid in bids:
             trust_score = self.bus._agents.get(bid.contractor_id, type('obj', (object,), {'trust_score': 1.0})()).trust_score
             # تجنب القسمة على صفر
             cost_factor = 1.0 / (bid.cost_score + 0.1)
             score = (trust_score * 0.4) + (cost_factor * 0.6)
-            
+
             if score > best_score:
                 best_score = score
                 best_contractor = bid.contractor_id
-        
+
         winner = best_contractor
-        
+
         # إشعار جميع المشاركين بالنتيجة
         for bid in bids:
             msg_type = MessageType.ACCEPT.value if bid.contractor_id == winner else MessageType.REJECT.value
@@ -79,14 +79,14 @@ class ContractNetManager:
                 payload={"winner": winner, "reason": "best_score"} if msg_type == MessageType.REJECT.value else {}
             )
             await self.bus.send_message(msg)
-            
+
         # تحديث سمعة الفائز
         if winner:
             self.bus.update_trust_score(winner, 0.1)
-            
+
         del self._active_tasks[task_id]
         del self._task_deadlines[task_id]
-        
+
         return NegotiationResult(
             task_id=task_id,
             winner_id=winner,

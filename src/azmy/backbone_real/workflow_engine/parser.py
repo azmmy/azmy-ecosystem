@@ -11,11 +11,11 @@ class WorkflowNode:
     type: str
     parameters: Dict[str, Any]
     position: List[int] = field(default_factory=list)
-    
+
     @property
     def is_function_node(self) -> bool:
         return any(keyword in self.type.lower() for keyword in ['function', 'code', 'script', 'custom'])
-    
+
     @property
     def function_code(self) -> Optional[str]:
         if self.is_function_node:
@@ -41,7 +41,7 @@ class ParsedWorkflow:
     nodes: List[WorkflowNode]
     connections: List[WorkflowConnection]
     is_active: bool = False
-    
+
     def get_function_nodes(self) -> List[WorkflowNode]:
         return [node for node in self.nodes if node.is_function_node]
 
@@ -50,7 +50,7 @@ class WorkflowParser:
         self.file_path = Path(file_path)
         self.raw_data: Dict[str, Any] = {}
         self.parsed_workflow: Optional[ParsedWorkflow] = None
-    
+
     def _detect_platform(self, data: Dict[str, Any]) -> str:
         if 'nodes' in data and 'connections' in data:
             return 'n8n'
@@ -78,7 +78,7 @@ class WorkflowParser:
                         target = str(conn.get("node", "")).strip()
                         if target:
                             connections.append(WorkflowConnection(str(src).strip(), target, str(conn_type)))
-        
+
         return ParsedWorkflow(
             id=str(data.get("id", "")).strip(),
             name=str(data.get("name", "Unknown n8n Workflow")).strip(),
@@ -92,7 +92,7 @@ class WorkflowParser:
         modules = data.get("modules", data.get("scenario", {}).get("modules", []))
         nodes = []
         connections = []
-        
+
         for i, mod in enumerate(modules):
             node = WorkflowNode(
                 id=str(mod.get("id", f"mod_{i}")).strip(),
@@ -104,7 +104,7 @@ class WorkflowParser:
             nodes.append(node)
             if i > 0:
                 connections.append(WorkflowConnection(str(modules[i-1].get("id", "")), str(mod.get("id", "")), "sequential"))
-                
+
         return ParsedWorkflow(
             id=str(data.get("id", data.get("scenario", {}).get("id", "make-unknown"))).strip(),
             name=str(data.get("name", data.get("scenario", {}).get("name", "Unknown Make Scenario"))).strip(),
@@ -118,7 +118,7 @@ class WorkflowParser:
         steps = data.get("steps", [])
         nodes = []
         connections = []
-        
+
         for i, step in enumerate(steps):
             node = WorkflowNode(
                 id=str(step.get("id", f"step_{i}")).strip(),
@@ -130,7 +130,7 @@ class WorkflowParser:
             nodes.append(node)
             if i > 0:
                 connections.append(WorkflowConnection(str(steps[i-1].get("id", "")), str(step.get("id", "")), "sequential"))
-                
+
         return ParsedWorkflow(
             id=str(data.get("id", "zapier-unknown")).strip(),
             name=str(data.get("title", data.get("name", "Unknown Zapier Zap"))).strip(),
@@ -143,12 +143,12 @@ class WorkflowParser:
     def parse(self) -> ParsedWorkflow:
         if not self.file_path.exists():
             raise FileNotFoundError(f"الملف غير موجود: {self.file_path}")
-        
+
         with open(self.file_path, 'r', encoding='utf-8') as f:
             self.raw_data = json.load(f)
-        
+
         platform = self._detect_platform(self.raw_data)
-        
+
         if platform == 'n8n':
             self.parsed_workflow = self._parse_n8n(self.raw_data)
         elif platform == 'make':
@@ -157,5 +157,5 @@ class WorkflowParser:
             self.parsed_workflow = self._parse_zapier(self.raw_data)
         else:
             raise ValueError("تنسيق ملف سير العمل غير مدعوم أو غير معروف.")
-            
+
         return self.parsed_workflow

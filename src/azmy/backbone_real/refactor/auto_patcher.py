@@ -19,14 +19,14 @@ class PatchSuggestion:
 
 class AutoPatcher:
     """Generates safe refactoring suggestions without modifying original files."""
-    
+
     def __init__(self):
         self.suggestions: List[PatchSuggestion] = []
 
     def analyze_and_suggest(self, source: str, file_path: str = "<string>") -> List[PatchSuggestion]:
         self.suggestions = []
         lines = source.split('\n')
-        
+
         try:
             tree = ast.parse(source)
         except SyntaxError:
@@ -46,11 +46,11 @@ class AutoPatcher:
                                     suggested_check = f"isinstance({var_name}, {target_type})"
                                     if isinstance(op, ast.NotEq):
                                         suggested_check = f"not isinstance({var_name}, {target_type})"
-                                    
+
                                     suggested_line = orig_line.replace(ast.unparse(node), suggested_check)
                                 except Exception:
                                     suggested_line = "# Manual review required for isinstance conversion"
-                                
+
                                 self.suggestions.append(PatchSuggestion(
                                     rule_id="PERF102_PATCH",
                                     severity="LOW",
@@ -59,7 +59,7 @@ class AutoPatcher:
                                     suggested_code=suggested_line,
                                     description="Use isinstance() instead of type() == for type checking"
                                 ))
-            
+
             # 2. Security: eval() -> ast.literal_eval()
             if isinstance(node, ast.Call):
                 if isinstance(node.func, ast.Name) and node.func.id == 'eval':
@@ -102,14 +102,14 @@ class AutoPatcher:
         """Generates a readable report of all suggestions."""
         if not self.suggestions:
             return f"✅ No refactoring suggestions for {file_path}."
-            
+
         lines = [f"--- Auto-Patch Report for {file_path} ---"]
         for s in self.suggestions:
             lines.append(f"\n[{s.severity}] {s.rule_id} at line {s.line_number}")
             lines.append(f"Description: {s.description}")
             lines.append(f"- Original:  {s.original_code}")
             lines.append(f"+ Suggested: {s.suggested_code}")
-            
+
         return "\n".join(lines)
 
 # Default global auto-patcher instance

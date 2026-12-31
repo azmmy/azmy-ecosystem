@@ -6,7 +6,7 @@ from ..base import BaseAgent
 
 class BaseDomainAgent(BaseAgent):
     """فئة أساسية توحد سلوك وكلاء التخصص وتقلل التكرار بنسبة 70%."""
-    
+
     domain: str = "base"
     default_task: str = "analyze"
 
@@ -25,7 +25,7 @@ class BaseDomainAgent(BaseAgent):
             domain=self.domain,
             task=actual_task,
         )
-        
+
         # السماح للوكلاء الفرعية بتخصيص النتيجة
         result = self._build_result(item, actual_task, **kwargs)
         result["agent"] = self.name

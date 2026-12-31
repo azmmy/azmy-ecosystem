@@ -31,16 +31,16 @@ class HTTPGateway(BaseGateway):
     def execute(self, method: str = "GET", path: str = "", data: Optional[Dict] = None, headers: Optional[Dict] = None) -> Dict[str, Any]:
         urllib_req, urllib_err = self._get_urllib()
         url = f"{self.base_url.rstrip('/')}/{path.lstrip('/')}"
-        
+
         req_data = None
         req_headers = headers or {}
-        
+
         if method.upper() in ["POST", "PUT", "PATCH"] and data:
             req_data = json.dumps(data).encode('utf-8')
             req_headers['Content-Type'] = 'application/json'
 
         req = urllib_req.Request(url, data=req_data, headers=req_headers, method=method.upper())
-        
+
         try:
             with urllib_req.urlopen(req, timeout=self.timeout) as response:
                 body = response.read().decode('utf-8')

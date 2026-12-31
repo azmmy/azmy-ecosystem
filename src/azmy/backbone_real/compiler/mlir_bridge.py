@@ -35,7 +35,7 @@ class BackboneMLIRModule:
 if __name__ == "__main__":
     # محاكاة تحويل عقدة حسابية إلى لهجة MLIR مخصصة
     mlir_mod = BackboneMLIRModule("agent_compute_kernel")
-    
+
     # إضافة عملية تحميل البيانات
     mlir_mod.add_operation(MLIROperation(
         op_name="load_tensor",
@@ -43,7 +43,7 @@ if __name__ == "__main__":
         results=["tensor_in"],
         attributes={"shape": "[1024, 1024]", "type": "f32"}
     ))
-    
+
     # إضافة عملية ضرب المصفوفات المتقدمة (MatMul / FMA)
     mlir_mod.add_operation(MLIROperation(
         op_name="matmul",

@@ -34,9 +34,9 @@ class FeedbackCollector:
     def add_feedback(self, target_id: str, action: str, score: float, comment: str = "") -> FeedbackEntry:
         if not (-1.0 <= score <= 1.0):
             raise ValueError("Score must be between -1.0 and 1.0")
-        
+
         entry = FeedbackEntry(target_id=target_id, action=action, score=score, comment=comment)
-        
+
         with self._lock:
             self._feedback.append(entry)
             if len(self._feedback) > self._max_history:

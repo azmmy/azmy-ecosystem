@@ -15,7 +15,7 @@ class BaseCheck:
 
 class BaseGatePattern(ABC):
     """الفئة الأساسية لأنماط البوابات — توحد البنية وتقلل التكرار."""
-    
+
     SUPPORTED_MODES: Tuple[str, ...] = ()
 
     def normalize_mode(self, mode: str) -> str:

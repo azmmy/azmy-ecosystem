@@ -25,7 +25,7 @@ def generate_integration_test_skeleton(source: str, file_path: str = "<string>")
                 imports_to_mock.append(node.module)
 
     imports_to_mock = list(set(imports_to_mock))
-    
+
     functions = []
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -56,15 +56,15 @@ def generate_integration_test_skeleton(source: str, file_path: str = "<string>")
         func_name = func["name"]
         args_str = ", ".join(func["args"])
         async_def = "async " if func["is_async"] else ""
-        
+
         # Add mock decorators (reversed so the top decorator matches the first import)
         for imp in reversed(imports_to_mock):
             lines.append(f"@patch('{imp}')")
-            
+
         mock_args = ", ".join([f"mock_{imp.replace('.', '_')}" for imp in imports_to_mock])
         if mock_args:
             mock_args = f", {mock_args}"
-            
+
         lines.append(f"def {async_def}test_{func_name}_integration({args_str}{mock_args}):")
         lines.append(f"    \"\"\"")
         lines.append(f"    Integration test for '{func_name}' with mocked dependencies.")
@@ -92,23 +92,23 @@ def generate_integration_tests_for_file(file_path: str, output_path: str = None)
     path = Path(file_path)
     if not path.exists():
         return {"success": False, "error": f"File not found: {file_path}"}
-    
+
     if path.suffix != '.py':
         return {"success": False, "error": "Target file must be a Python (.py) file"}
-    
+
     try:
         source = path.read_text(encoding='utf-8')
     except (OSError, UnicodeDecodeError) as e:
         return {"success": False, "error": f"Failed to read file: {str(e)}"}
-        
+
     test_code = generate_integration_test_skeleton(source, file_path)
-    
+
     result = {
         "success": True,
         "source_file": file_path,
         "generated_test_code": test_code
     }
-    
+
     if output_path:
         try:
             out_path = Path(output_path)
@@ -118,5 +118,5 @@ def generate_integration_tests_for_file(file_path: str, output_path: str = None)
         except OSError as e:
             result["success"] = False
             result["error"] = f"Failed to write output file: {str(e)}"
-            
+
     return result

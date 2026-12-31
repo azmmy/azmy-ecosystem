@@ -169,14 +169,14 @@ class Handler(BaseHTTPRequestHandler):
                         }
                         ar_name = translations.get(name, name)
                         domains.append({"id": name, "name": ar_name})
-                
+
                 # نضيف أي مجالات أخرى من مجلد isolated/domains إن وجدت
                 isolated_dir = Path(__file__).parent.parent.parent / "isolated" / "domains"
                 if isolated_dir.exists():
                     for d in isolated_dir.iterdir():
                         if d.is_dir() and d.name not in [x["id"] for x in domains]:
                             domains.append({"id": d.name, "name": d.name})
-                            
+
                 self._send(200, "application/json", json.dumps(domains, ensure_ascii=False))
             except Exception as e:
                 self._send(500, "application/json", json.dumps({"error": str(e)}, ensure_ascii=False))
@@ -187,12 +187,12 @@ class Handler(BaseHTTPRequestHandler):
                 from urllib.parse import urlparse, parse_qs
                 query = parse_qs(urlparse(self.path).query)
                 text = query.get("text", [""])[0].lower()
-                
+
                 # محاكاة لوكيل الفرز (Classifier)
                 # في النظام الحقيقي، هذا يستدعي InputClassifier
                 domain = "غير محدد"
                 task = "مهمة عامة"
-                
+
                 if any(w in text for w in ["طب", "مرض", "صحة", "medical", "health"]):
                     domain = "طبي"
                     task = "تحليل طبي"
@@ -214,7 +214,7 @@ class Handler(BaseHTTPRequestHandler):
                 elif any(w in text for w in ["صورة", "فيديو", "تصميم", "creative"]):
                     domain = "إبداعي"
                     task = "معالجة وسائط"
-                
+
                 result = {
                     "classified_domain": domain,
                     "extracted_task": task,
@@ -227,14 +227,14 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/upload":
             # استقبال ملف (POST) — سيتم التنفيذ في do_POST
             self._send(200, "application/json", json.dumps({"status": "upload_endpoint"}, ensure_ascii=False))
-            
+
         elif path == "/api/analyze_pipeline":
             try:
                 from urllib.parse import urlparse, parse_qs
                 query = parse_qs(urlparse(self.path).query)
                 text = query.get("text", [""])[0]
                 file_type = query.get("file_type", [""])[0]
-                
+
                 # محاكاة لتدفق العملية (Pipeline)
                 # 1. وكيل الاستقبال (Intake Agent) — يحدد نوع الملف
                 intake_result = {
@@ -242,20 +242,20 @@ class Handler(BaseHTTPRequestHandler):
                     "content_type": "نصي" if "نص" in text.lower() or "دين" in text.lower() else "عام",
                     "detected_domain": "ديني" if any(w in text for w in ["دين", "دعوي", "قرآن", "حديث"]) else "عام"
                 }
-                
+
                 # 2. وكيل الفرز (Classifier) — يحدد المجال والمهمة
                 classifier_result = {
                     "domain": intake_result["detected_domain"],
                     "task": "تفكيك المحتوى وفهمه" if "تفكيك" in text or "تحليل" in text else "معالجة عامة"
                 }
-                
+
                 # 3. وكيل التحليل (Analyzer) — محلي أو Gemini
                 analyzer_result = {
                     "method": "Gemini" if "gemini" in text.lower() or "تحليل" in text else "محلي",
                     "extracted_text": "نص مستخرج من الملف...",
                     "analysis": "تحليل المحتوى..."
                 }
-                
+
                 # 4. وكلاء المخرجات (Output Agents) — بناءً على التحليل
                 output_agents = []
                 if "صورة" in text or "فيديو" in text:
@@ -268,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
                     output_agents.append("وكيل الأصوات (Audio Agent)")
                 if not output_agents:
                     output_agents.append("وكيل عام (General Agent)")
-                
+
                 result = {
                     "intake": intake_result,
                     "classifier": classifier_result,

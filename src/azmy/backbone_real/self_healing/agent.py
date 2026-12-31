@@ -24,11 +24,11 @@ class SelfHealingAgent:
     def evaluate_generated_code(self, test_content: str, test_filename: str = "test_generated.py") -> HealingDecision:
         """
         تقييم الكود المُولَّد عبر تشغيله في أنبوب الاختبارات المعزول.
-        
+
         Args:
             test_content: محتوى ملف الاختبار المُولَّد.
             test_filename: اسم ملف الاختبار (افتراضي: test_generated.py).
-            
+
         Returns:
             HealingDecision: قرار القبول أو الرفض مع التقرير.
         """

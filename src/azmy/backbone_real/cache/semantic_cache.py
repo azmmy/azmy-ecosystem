@@ -29,7 +29,7 @@ class CacheEntry:
     created_at: float = field(default_factory=time.time)
     hits: int = 0
     last_hit: Optional[float] = None
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             "key": self.key,
@@ -43,7 +43,7 @@ class CacheEntry:
 
 class SimpleTokenizer:
     """محلل نصي بسيط (بدون تبعيات خارجية)."""
-    
+
     # كلمات توقف عربية + إنجليزية
     STOP_WORDS = frozenset({
         "the", "a", "an", "is", "are", "was", "were", "be", "been", "being",
@@ -66,7 +66,7 @@ class SimpleTokenizer:
         "نحن", "هو", "كان", "كانت", "يكون", "تكون", "أن", "إن", "لأن",
         "حتى", "إذا", "لو", "لكن", "لكنه", "أو", "و", "ف", "ثم", "بل",
     })
-    
+
     @classmethod
     def tokenize(cls, text: str) -> List[str]:
         """تحويل النص إلى قائمة كلمات مُنقاة."""
@@ -80,16 +80,16 @@ class SimpleTokenizer:
 
 class TFIDFVectorizer:
     """محول TF-IDF بسيط (بدون sklearn)."""
-    
+
     def __init__(self):
         self._idf: Dict[str, float] = {}
         self._vocab: List[str] = []
         self._fitted = False
-    
+
     def fit(self, documents: List[str]) -> "TFIDFVectorizer":
         """تدريب على مجموعة مستندات."""
         tokenized = [SimpleTokenizer.tokenize(doc) for doc in documents]
-        
+
         # حساب IDF
         doc_freq: Counter = Counter()
         all_words: set = set()
@@ -97,7 +97,7 @@ class TFIDFVectorizer:
             unique = set(tokens)
             doc_freq.update(unique)
             all_words.update(unique)
-        
+
         self._vocab = sorted(all_words)
         n_docs = len(documents)
         self._idf = {
@@ -106,24 +106,24 @@ class TFIDFVectorizer:
         }
         self._fitted = True
         return self
-    
+
     def transform(self, document: str) -> List[float]:
         """تحويل مستند إلى متجه TF-IDF."""
         if not self._fitted:
             raise RuntimeError("Vectorizer not fitted. Call fit() first.")
-        
+
         tokens = SimpleTokenizer.tokenize(document)
         tf = Counter(tokens)
         n_tokens = len(tokens) or 1
-        
+
         vector = []
         for word in self._vocab:
             tf_val = tf.get(word, 0) / n_tokens
             idf_val = self._idf.get(word, 1.0)
             vector.append(tf_val * idf_val)
-        
+
         return vector
-    
+
     def fit_transform(self, documents: List[str]) -> List[List[float]]:
         self.fit(documents)
         return [self.transform(doc) for doc in documents]
@@ -133,24 +133,24 @@ def cosine_similarity(a: List[float], b: List[float]) -> float:
     """حساب تشابه جيب التمام بين متجهين."""
     if len(a) != len(b) or not a:
         return 0.0
-    
+
     dot = sum(x * y for x, y in zip(a, b))
     mag_a = math.sqrt(sum(x * x for x in a))
     mag_b = math.sqrt(sum(x * x for x in b))
-    
+
     if mag_a == 0 or mag_b == 0:
         return 0.0
-    
+
     return dot / (mag_a * mag_b)
 
 
 class SemanticCache:
     """ذاكرة مؤقتة دلالية.
-    
+
     تحفظ الاستجابات وتُرجعها إذا كان الاستعلام الجديد مشابهاً
     لاستعلام سابق (حسب threshold).
     """
-    
+
     def __init__(
         self,
         max_size: int = 1000,
@@ -160,16 +160,16 @@ class SemanticCache:
         self._max_size = max_size
         self._threshold = similarity_threshold
         self._ttl = ttl_seconds
-        
+
         self._entries: Dict[str, CacheEntry] = {}
         self._vectorizer = TFIDFVectorizer()
         self._lock = threading.RLock()
         self._stats = {"hits": 0, "misses": 0, "evictions": 0}
-    
+
     def _hash_query(self, query: str) -> str:
         """توليد hash للاستعلام."""
         return hashlib.sha256(query.encode("utf-8")).hexdigest()[:16]
-    
+
     def _retrain_vectorizer(self) -> None:
         """إعادة تدريب vectorizer على كل الإدخالات."""
         if not self._entries:
@@ -179,7 +179,7 @@ class SemanticCache:
             self._vectorizer.fit(queries)
         except Exception:
             pass
-    
+
     def get(self, query: str) -> Optional[Any]:
         """البحث عن إجابة مشابهة."""
         with self._lock:
@@ -192,19 +192,19 @@ class SemanticCache:
                     entry.last_hit = time.time()
                     self._stats["hits"] += 1
                     return entry.response
-            
+
             # 2. بحث دلالي (أبطأ لكن أذكى)
             if len(self._entries) < 2:
                 self._stats["misses"] += 1
                 return None
-            
+
             try:
                 self._retrain_vectorizer()
                 query_vec = self._vectorizer.transform(query)
-                
+
                 best_match: Optional[CacheEntry] = None
                 best_score = 0.0
-                
+
                 for entry in self._entries.values():
                     if time.time() - entry.created_at >= self._ttl:
                         continue
@@ -213,7 +213,7 @@ class SemanticCache:
                     if score > best_score and score >= self._threshold:
                         best_score = score
                         best_match = entry
-                
+
                 if best_match is not None:
                     best_match.hits += 1
                     best_match.last_hit = time.time()
@@ -221,50 +221,50 @@ class SemanticCache:
                     return best_match.response
             except Exception:
                 pass
-            
+
             self._stats["misses"] += 1
             return None
-    
+
     def put(self, query: str, response: Any) -> None:
         """حفظ استجابة جديدة."""
         with self._lock:
             key = self._hash_query(query)
-            
+
             # إذا كان المفتاح موجوداً، حدّثه
             if key in self._entries:
                 self._entries[key].response = response
                 self._entries[key].created_at = time.time()
                 return
-            
+
             # إخراج القديم إذا تجاوزنا الحد
             if len(self._entries) >= self._max_size:
                 self._evict_one()
-            
+
             self._entries[key] = CacheEntry(
                 key=key,
                 query=query,
                 response=response,
                 similarity_threshold=self._threshold,
             )
-    
+
     def _evict_one(self) -> None:
         """حذف أقل إدخال استخداماً (LFU)."""
         if not self._entries:
             return
-        
+
         victim = min(
             self._entries.values(),
             key=lambda e: (e.hits, e.created_at)
         )
         del self._entries[victim.key]
         self._stats["evictions"] += 1
-    
+
     def clear(self) -> None:
         """مسح كل الذاكرة."""
         with self._lock:
             self._entries.clear()
             self._stats = {"hits": 0, "misses": 0, "evictions": 0}
-    
+
     def stats(self) -> Dict[str, Any]:
         """إحصائيات الذاكرة."""
         with self._lock:
@@ -280,7 +280,7 @@ class SemanticCache:
                 "ttl_seconds": self._ttl,
                 "similarity_threshold": self._threshold,
             }
-    
+
     def entries(self) -> List[Dict[str, Any]]:
         """قائمة بالإدخالات (للتصحيح)."""
         with self._lock:

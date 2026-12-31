@@ -22,7 +22,7 @@ class TTLCache:
         with self._lock:
             if key in self._cache:
                 self._cache.move_to_end(key)
-            
+
             ttl = ttl_seconds if ttl_seconds is not None else self._default_ttl
             self._cache[key] = {
                 "value": value,
@@ -34,12 +34,12 @@ class TTLCache:
         with self._lock:
             if key not in self._cache:
                 return None
-            
+
             item = self._cache[key]
             if time.time() > item["expires_at"]:
                 del self._cache[key]
                 return None
-            
+
             self._cache.move_to_end(key)
             return item["value"]
 

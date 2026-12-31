@@ -8,11 +8,11 @@ logger = logging.getLogger("backbone.docs.ast_extractor")
 
 class ASTExtractor:
     """يستخرج الهيكل والوثائق من ملفات Python بأمان"""
-    
+
     def __init__(self, source_dir: str):
         self.source_dir = Path(source_dir)
         self.logger = logging.getLogger("backbone.docs.ast_extractor")
-    
+
     def extract_module_info(self, file_path: Path) -> Dict[str, Any]:
         """استخراج معلومات الوحدة من ملف واحد"""
         try:
@@ -21,14 +21,14 @@ class ASTExtractor:
         except SyntaxError as e:
             self.logger.warning(f"فشل تحليل {file_path}: {e}")
             return {}
-        
+
         module_info = {
             "file": str(file_path.relative_to(self.source_dir.parent)),
             "docstring": ast.get_docstring(tree),
             "classes": [],
             "functions": []
         }
-        
+
         for node in tree.body:
             if isinstance(node, ast.ClassDef):
                 class_info = {
@@ -45,7 +45,7 @@ class ASTExtractor:
                                 "args": [arg.arg for arg in item.args.args if arg.arg != 'self']
                             })
                 module_info["classes"].append(class_info)
-            
+
             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 if not node.name.startswith('_'):
                     module_info["functions"].append({
@@ -53,9 +53,9 @@ class ASTExtractor:
                         "docstring": ast.get_docstring(node),
                         "args": [arg.arg for arg in node.args.args]
                     })
-        
+
         return module_info
-    
+
     def extract_all(self) -> List[Dict[str, Any]]:
         """استخراج المعلومات من جميع ملفات Python في الدليل"""
         results = []

@@ -7,10 +7,10 @@ from .metrics_collector import SecureMetricsCollector
 
 class ReportGenerator:
     """يولد تقارير اختبار الإجهاد"""
-    
+
     def __init__(self):
         self.logger = logging.getLogger("backbone.testing.stress.report_generator")
-    
+
     def generate_json_report(self, result: StressTestResult, metrics: SecureMetricsCollector) -> str:
         """توليد تقرير JSON"""
         report = {
@@ -28,7 +28,7 @@ class ReportGenerator:
             "safe_metrics": metrics.get_safe_report()
         }
         return json.dumps(report, indent=2, ensure_ascii=False)
-    
+
     def generate_summary(self, result: StressTestResult) -> str:
         """توليد ملخص نصي"""
         lines = [

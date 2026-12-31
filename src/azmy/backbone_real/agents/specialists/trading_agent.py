@@ -8,11 +8,11 @@ from typing import Any, Dict
 
 class TradingAgent:
     """وكيل TradingAgent."""
-    
+
     def __init__(self):
         self.name = "TradingAgent"
         self.capabilities = "code,analyze".split(",") if "code,analyze" else ["general"]
-    
+
     def process(self, item: Any, task: str = "analyze") -> Dict[str, Any]:
         """معالجة العنصر."""
         return {

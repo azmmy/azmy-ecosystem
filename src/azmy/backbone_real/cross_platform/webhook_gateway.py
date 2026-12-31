@@ -28,7 +28,7 @@ class WebhookGateway:
         urllib_req, urllib_err = self._get_urllib()
         json_payload = json.dumps(payload)
         signature = self._generate_signature(json_payload)
-        
+
         req = urllib_req.Request(
             url, 
             data=json_payload.encode('utf-8'),
@@ -38,7 +38,7 @@ class WebhookGateway:
             },
             method="POST"
         )
-        
+
         try:
             with urllib_req.urlopen(req, timeout=self._timeout) as response:
                 return {"status": response.status, "success": True}

@@ -23,16 +23,16 @@ def instrument_specialist_call(func: Callable) -> Callable:
     def wrapper(*args, **kwargs):
         if not _OBS_OK:
             return func(*args, **kwargs)
-        
+
         start = time.time()
         agent_name = getattr(func, '__name__', 'unknown')
         task_id = kwargs.get('task_id', 'unknown')
-        
+
         try:
             ft = get_flow_tracer()
             with ft.span(task_id, agent_name, func.__name__):
                 result = func(*args, **kwargs)
-            
+
             duration_ms = (time.time() - start) * 1000
             mc = get_metrics_collector()
             mc.record_success(agent_name, duration_ms)
@@ -42,7 +42,7 @@ def instrument_specialist_call(func: Callable) -> Callable:
             mc = get_metrics_collector()
             mc.record_failure(agent_name, type(e).__name__, duration_ms)
             raise
-    
+
     return wrapper
 
 

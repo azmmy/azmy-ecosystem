@@ -30,17 +30,17 @@ def parse_instruction(line: str, line_num: int) -> Optional[PTXInstruction]:
     line = line.strip()
     if not line or line.startswith('//') or line.startswith('.'):
         return None
-    
+
     if line.endswith(';'):
         line = line[:-1].strip()
-        
+
     # Fixed regex to match predicates like @%p1 (includes % character)
     pred_match = re.match(r'^(@%?\w+)\s+(.*)$', line)
     predicate = []
     if pred_match:
         predicate = [pred_match.group(1)]
         line = pred_match.group(2)
-        
+
     inst_match = re.match(r'^([a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+)*)\s+(.*)$', line)
     if inst_match:
         full_opcode = inst_match.group(1)
@@ -63,13 +63,13 @@ def parse_ptx_code(ptx_code: str) -> List[PTXKernel]:
     current_instructions = []
     in_kernel_params = False
     param_buffer = ""
-    
+
     for line_num, line in enumerate(lines, 1):
         raw_line = line
         line = re.sub(r'//.*$', '', line).strip()
         if not line:
             continue
-            
+
         if in_kernel_params:
             param_buffer += " " + line
             if ')' in line:
@@ -83,7 +83,7 @@ def parse_ptx_code(ptx_code: str) -> List[PTXKernel]:
                     )
                     current_instructions = []
             continue
-            
+
         if '.visible' in line and '.entry' in line:
             if ')' in line:
                 match = re.match(r'\.visible\s+\.entry\s+(\w+)\s*\((.*)\)', line, re.IGNORECASE)
@@ -98,7 +98,7 @@ def parse_ptx_code(ptx_code: str) -> List[PTXKernel]:
                 in_kernel_params = True
                 param_buffer = line
             continue
-            
+
         if current_kernel is not None:
             # Fixed ret detection to handle 'ret;' and 'ret' variations
             if line == '}' or line.startswith('ret;') or line.startswith('ret ') or line == 'ret':
@@ -107,13 +107,13 @@ def parse_ptx_code(ptx_code: str) -> List[PTXKernel]:
                 current_kernel = None
                 current_instructions = []
                 continue
-                
+
             inst = parse_instruction(line, line_num)
             if inst:
                 current_instructions.append(inst)
-                
+
     if current_kernel is not None:
         current_kernel.instructions = current_instructions
         kernels.append(current_kernel)
-        
+
     return kernels

@@ -26,7 +26,7 @@ def extract_doc(text: str, end_pos: int) -> DocInfo:
     """Extracts the nearest doc comment (// or /* */) before a given position."""
     preceding_text = text[:end_pos].rstrip()
     lines = preceding_text.split('\n')
-    
+
     doc_lines = []
     for line in reversed(lines):
         stripped = line.strip()
@@ -41,7 +41,7 @@ def extract_doc(text: str, end_pos: int) -> DocInfo:
             break
         else:
             break
-            
+
     return DocInfo(description=" ".join(doc_lines).strip())
 
 def parse_c_cpp_code(source: str) -> List[CodeEntity]:
@@ -52,7 +52,7 @@ def parse_c_cpp_code(source: str) -> List[CodeEntity]:
     # Patterns for C/C++ declarations (applied to stripped lines)
     # Excludes control flow keywords to avoid false positives
     control_keywords = r'(?!(?:if|for|while|switch|catch|return|sizeof|alignof|decltype)\b)'
-    
+
     patterns = [
         # Struct/Class: struct Name or class Name
         (r'^(?:typedef\s+)?(?:struct|class)\s+([a-zA-Z0-9_]+)', 'struct_or_class'),
@@ -86,7 +86,7 @@ def parse_c_cpp_code(source: str) -> List[CodeEntity]:
                                 params.append(parts[-1].replace('*', '').replace('&', '').strip())
                             elif len(parts) == 1:
                                 params.append(parts[0].replace('*', '').replace('&', '').strip())
-                    
+
                     # Heuristic to distinguish method (has 'this' context or inside class) vs function
                     # For static analysis, we assume top-level is function, indented or with class scope is method
                     # A simple heuristic: if it has a scope resolution operator :: it's a method

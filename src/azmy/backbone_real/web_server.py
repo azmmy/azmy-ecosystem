@@ -32,21 +32,21 @@ def handle_intent():
         if not verify_contract(data, signature, pub_key):
             return jsonify({"error": "Invalid signature (tampering detected)"}), 401
     # ---------------------------------------------------
-    
+
     topic = data["topic"]
     projects_dir = Path(data.get("projects_dir", "~/backbone-examples")).expanduser()
     project_name = data.get("project", "photo_effect_intent")
-    
+
     contract_path = projects_dir / project_name / "contracts.json"
     if not contract_path.is_file():
         return jsonify({"error": f"Contract not found: {contract_path}"}), 404
-    
+
     try:
         json.loads(contract_path.read_text(encoding="utf-8"))
         # هنا يمكن استدعاء الوكيل الحقيقي (Gemini) عبر cmd_run
         # لكن للتبسيط، سنعيد نتيجة تجريبية بناءً على الكلمات المفتاحية
         # في الإصدار الكامل، سنستدعي client.models.generate_content
-        
+
         # محاكاة رد الوكيل (للتجربة السريعة)
         if "سينمائي" in topic or "درامي" in topic:
             effect = "CINEMAGRAPH"
@@ -56,7 +56,7 @@ def handle_intent():
             effect = "VINTAGE_FILM"
         else:
             effect = "HDR_BOOST"
-        
+
         return jsonify({
             "status": "success",
             "selected_effect": effect,

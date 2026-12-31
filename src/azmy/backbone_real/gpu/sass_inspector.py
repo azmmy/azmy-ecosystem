@@ -22,7 +22,7 @@ class SASSInspector:
                 line = line.strip()
                 if not line or line.startswith("//") or line.startswith("---"):
                     continue
-                
+
                 addr_match = re.search(r'/\*\s*([0-9a-fA-F]+)\s*\*/', line)
                 addr = addr_match.group(1) if addr_match else "0000"
 

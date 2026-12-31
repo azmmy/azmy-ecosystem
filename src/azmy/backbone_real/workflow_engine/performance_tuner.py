@@ -3,17 +3,17 @@ import re
 
 class PerformanceTuner:
     """يعدل كود الوكيل المولد لإضافة Bounded Queue و Object Pool"""
-    
+
     def tune(self, agent_code: str) -> str:
         tuned_code = agent_code
-        
+
         # 1. إضافة استيراد asyncio Queue
         if "import asyncio" in tuned_code:
             tuned_code = tuned_code.replace(
                 "import asyncio",
                 "import asyncio\nfrom collections import deque"
             )
-            
+
         # 2. حقن Object Pool بسيط وفعال داخل فئة الوكيل
         pool_injection = """
     def __init__(self, max_queue_size: int = 1000):
@@ -30,7 +30,7 @@ class PerformanceTuner:
             tuned_code,
             flags=re.DOTALL
         )
-        
+
         # 3. تعديل دالة execute لاستخدام الطابور المحدود وإعادة التدوير
         execute_replacement = """    async def execute(self, payload: dict) -> dict:
         \"\"\"نقطة التنفيذ الرئيسية مع حماية من استنفاد الموارد\"\"\"
@@ -38,19 +38,19 @@ class PerformanceTuner:
         if self.task_queue.qsize() >= self.task_queue.maxsize:
             self.logger.warning("النظام تحت ضغط عالٍ: رفض المهمة لمنع استنفاد الذاكرة")
             return {"status": "rejected", "message": "System backpressure active"}
-            
+
         await self.task_queue.put(payload)
         try:
             # محاولة إعادة استخدام كائن من المسبح لتقليل عبء GC
             clean_payload = self._payload_pool.popleft() if self._payload_pool else {}
             clean_payload.update(payload)
-            
+
             result = process_sensor_data(clean_payload)
-            
+
             # إعادة الكائن للمسبح بعد المعالجة (مسح البيانات الحساسة أولاً)
             clean_payload.clear()
             self._payload_pool.append(clean_payload)
-            
+
             return {"status": "success", "data": result}
         except ValueError as ve:
             self.logger.warning(f"خطأ في التحقق من البيانات: {ve}")
@@ -69,5 +69,5 @@ class PerformanceTuner:
             tuned_code,
             flags=re.DOTALL
         )
-        
+
         return tuned_code

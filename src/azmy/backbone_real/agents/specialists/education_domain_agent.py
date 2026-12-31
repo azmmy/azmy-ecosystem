@@ -40,7 +40,7 @@ class SyllabusLessonMasteryGatePattern(BaseGatePattern):
         checks: List[EducationCheck] = []
         subj = " ".join(brief.subject.split()).strip()
         topic = " ".join(brief.topic.split()).strip()
-        
+
         if brief.duration_minutes <= 0:
             raise ValueError("duration_minutes must be greater than zero")
 
@@ -57,10 +57,10 @@ class SyllabusLessonMasteryGatePattern(BaseGatePattern):
                 severity="info",
                 message="No prerequisites specified; consider adding foundational requirements.",
             ))
-            
+
         prereq_str = ", ".join(brief.prerequisites) if brief.prerequisites else "none"
         summary = f"[{mode.upper()}] Subject: {subj} | Topic: {topic} | Grade: {brief.grade_level} | Duration: {brief.duration_minutes}m | Prerequisites: {prereq_str}"
-        
+
         return summary, checks
 
 
@@ -77,7 +77,7 @@ class EducationDomainAgent:
             raise ValueError("subject cannot be empty")
         if not brief.topic or not brief.topic.strip():
             raise ValueError("topic cannot be empty")
-            
+
         mode = self.pattern.normalize_mode(brief.mode)
         summary, raw_checks = self.pattern.build(brief, mode)
         status, decision, all_checks = self.pattern.gate(raw_checks)

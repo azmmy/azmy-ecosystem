@@ -97,9 +97,9 @@ class TreeOfThoughtEngine:
         tree_id = self.generate_tree_id(problem)
         # تصحيح: توليد معرف الجذر أولاً لتمريره إلى TreeOfThought
         root_node_id = self.generate_node_id(tree_id, root_content)
-        
+
         tree = TreeOfThought(tree_id=tree_id, problem=problem, root_id=root_node_id, metadata=metadata or {})
-        
+
         root_node = ThoughtNode(
             node_id=root_node_id,
             content=root_content, reasoning=root_reasoning, score=1.0, parent_id=None
@@ -114,7 +114,7 @@ class TreeOfThoughtEngine:
         tree = self.trees[tree_id]
         if parent_node_id not in tree.nodes:
             raise ValueError(f"Node {parent_node_id} not found")
-        
+
         child_ids = []
         for exp in expansions:
             node = ThoughtNode(
@@ -131,7 +131,7 @@ class TreeOfThoughtEngine:
         if tree_id not in self.trees:
             raise ValueError(f"Tree {tree_id} not found")
         tree = self.trees[tree_id]
-        
+
         to_remove = [nid for nid, node in tree.nodes.items() if node.score < threshold and nid != tree.root_id]
         for nid in to_remove:
             parent_id = tree.nodes[nid].parent_id
@@ -145,24 +145,24 @@ class TreeOfThoughtEngine:
         if tree_id not in self.trees:
             raise ValueError(f"Tree {tree_id} not found")
         tree = self.trees[tree_id]
-        
+
         paths = []
         queue = [[tree.root_id]]
-        
+
         while queue:
             current_path = queue.pop(0)
             current_node_id = current_path[-1]
             current_node = tree.nodes[current_node_id]
-            
+
             if current_node.is_terminal or not current_node.children_ids:
                 paths.append(current_path)
             else:
                 for child_id in current_node.children_ids:
                     queue.append(current_path + [child_id])
-        
+
         if not paths:
             return [tree.root_id]
-            
+
         best_path = max(paths, key=lambda p: sum(tree.nodes[nid].score for nid in p) / len(p))
         tree.set_best_path(best_path)
         return best_path

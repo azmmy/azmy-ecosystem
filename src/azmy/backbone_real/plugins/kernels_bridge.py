@@ -68,10 +68,10 @@ def permissions_to_capabilities(perms: frozenset[str]) -> frozenset[KernelCapabi
 
 class KernelsBridge:
     """جسر يربط AddonRegistry (plugins) بـ AddonIsolationRegistry (kernels).
-    
+
     يسمح بتسجيل الإضافات في النظامين معاً مع تحويل الصلاحيات تلقائياً.
     """
-    
+
     def __init__(
         self,
         plugins_registry: AddonRegistry,
@@ -79,19 +79,19 @@ class KernelsBridge:
     ) -> None:
         self._plugins_registry = plugins_registry
         self._kernels_registry = kernels_registry
-    
+
     @property
     def plugins_registry(self) -> AddonRegistry:
         return self._plugins_registry
-    
+
     @property
     def kernels_registry(self) -> Any:
         return self._kernels_registry
-    
+
     def set_kernels_registry(self, registry: Any) -> None:
         """ربط kernels registry بالجسر."""
         self._kernels_registry = registry
-    
+
     def register_in_both(
         self,
         addon_id: str,
@@ -100,7 +100,7 @@ class KernelsBridge:
         capabilities: frozenset[KernelCapability],
     ) -> Dict[str, Any]:
         """تسجيل إضافة في النظامين معاً.
-        
+
         Returns:
             dict مع 'plugins_record' و 'kernels_spec' (إن وُجد kernels_registry)
         """
@@ -111,9 +111,9 @@ class KernelsBridge:
             requested_capabilities=capabilities,
         )
         plugins_record = self._plugins_registry.register(manifest, handler)
-        
+
         result: Dict[str, Any] = {"plugins_record": plugins_record}
-        
+
         # 2. التسجيل في kernels (إن وُجد)
         if self._kernels_registry is not None:
             permissions = capabilities_to_permissions(capabilities)
@@ -127,9 +127,9 @@ class KernelsBridge:
                 result["kernels_spec"] = kernels_spec
             except Exception as e:
                 result["kernels_error"] = str(e)
-        
+
         return result
-    
+
     def execute_in_plugins(
         self,
         kernel_id: str,
@@ -138,7 +138,7 @@ class KernelsBridge:
     ) -> Any:
         """تنفيذ إضافة في plugins registry."""
         return self._plugins_registry.execute(kernel_id, addon_id, payload)
-    
+
     def execute_in_kernels(
         self,
         kernel_id: str,
@@ -161,10 +161,10 @@ class KernelsBridge:
 
 class UnifiedGateway:
     """بوابة موحدة تربط GatewayAddonBridge (plugins) بـ AgentAPIGateway (kernels).
-    
+
     تفضل plugins registry إذا كان متاحاً، وإلا تستخدم kernels registry.
     """
-    
+
     def __init__(
         self,
         plugins_registry: AddonRegistry,
@@ -172,11 +172,11 @@ class UnifiedGateway:
     ) -> None:
         self._plugins_registry = plugins_registry
         self._kernels_gateway = kernels_gateway
-    
+
     def set_kernels_gateway(self, gateway: Any) -> None:
         """ربط kernels gateway."""
         self._kernels_gateway = gateway
-    
+
     def dispatch(
         self,
         kernel_id: str,
@@ -185,7 +185,7 @@ class UnifiedGateway:
         prefer_kernels: bool = False,
     ) -> Dict[str, Any]:
         """تمرير طلب عبر البوابة المناسبة.
-        
+
         Args:
             prefer_kernels: إذا True، يفضل kernels gateway إن وُجد
         """
@@ -206,7 +206,7 @@ class UnifiedGateway:
                 return {"source": "kernels", "status": "dispatched"}
             except Exception as e:
                 return {"source": "kernels", "error": str(e)}
-        
+
         # fallback إلى plugins
         from .integration import GatewayAddonBridge
         bridge = GatewayAddonBridge(self._plugins_registry, kernel_id=kernel_id)
@@ -219,16 +219,16 @@ class UnifiedGateway:
 
 def create_unified_system() -> Dict[str, Any]:
     """إنشاء نظام متكامل مع plugins و kernels (إن وُجد).
-    
+
     Returns:
         dict مع 'bridge', 'gateway', 'plugins_registry'
     """
     from .integration import build_five_kernels_registry
-    
+
     plugins_registry = build_five_kernels_registry()
     bridge = KernelsBridge(plugins_registry=plugins_registry)
     gateway = UnifiedGateway(plugins_registry=plugins_registry)
-    
+
     # محاولة استيراد kernels (اختياري)
     try:
         from ..kernels import AddonIsolationRegistry, AgentAPIGateway
@@ -238,7 +238,7 @@ def create_unified_system() -> Dict[str, Any]:
         gateway.set_kernels_gateway(kernels_gateway)
     except ImportError:
         pass  # kernels غير متاح - نستخدم plugins فقط
-    
+
     return {
         "bridge": bridge,
         "gateway": gateway,

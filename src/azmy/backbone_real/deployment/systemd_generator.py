@@ -14,14 +14,14 @@ class DeploymentConfig:
 
 class SystemdServiceGenerator:
     """يولد ملفات systemd services آمنة مع عزل صارم"""
-    
+
     def __init__(self):
         self.logger = logging.getLogger("backbone.deployment.systemd")
-    
+
     def generate(self, config: DeploymentConfig) -> str:
         """توليد ملف systemd service آمن"""
         network_section = "PrivateNetwork=yes" if not config.enable_network else "# PrivateNetwork=no (Network enabled)"
-        
+
         service_content = f"""[Unit]
 Description=Backbone Agent: {config.agent_name}
 After=network.target
@@ -60,7 +60,7 @@ WantedBy=multi-user.target
 """
         self.logger.info(f"تم توليد ملف systemd للوكيل: {config.agent_name}")
         return service_content
-    
+
     def generate_install_script(self, config: DeploymentConfig, service_content: str) -> str:
         """توليد سكريبت تثبيت آمن"""
         script = f"""#!/bin/bash

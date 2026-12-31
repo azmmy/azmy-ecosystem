@@ -97,10 +97,10 @@ def build_five_kernels_registry() -> AddonRegistry:
     """يبني سجل الإضافات المتقدم مهيأً بالأنوية الخمس وسياساتها وحالاتها المعزولة."""
     verifier = CapabilityVerifier(policies=dict(FIVE_KERNEL_POLICIES))
     registry = AddonRegistry(verifier=verifier)
-    
+
     for kernel_id, state in FIVE_KERNEL_INITIAL_STATES.items():
         registry.set_kernel_state(kernel_id, state)
-    
+
     return registry
 
 
@@ -115,11 +115,11 @@ def create_default_addon_registry() -> AddonRegistry:
 
 class GatewayAddonBridge:
     """جسر لتمرير طلبات البوابة عبر kernel.gateway."""
-    
+
     def __init__(self, registry: AddonRegistry, kernel_id: str = "kernel.gateway") -> None:
         self._registry = registry
         self._kernel_id = kernel_id
-    
+
     def dispatch_request(self, addon_id: str, request_payload: Dict[str, Any]) -> Dict[str, Any]:
         try:
             output, ctx = self._registry.execute(
@@ -142,11 +142,11 @@ class GatewayAddonBridge:
 
 class CompilerAddonHookRunner:
     """مشغل لخطافات المترجم عبر kernel.compiler."""
-    
+
     def __init__(self, registry: AddonRegistry, kernel_id: str = "kernel.compiler") -> None:
         self._registry = registry
         self._kernel_id = kernel_id
-    
+
     def run_pass_hook(
         self, addon_id: str, ir_context: Dict[str, Any]
     ) -> tuple[Any, AddonExecutionContext]:
@@ -159,11 +159,11 @@ class CompilerAddonHookRunner:
 
 class RuntimeAddonRunner:
     """مشغل لخطافات وقت التشغيل عبر kernel.runtime."""
-    
+
     def __init__(self, registry: AddonRegistry, kernel_id: str = "kernel.runtime") -> None:
         self._registry = registry
         self._kernel_id = kernel_id
-    
+
     def execute_hook(
         self, addon_id: str, context: Dict[str, Any]
     ) -> tuple[Any, AddonExecutionContext]:
@@ -176,11 +176,11 @@ class RuntimeAddonRunner:
 
 class TelemetryAddonCollector:
     """جامع لقياسات عن بُعد عبر kernel.telemetry."""
-    
+
     def __init__(self, registry: AddonRegistry, kernel_id: str = "kernel.telemetry") -> None:
         self._registry = registry
         self._kernel_id = kernel_id
-    
+
     def collect_metric(
         self, addon_id: str, metric_name: str, value: Any
     ) -> tuple[Any, AddonExecutionContext]:

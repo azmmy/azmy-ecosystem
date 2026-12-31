@@ -20,7 +20,7 @@ class VideoAgent(BaseAgent):
         self.add_step("process", f"{self.name} handling task='{task}' for item={item}")
         target = str(item)
         ext = Path(target).suffix.lower() if isinstance(item, (str, Path)) else ""
-        
+
         # منطق مخصص حسب المهمة (محاكاة آمنة حتى تتوفر مكتبات مثل moviepy أو cv2)
         if task == "extract_frames":
             result = self._extract_frames(target)
@@ -37,7 +37,7 @@ class VideoAgent(BaseAgent):
                 "method": "simulated",
                 "note": "Install moviepy or cv2 for real video processing"
             }
-        
+
         self.make_decision(
             "processed",
             f"{self.name} completed '{task}' on {self.domain} input",

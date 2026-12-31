@@ -14,7 +14,7 @@ class DependencyNode:
     module_path: str
     imports: List[str] = field(default_factory=list)
     from_imports: List[str] = field(default_factory=list)
-    
+
     def all_dependencies(self) -> Set[str]:
         """Returns the union of all imports and from_imports."""
         return set(self.imports) | set(self.from_imports)
@@ -45,7 +45,7 @@ class DependencyGraph:
     def to_dot(self) -> str:
         """Generates Graphviz DOT format representation (text only, no library required)."""
         lines = ["digraph dependencies {", "    rankdir=LR;", '    node [shape=box, style=filled, fillcolor=lightblue];']
-        
+
         for node in self.nodes:
             safe_module = node.module_path.replace('"', '\\"')
             lines.append(f'    "{safe_module}";')
@@ -55,7 +55,7 @@ class DependencyGraph:
             for fimp in node.from_imports:
                 safe_fimp = fimp.replace('"', '\\"')
                 lines.append(f'    "{safe_module}" -> "{safe_fimp}" [style=dashed];')
-        
+
         lines.append("}")
         return "\n".join(lines)
 

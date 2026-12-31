@@ -183,7 +183,7 @@ class SystemManager(BaseAgent):
                             import sys
                             import tempfile
                             import json
-                            
+
                             # نموذج سكربت ثابت تماماً (Static) لمنع حقن الكود
                             script_content = '''
 import json
@@ -196,17 +196,17 @@ try:
     cls = getattr(mod, payload["class_name"])
     agent = cls()
     method = getattr(agent, payload["method"])
-    
+
     result = method(payload["item"], task=payload["task"])
     print(json.dumps({"ok": True, "result": result}, ensure_ascii=False, default=str))
 except Exception as e:
     print(json.dumps({"ok": False, "error": str(e), "error_type": type(e).__name__}, ensure_ascii=False))
 '''
-                            
+
                             with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False, encoding='utf-8') as f:
                                 f.write(script_content)
                                 script_path = f.name
-                            
+
                             try:
                                 filtered_env = active_policy.filter_env(dict(os.environ)) if active_policy else dict(os.environ)
 
@@ -214,7 +214,7 @@ except Exception as e:
                                 pkg_root = resolve_backbone_pkg_root()
                                 filtered_env["PYTHONPATH"] = pkg_root + os.pathsep + filtered_env.get("PYTHONPATH", "")
                                 timeout_val = timeout_s if timeout_s is not None else 10.0
-                                
+
                                 result = subprocess.run(
                                     [sys.executable, script_path],
                                     input=json.dumps({
@@ -229,10 +229,10 @@ except Exception as e:
                                     timeout=timeout_val,
                                     env=filtered_env,
                                 )
-                                
+
                                 if result.returncode != 0:
                                     return {"error": result.stderr, "error_type": "ExecutionError"}
-                                
+
                                 try:
                                     output = json.loads(result.stdout.strip())
                                     if output.get("ok"):
@@ -241,7 +241,7 @@ except Exception as e:
                                         return {"error": output.get("error"), "error_type": output.get("error_type")}
                                 except json.JSONDecodeError:
                                     return {"error": "Invalid JSON output", "error_type": "ParseError"}
-                            
+
                             except subprocess.TimeoutExpired:
                                 return {"error": "timeout", "error_type": "TimeoutError"}
                             finally:
@@ -307,7 +307,7 @@ except Exception as e:
 
         # تسجيل نجاح workflow
         self.health_monitor.record_workflow(success=True)
-        
+
         # تسجيل نجاح workflow
         self.health_monitor.record_workflow(success=True)
 

@@ -47,7 +47,7 @@ class TaskDelegator:
     def delegate_task(self, task_id: str) -> Optional[str]:
         if task_id not in self._tasks:
             raise ValueError(f"Task {task_id} not found")
-        
+
         task = self._tasks[task_id]
         if task.status != "pending":
             raise ValueError(f"Task {task_id} is already {task.status}")
@@ -66,7 +66,7 @@ class TaskDelegator:
     def complete_task(self, task_id: str, result: Any) -> None:
         if task_id not in self._tasks:
             raise ValueError(f"Task {task_id} not found")
-        
+
         task = self._tasks[task_id]
         task.status = "completed"
         task.result = result

@@ -13,15 +13,15 @@ class AgentMetrics:
 
 class WorkflowAgentMonitor:
     """مراقب يجمع المقاييس الأمنية والأدائية دون تسريب البيانات الحساسة"""
-    
+
     def __init__(self, agent_name: str):
         self.agent_name = agent_name
         self.metrics = AgentMetrics()
         self.logger = logging.getLogger(f"backbone.monitor.{agent_name}")
-        
+
     def record_execution(self, status: str, payload_sample: Dict[str, Any] = None):
         self.metrics.total_executions += 1
-        
+
         if status == "success":
             self.metrics.successful_executions += 1
         elif status == "validation_error":
@@ -33,7 +33,7 @@ class WorkflowAgentMonitor:
         else:
             self.metrics.system_errors += 1
             self.logger.error(f"فشل تنفيذ المهمة: {self.agent_name}")
-            
+
         # تسجيل عينة آمنة من الحمولة (فقط أنواع البيانات، بدون القيم الفعلية لضمان السرية)
         if payload_sample:
             safe_sample = {k: type(v).__name__ for k, v in payload_sample.items()}
@@ -42,7 +42,7 @@ class WorkflowAgentMonitor:
     def get_secure_report(self) -> str:
         """يولد تقريراً آمناً خالياً من أي بيانات حساسة"""
         success_rate = (self.metrics.successful_executions / self.metrics.total_executions * 100) if self.metrics.total_executions > 0 else 0.0
-        
+
         report = [
             f"📊 تقرير المراقبة الآمن للوكيل: {self.agent_name}",
             "=" * 50,

@@ -15,7 +15,7 @@ class PipelineResult:
 
 class BasePipeline:
     """فئة أساسية لجميع الأنابيب."""
-    
+
     @classmethod
     def run(cls, **kwargs) -> PipelineResult:
         """تنفيذ الأنبوب — يجب تطبيقه في الفئات الفرعية."""

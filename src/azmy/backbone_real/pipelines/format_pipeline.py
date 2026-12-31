@@ -56,7 +56,7 @@ class FormatPipeline(BasePipeline):
             return FormatReport(status="tool_missing", stderr=stderr, duration_seconds=duration)
 
         report = FormatReport(stdout=stdout, stderr=stderr, duration_seconds=duration, status="ok")
-        
+
         # black يعيد 0 إذا كان كل شيء منسقاً، و 1 إذا كان هناك ملفات تحتاج تنسيقاً
         # في كلا الحالتين نعتبر العملية "ناجحة" من ناحية عدم انهيار الأنبوب
         import re
@@ -65,9 +65,9 @@ class FormatPipeline(BasePipeline):
             report.files_formatted = int(match.group(1))
         elif "would reformat" in stdout:
             report.files_formatted = 1 # تقدير تقريبي
-            
+
         match2 = re.search(r"(\d+) files? would be left unchanged", stdout)
         if match2:
             report.files_left_unchanged = int(match2.group(1))
-            
+
         return report

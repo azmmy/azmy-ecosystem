@@ -9,13 +9,13 @@ from datetime import datetime
 class AgentMemory:
     """ذاكرة الوكيل — سياق خطواته فقط."""
     data: Dict[str, Any] = field(default_factory=dict)
-    
+
     def save(self, key: str, value: Any) -> None:
         self.data[key] = value
-    
+
     def load(self, key: str, default: Any = None) -> Any:
         return self.data.get(key, default)
-    
+
     def clear(self) -> None:
         self.data.clear()
 
@@ -41,7 +41,7 @@ class AgentDecision:
 
 class BaseAgent:
     """الفئة الأساسية — بنية فقط، لا منطق تنفيذ."""
-    
+
     def __init__(self, name: str, llm_client: Any = None):
         self.name = name
         self.memory = AgentMemory()
@@ -68,11 +68,11 @@ class BaseAgent:
     def is_llm_available(self) -> bool:
         """هل LLM متاح؟"""
         return self.llm_client is not None and getattr(self.llm_client, "is_available", lambda: False)()
-    
+
     def add_step(self, name: str, action: str, result: Any = None, success: bool = True) -> None:
         step = AgentStep(name=name, action=action, result=result, success=success)
         self.steps.append(step)
-    
+
     def make_decision(self, action: str, reason: str, confidence: float = 1.0, **metadata) -> AgentDecision:
         decision = AgentDecision(
             action=action,
@@ -82,11 +82,11 @@ class BaseAgent:
         )
         self.decisions.append(decision)
         return decision
-    
+
     async def run(self, input_data: Any) -> Any:
         """يجب تطبيقه في الفئات الفرعية."""
         raise NotImplementedError("يجب تطبيق run() في الفئات الفرعية")
-    
+
     def get_status(self) -> Dict[str, Any]:
         return {
             "name": self.name,

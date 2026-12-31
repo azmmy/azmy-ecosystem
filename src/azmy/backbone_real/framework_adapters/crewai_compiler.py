@@ -9,7 +9,7 @@ class CrewAICompiler:
     def generate_agent_code(self, name: str, role: str, goal: str, backstory: str, tools: list) -> str:
         """توليد كود وكيل CrewAI"""
         tools_str = ", ".join([f"get_{t.lower().replace(' ', '_')}_tool()" for t in tools]) if tools else "[]"
-        
+
         return textwrap.dedent(f'''
         from crewai import Agent
 

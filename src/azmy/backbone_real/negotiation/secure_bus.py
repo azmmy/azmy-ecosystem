@@ -44,14 +44,14 @@ class SecureNegotiationBus:
 
         self._agents: Dict[str, AgentRegistration] = {}
         self._agent_keys: Dict[str, bytes] = {}  # Wave 98: مفاتيح الوكلاء
-        
+
         # Wave 98: حماية Replay
         self._seen_message_ids: deque = deque(maxlen=10000)
 
         self._executor = ThreadPoolExecutor(max_workers=2)
         self._queues: Dict[str, asyncio.Queue] = {}
         self._lock = asyncio.Lock()
-        
+
         # المقاييس مطابقة تماماً لتوقعات الاختبارات + إضافات Wave 98
         self._metrics = {
             "messages_sent": 0,
@@ -71,7 +71,7 @@ class SecureNegotiationBus:
         self._agents[agent_id] = AgentRegistration(agent_id=agent_id, agent_secret=agent_secret)
         if agent_secret:
             self._agent_keys[agent_id] = agent_secret
-            
+
         self._queues[agent_id] = asyncio.Queue(maxsize=100)
         self.logger.info(f"تم تسجيل الوكيل: {agent_id}")
         return True
@@ -119,7 +119,7 @@ class SecureNegotiationBus:
         else:
             # التوافق مع الرسائل القديمة الموقعة بمفتاح الناقل
             expected = hmac.new(self.bus_secret, message.get_signable_content().encode('utf-8'), hashlib.sha256).hexdigest()
-            
+
         return hmac.compare_digest(expected, message.signature)
 
     def _has_registered_secret(self, sender_id: str) -> bool:
@@ -192,7 +192,7 @@ class SecureNegotiationBus:
 
         try:
             message = await asyncio.wait_for(self._queues[agent_id].get(), timeout=timeout)
-            
+
             loop = asyncio.get_event_loop()
             is_valid = await loop.run_in_executor(None, self._verify_signature_sync, message)
 

@@ -18,7 +18,7 @@ class LlamaIndexCompiler:
             }
             if param.get("required", True):
                 required.append(param["name"])
-                
+
         spec = {
             "name": name,
             "description": description,

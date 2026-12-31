@@ -149,4 +149,3 @@ class AddonRegistry:
             _record_metric(kernel_id, addon_id, "failed",
                            (_time.time() - _start) * 1000, str(e))
             raise
-

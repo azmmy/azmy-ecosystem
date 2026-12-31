@@ -22,7 +22,7 @@ class JITAutoTuner:
         self.graph = graph
 
     """Analyzes compute graphs and recommends optimal execution parameters."""
-    
+
     def tune(self, graph: ComputeGraph) -> TuningRecommendation:
         """Analyze the graph and return tuning recommendations."""
         if not graph or not graph.nodes:
@@ -83,7 +83,7 @@ class JITAutoTuner:
         # Inject tuning metadata into the generated code as comments/pragmas
         pragma = f"// AUTO-TUNED: block={rec.block_size}, grid={rec.grid_size}, unroll={rec.unroll_factor}\n"
         pragma += f"// REASON: {rec.reasoning}\n"
-        
+
         # Assuming codegen_instance has a generate() method (we will integrate this cleanly)
         original_code = codegen_instance.generate()
         return pragma + original_code

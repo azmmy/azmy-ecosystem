@@ -6,22 +6,22 @@ from typing import List, Any
 class InputSplitter(BaseAgent):
     """يقسم المدخلات المركبة إلى عناصر فردية للمعالجة."""
     __test__ = False
-    
+
     def __init__(self):
         super().__init__(name="InputSplitter")
-        
+
     def split(self, inputs: Any) -> List[Any]:
         """
         تقسيم المدخلات.
-        
+
         Args:
             inputs: المدخلات (قد تكون قائمة، قاموساً، أو عنصراً واحداً).
-            
+
         Returns:
             قائمة بالعناصر الفردية.
         """
         self.add_step("split_inputs", f"Processing input type: {type(inputs).__name__}")
-        
+
         if isinstance(inputs, list):
             self.make_decision("split_list", f"Split {len(inputs)} items", confidence=1.0)
             return inputs

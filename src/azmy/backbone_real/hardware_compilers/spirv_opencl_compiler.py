@@ -15,7 +15,7 @@ class Kernel:
 class SPIRV_OpenCL_Compiler:
     def __init__(self):
         self._kernels: List[Kernel] = []
-    
+
     def add_matmul_kernel(self, name: str = "matmul_kernel") -> None:
         """إضافة نواة ضرب مصفوفات"""
         kernel = Kernel(
@@ -37,7 +37,7 @@ class SPIRV_OpenCL_Compiler:
 """
         )
         self._kernels.append(kernel)
-    
+
     def compile_to_opencl_c(self) -> str:
         """تجميع إلى كود OpenCL C"""
         lines = []
@@ -48,7 +48,7 @@ class SPIRV_OpenCL_Compiler:
             lines.append("}")
             lines.append("")
         return "\n".join(lines)
-    
+
     def get_kernel_count(self) -> int:
         """الحصول على عدد الأنوية"""
         return len(self._kernels)

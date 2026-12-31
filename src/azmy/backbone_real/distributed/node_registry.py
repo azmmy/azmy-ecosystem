@@ -17,7 +17,7 @@ class NodeInfo:
 
 class NodeRegistry:
     """سجل آمن للعقد في العنقود الموزع"""
-    
+
     def __init__(self):
         self.logger = logging.getLogger("backbone.distributed.registry")
         self._nodes: Dict[str, NodeInfo] = {}
@@ -26,13 +26,13 @@ class NodeRegistry:
         self._local_public_key_hash = hashlib.sha256(
             f"backbone_node_{self._local_node_id}".encode()
         ).hexdigest()
-    
+
     def get_local_node_id(self) -> str:
         return self._local_node_id
-    
+
     def get_local_public_key_hash(self) -> str:
         return self._local_public_key_hash
-    
+
     def register_node(self, node_id: str, public_key_hash: str, address: str, port: int) -> bool:
         """تسجيل عقدة جديدة في السجل"""
         if node_id == self._local_node_id:
@@ -41,7 +41,7 @@ class NodeRegistry:
         if not public_key_hash or len(public_key_hash) != 64:
             self.logger.error(f"بصمة مفتاح غير صالحة من العقدة: {node_id}")
             return False
-        
+
         self._nodes[node_id] = NodeInfo(
             node_id=node_id,
             public_key_hash=public_key_hash,
@@ -51,7 +51,7 @@ class NodeRegistry:
         )
         self.logger.info(f"تم تسجيل العقدة: {node_id}")
         return True
-    
+
     def get_active_nodes(self, timeout_seconds: float = 60.0) -> List[NodeInfo]:
         """الحصول على العقد النشطة فقط"""
         current_time = time.time()
@@ -59,14 +59,14 @@ class NodeRegistry:
             node for node in self._nodes.values()
             if (current_time - node.last_seen) < timeout_seconds
         ]
-    
+
     def update_node_heartbeat(self, node_id: str) -> bool:
         """تحديث وقت آخر رؤية للعقدة"""
         if node_id in self._nodes:
             self._nodes[node_id].last_seen = time.time()
             return True
         return False
-    
+
     def remove_node(self, node_id: str) -> bool:
         """إزالة عقدة من السجل"""
         if node_id in self._nodes:

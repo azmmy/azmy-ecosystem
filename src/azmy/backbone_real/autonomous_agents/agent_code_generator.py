@@ -42,7 +42,7 @@ class AgentCodeGenerator:
             agent_name: str = "{spec.name}"
             capabilities: List[str] = field(default_factory=lambda: [{capabilities_str}])
             permissions: Dict[str, Any] = field(default_factory=lambda: {spec.permissions})
-            
+
             def validate_input(self, kwargs: Dict[str, Any]) -> bool:
                 """التحقق من صحة المدخلات"""
                 return True  # يمكن توسيعه لاحقاً
@@ -57,7 +57,7 @@ class AgentCodeGenerator:
                 """أداة {tool}"""
                 return {{"status": "executed", "tool": "{tool}", "args": kwargs}}
             ''').strip())
-        
+
         return "\n\n".join(tools_code) if tools_code else "# No tools defined"
 
     def _generate_agent_class(self, spec: AgentSpec) -> str:
@@ -65,18 +65,18 @@ class AgentCodeGenerator:
         return textwrap.dedent(f'''
         class {spec.name.capitalize()}Agent:
             """وكيل {spec.name}"""
-            
+
             def __init__(self):
                 self.contract = {spec.name.capitalize()}Contract()
                 self.tools = [{tools_list}]
-            
+
             def execute(self, task: str, **kwargs) -> Dict[str, Any]:
                 """تنفيذ مهمة"""
                 if not self.contract.validate_input(kwargs):
                     return {{"status": "error", "message": "Invalid input"}}
-                
+
                 return {{"status": "success", "task": task, "result": kwargs}}
-            
+
             def get_capabilities(self) -> List[str]:
                 """الحصول على قدرات الوكيل"""
                 return self.contract.capabilities
@@ -85,17 +85,17 @@ class AgentCodeGenerator:
     def _generate_tests(self, spec: AgentSpec) -> str:
         return textwrap.dedent(f'''
         # === اختبارات الوكيل {spec.name} ===
-        
+
         def test_{spec.name}_contract():
             contract = {spec.name.capitalize()}Contract()
             assert contract.agent_name == "{spec.name}"
             assert len(contract.capabilities) > 0
-        
+
         def test_{spec.name}_execution():
             agent = {spec.name.capitalize()}Agent()
             result = agent.execute("test_task", param="value")
             assert result["status"] == "success"
-        
+
         def test_{spec.name}_capabilities():
             agent = {spec.name.capitalize()}Agent()
             caps = agent.get_capabilities()

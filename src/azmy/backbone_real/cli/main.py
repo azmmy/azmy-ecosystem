@@ -23,21 +23,21 @@ def create_parser() -> argparse.ArgumentParser:
         description="Backbone Agents CLI — إدارة ومراقبة النظام",
     )
     subparsers = parser.add_subparsers(dest="command", help="الأوامر المتاحة")
-    
+
     # parent parser للخيارات العامة
     parent = argparse.ArgumentParser(add_help=False)
     parent.add_argument("--api-url", default=DEFAULT_API_URL, help="عنوان API Gateway")
     parent.add_argument("--token", default=None, help="Bearer token")
-    
+
     subparsers.add_parser("status", parents=[parent], help="عرض حالة النظام")
     subparsers.add_parser("agents", parents=[parent], help="عرض قائمة الوكلاء")
-    
+
     logs_parser = subparsers.add_parser("logs", parents=[parent], help="عرض آخر التتبعات")
     logs_parser.add_argument("--limit", type=int, default=20, help="عدد التتبعات")
-    
+
     metrics_parser = subparsers.add_parser("metrics", parents=[parent], help="مقاسات وكيل محدد")
     metrics_parser.add_argument("agent_id", help="معرف الوكيل")
-    
+
     cache_parser = subparsers.add_parser("cache", help="إحصائيات ومسح Semantic Cache")
     cache_parser.add_argument("action", nargs="?", default="stats", choices=["stats", "clear", "list"], help="الإجراء")
 
@@ -55,22 +55,22 @@ def create_parser() -> argparse.ArgumentParser:
     gen_parser = subparsers.add_parser("generate", help="إنشاء وكيل جديد")
     gen_parser.add_argument("name", help="اسم الوكيل")
     gen_parser.add_argument("--capabilities", default="", help="القدرات")
-    
+
     return parser
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = create_parser()
     args = parser.parse_args(argv)
-    
+
     if not args.command:
         parser.print_help()
         return 1
-    
+
     try:
         api_url = getattr(args, "api_url", DEFAULT_API_URL)
         token = getattr(args, "token", None)
-        
+
         if args.command == "status":
             return cmd_status(api_url, token)
         elif args.command == "agents":

@@ -46,7 +46,7 @@ class TriageCareSafetyGatePattern(BaseGatePattern):
         checks: List[HealthSafetyCheck] = []
         subject = " ".join(brief.subject_label.split()).strip()
         complaint = " ".join(brief.chief_complaint.split()).strip()
-        
+
         combined_text = " ".join([complaint, brief.notes, *brief.red_flag_symptoms]).lower()
         if any(kw in combined_text for kw in self.CRITICAL_KEYWORDS):
             checks.append(HealthSafetyCheck(
@@ -54,7 +54,7 @@ class TriageCareSafetyGatePattern(BaseGatePattern):
                 severity="blocking",
                 message="Critical red-flag symptom detected; immediate emergency escalation required.",
             ))
-            
+
         if brief.duration_hours is not None and brief.duration_hours < 0:
             checks.append(HealthSafetyCheck(
                 code="INVALID_DURATION",
@@ -68,10 +68,10 @@ class TriageCareSafetyGatePattern(BaseGatePattern):
                 severity="warning",
                 message="Current medications or allergies not noted; verify before care steps.",
             ))
-            
+
         duration_str = f" | Duration: {brief.duration_hours:g}h" if brief.duration_hours is not None and brief.duration_hours >= 0 else ""
         guidance_summary = f"[{mode.upper()}] Subject: {subject}{duration_str} | Summary: {complaint} | Non-diagnostic informational guidance only."
-        
+
         return guidance_summary, checks
 
 
@@ -88,7 +88,7 @@ class MedicalHealthAgent:
             raise ValueError("subject_label cannot be empty")
         if not brief.chief_complaint or not brief.chief_complaint.strip():
             raise ValueError("chief_complaint cannot be empty")
-            
+
         mode = self.pattern.normalize_mode(brief.mode)
         summary, raw_checks = self.pattern.build(brief, mode)
         status, decision, all_checks = self.pattern.gate(raw_checks)

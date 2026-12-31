@@ -35,7 +35,7 @@ class DatabaseGateway(BaseGateway):
     def execute(self, query: str, params: tuple = ()) -> Dict[str, Any]:
         if not self._conn:
             self.connect()
-        
+
         cursor = self._conn.cursor()
         try:
             cursor.execute(query, params)

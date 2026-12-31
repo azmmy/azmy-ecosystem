@@ -31,27 +31,27 @@ def _is_restricted_environment() -> bool:
 
 class SandboxRunner:
     """يشغل دوال المعالجة داخل بيئة معزولة بقيود صارمة على الموارد"""
-    
+
     def __init__(self, max_memory_mb: int = 100, max_time_seconds: int = 10):
         self.max_memory_bytes = max_memory_mb * 1024 * 1024
         self.max_time_seconds = max_time_seconds
         self.logger = logging.getLogger("backbone.multimodal.sandbox")
         self._memory_limits_supported = not _is_restricted_environment()
-        
+
         if not self._memory_limits_supported:
             self.logger.info("بيئة مقيدة (Android/Termux): تعطيل RLIMIT_AS لمنع انهيار Bionic Linker")
-        
+
     def execute(self, func: Callable, *args, **kwargs) -> SandboxResult:
         # فرض قيود الوقت (آمن ومستقر دائماً)
         def timeout_handler(signum, frame):
             raise TimeoutError("Sandbox execution time exceeded")
-            
+
         old_handler = signal.signal(signal.SIGALRM, timeout_handler)
         signal.alarm(self.max_time_seconds)
-        
+
         memory_applied = False
         original_limits = None
-        
+
         # تطبيق RLIMIT_AS فقط في البيئات المدعومة
         if self._memory_limits_supported:
             try:
@@ -64,7 +64,7 @@ class SandboxRunner:
             except Exception as e:
                 self.logger.warning(f"تعذر تطبيق حدود الذاكرة: {e}")
                 self._memory_limits_supported = False
-                
+
         try:
             result = func(*args, **kwargs)
             return SandboxResult(True, result)
@@ -77,7 +77,7 @@ class SandboxRunner:
         finally:
             signal.alarm(0)
             signal.signal(signal.SIGALRM, old_handler)
-            
+
             if memory_applied and original_limits is not None:
                 try:
                     import resource

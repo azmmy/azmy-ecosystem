@@ -16,21 +16,21 @@ class SecretsDetector:
         "token": re.compile(r"(token|api[_-]?key|secret|password)", re.IGNORECASE),
         "placeholder": re.compile(r"^(hosturl|token|bucket|org)$", re.IGNORECASE)
     }
-    
+
     def __init__(self):
         self.findings: List[SecretFinding] = []
-    
+
     def detect(self, workflow_data: Dict[str, Any]) -> List[SecretFinding]:
         self.findings = []
         for node in workflow_data.get("nodes", []):
             node_name = str(node.get("name", "Unknown"))
             parameters = node.get("parameters", {})
             values_section = parameters.get("values", {})
-            
+
             for item in values_section.get("string", []):
                 param_name = str(item.get("name", ""))
                 param_value = str(item.get("value", ""))
-                
+
                 for pattern_name, pattern in self.SECRET_PATTERNS.items():
                     if pattern.search(param_name) or pattern.search(param_value):
                         risk = "high" if pattern_name == "token" else "medium"
@@ -43,7 +43,7 @@ class SecretsDetector:
                         ))
                         break
         return self.findings
-    
+
     def get_report(self) -> str:
         if not self.findings:
             return "✅ لم يتم اكتشاف أي أسرار أو بيانات حساسة."

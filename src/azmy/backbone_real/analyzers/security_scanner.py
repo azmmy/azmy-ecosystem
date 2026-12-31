@@ -70,7 +70,7 @@ class _SecurityVisitor(ast.NodeVisitor):
         # Check for unsafe execution: eval, exec
         if isinstance(node.func, ast.Name) and node.func.id in ('eval', 'exec'):
             self._add_finding("HIGH", "B307", f"Use of unsafe function '{node.func.id}'", node)
-        
+
         # Check for subprocess with shell=True
         if isinstance(node.func, ast.Attribute) and node.func.attr in ('call', 'run', 'Popen'):
             for kw in node.keywords:
@@ -95,7 +95,7 @@ class _SecurityVisitor(ast.NodeVisitor):
             if re.search(pattern, line_text):
                 self._add_finding("HIGH", "B105", "Potential hardcoded secret detected", node)
                 break
-        
+
         self.generic_visit(node)
 
 def scan_code(source: str, file_path: str = "<string>") -> SecurityReport:
@@ -114,7 +114,7 @@ def scan_code(source: str, file_path: str = "<string>") -> SecurityReport:
         findings=visitor.findings,
         total_findings=len(visitor.findings)
     )
-    
+
     for f in visitor.findings:
         if f.severity == "HIGH":
             report.high_severity += 1
@@ -122,7 +122,7 @@ def scan_code(source: str, file_path: str = "<string>") -> SecurityReport:
             report.medium_severity += 1
         else:
             report.low_severity += 1
-            
+
     return report
 
 def scan_file(file_path: str) -> SecurityReport:

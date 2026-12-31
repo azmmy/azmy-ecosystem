@@ -26,21 +26,21 @@ class HealthMonitorAgent(BaseAgent):
     def check_system(self, system_state: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
         فحص شامل لصحة النظام.
-        
+
         Args:
             system_state: حالة النظام (اختياري)
-        
+
         Returns:
             تقرير شامل بالصحة
         """
         self.add_step("check_system", "Evaluating system health")
-        
+
         # جمع المقاييس
         metrics = self._collect_metrics()
-        
+
         # تقييم الصحة
         is_healthy = self._evaluate_health(metrics, system_state)
-        
+
         report = {
             "healthy": is_healthy,
             "message": "System is healthy" if is_healthy else "System needs attention",
@@ -51,16 +51,16 @@ class HealthMonitorAgent(BaseAgent):
             "error_count": self._error_count,
             "specialist_calls": self._specialist_calls,
         }
-        
+
         self._last_check = report
-        
+
         if is_healthy:
             self.make_decision("system_healthy", "All systems operational", confidence=1.0)
             logger.info("System health check: HEALTHY")
         else:
             self.make_decision("system_unhealthy", "System needs attention", confidence=1.0)
             logger.warning("System health check: UNHEALTHY")
-        
+
         return report
 
     def _collect_metrics(self) -> Dict[str, Any]:
@@ -71,7 +71,7 @@ class HealthMonitorAgent(BaseAgent):
             random_available = True
         except Exception:
             random_available = False
-        
+
         # التحقق من مساحة القرص (إذا كان متاحاً)
         try:
             stat = os.statvfs(os.path.expanduser("~"))
@@ -82,7 +82,7 @@ class HealthMonitorAgent(BaseAgent):
             disk_free_mb = None
             disk_total_mb = None
             disk_usage_percent = None
-        
+
         return {
             "random_available": random_available,
             "disk_free_mb": disk_free_mb,
@@ -101,17 +101,17 @@ class HealthMonitorAgent(BaseAgent):
         if system_state and isinstance(system_state, dict):
             if system_state.get("status") != "healthy":
                 return False
-        
+
         # التحقق من المقاييس الحرجة
         if not metrics.get("random_available"):
             return False
-        
+
         # التحقق من مساحة القرص (تحذير إذا أقل من 100MB)
         disk_free = metrics.get("disk_free_mb")
         if disk_free is not None and disk_free < 100:
             logger.warning(f"Low disk space: {disk_free:.2f} MB free")
             return False
-        
+
         return True
 
     def record_workflow(self, success: bool = True) -> None:

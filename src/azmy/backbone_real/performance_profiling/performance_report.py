@@ -24,7 +24,7 @@ class PerformanceReport:
 
     def _generate_recommendations(self) -> List[str]:
         recommendations = []
-        
+
         # تحليل زمن التنفيذ (عتبة: 100ms متوسط)
         for func, metrics in self.function_metrics.items():
             if metrics["calls"] > 0:
@@ -33,7 +33,7 @@ class PerformanceReport:
                     recommendations.append(
                         f"Function '{func}' has high average execution time ({avg_time:.3f}s). Consider optimization."
                     )
-        
+
         # تحليل الذاكرة (عتبة: 10MB ذروة)
         for func, metrics in self.memory_metrics.items():
             peak_mb = metrics["peak_memory_bytes"] / (1024 * 1024)
@@ -41,8 +41,8 @@ class PerformanceReport:
                 recommendations.append(
                     f"Function '{func}' has high peak memory usage ({peak_mb:.2f} MB). Consider memory optimization."
                 )
-                
+
         if not recommendations:
             recommendations.append("No significant performance issues detected.")
-            
+
         return recommendations

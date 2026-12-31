@@ -34,17 +34,17 @@ class MemoryProfiler:
                 if not self._is_started:
                     tracemalloc.start()
                     self._is_started = True
-            
+
             try:
                 result = func(*args, **kwargs)
             finally:
                 with self._lock:
                     current, peak = tracemalloc.get_traced_memory()
                     func_name = func.__name__
-                    
+
                     if func_name not in self._metrics:
                         self._metrics[func_name] = {"calls": 0, "peak_memory_bytes": 0}
-                    
+
                     self._metrics[func_name]["calls"] += 1
                     self._metrics[func_name]["peak_memory_bytes"] = max(
                         self._metrics[func_name]["peak_memory_bytes"], peak

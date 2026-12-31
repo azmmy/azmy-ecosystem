@@ -90,7 +90,7 @@ async def process_item(request: ProcessRequest) -> Dict[str, Any]:
     agent = _create_agent(request.agent_type)
     if not agent:
         raise HTTPException(status_code=400, detail=f"نوع الوكيل غير مدعوم: {request.agent_type}")
-    
+
     try:
         result = agent.process(request.item, request.task)
         return {"success": True, "result": result}
@@ -104,10 +104,10 @@ async def health_check():
         from backbone_agents.agents.monitoring.health_monitor_agent import HealthMonitorAgent
     except ModuleNotFoundError:
         from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
-    
+
     monitor = HealthMonitorAgent()
     report = monitor.check_system({"status": "healthy"})
-    
+
     return {
         "status": "healthy" if report["healthy"] else "unhealthy",
         "timestamp": report["timestamp"],
@@ -126,6 +126,6 @@ async def detailed_health_check():
         from backbone_agents.agents.monitoring.health_monitor_agent import HealthMonitorAgent
     except ModuleNotFoundError:
         from azmy.backbone_real.agents.monitoring.health_monitor_agent import HealthMonitorAgent
-    
+
     monitor = HealthMonitorAgent()
     return monitor.check_system({"status": "healthy"})

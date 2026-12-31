@@ -26,7 +26,7 @@ class ReverseEngine:
                 # تجنب تكرار الدوال داخل الفئات إذا أردنا فصلها، أو نتركها هنا للدوال العامة
                 if not any(node.name in c["methods"] for c in self.classes):
                     self.functions.append(node.name)
-                    
+
         return {
             "classes": self.classes,
             "functions": self.functions,

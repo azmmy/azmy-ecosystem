@@ -30,7 +30,7 @@ class PatternRecognizer:
     def get_top_patterns(self, limit: int = 5) -> List[Pattern]:
         if self._total_sequences == 0:
             return []
-        
+
         top_n_grams = self._n_grams.most_common(limit)
         return [
             Pattern(

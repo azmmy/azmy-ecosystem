@@ -25,7 +25,7 @@ def parse(source_code: str) -> dict:
 
     agents = []
     router_info = None
-    
+
     for node in ast.walk(tree):
         if isinstance(node, ast.FunctionDef) and node.name.endswith("_node"):
             role = node.name[:-5]
@@ -85,7 +85,7 @@ def _parse_scopes_semantically(docstring: str | None) -> dict:
     """Robustly parse in_scope and out_of_scope from docstring structure."""
     in_scope = []
     out_of_scope = []
-    
+
     if not docstring:
         return {"in_scope": in_scope, "out_of_scope": out_of_scope}
 
@@ -95,7 +95,7 @@ def _parse_scopes_semantically(docstring: str | None) -> dict:
 
     for line in docstring.split('\n'):
         line_lower = line.strip().lower()
-        
+
         # Detect section headers
         if any(kw in line_lower for kw in keywords_in):
             current_section = "in_scope"

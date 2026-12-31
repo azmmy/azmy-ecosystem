@@ -28,14 +28,14 @@ class FunctionProfiler:
                 end_time = time.perf_counter()
                 duration = end_time - start_time
                 func_name = func.__name__
-                
+
                 with self._lock:
                     if func_name not in self._metrics:
                         self._metrics[func_name] = {
                             "calls": 0, "total_time": 0.0, 
                             "max_time": 0.0, "errors": 0
                         }
-                    
+
                     self._metrics[func_name]["calls"] += 1
                     self._metrics[func_name]["total_time"] += duration
                     self._metrics[func_name]["max_time"] = max(
@@ -43,7 +43,7 @@ class FunctionProfiler:
                     )
                     if status != "success":
                         self._metrics[func_name]["errors"] += 1
-                        
+
             return result
         return wrapper
 

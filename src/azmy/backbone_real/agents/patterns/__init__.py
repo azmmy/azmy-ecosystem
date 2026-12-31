@@ -46,7 +46,7 @@ from .specialist_ref import SpecialistRef
 
 def bootstrap_default_patterns(registry: PatternRegistry) -> None:
     """تسجيل الباترنز الافتراضية مع مراجع الوكلاء للتحميل الكسول (Lazy Loading)."""
-    
+
     # 1. النمط الطبي
     registry.register_pattern(PatternSpec(
         name="medical_pattern",
@@ -63,7 +63,7 @@ def bootstrap_default_patterns(registry: PatternRegistry) -> None:
             )),
         }
     ))
-    
+
     # 2. النمط الدفاعي
     registry.register_pattern(PatternSpec(
         name="defense_pattern",
@@ -80,5 +80,5 @@ def bootstrap_default_patterns(registry: PatternRegistry) -> None:
             )),
         }
     ))
-    
+
     # يمكن إضافة التعليم، المال، والقانون بنفس النمط هنا...

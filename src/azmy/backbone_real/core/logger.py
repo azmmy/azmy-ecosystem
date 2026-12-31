@@ -11,7 +11,7 @@ from typing import Any, Dict, Optional
 
 class StructuredLogger:
     """Lightweight, JSON-based logger for backbone agents."""
-    
+
     def __init__(self, name: str, log_file: Optional[str] = None):
         self.name = name
         self.log_file = Path(log_file) if log_file else None
@@ -27,10 +27,10 @@ class StructuredLogger:
         }
         # Safely merge extra kwargs, converting non-serializable objects to string
         record.update({k: str(v) if not isinstance(v, (str, int, float, bool, list, dict, type(None))) else v for k, v in kwargs.items()})
-        
+
         json_line = json.dumps(record, ensure_ascii=False)
         print(json_line, file=sys.stderr)
-        
+
         if self.log_file:
             with self.log_file.open("a", encoding="utf-8") as f:
                 f.write(json_line + "\n")

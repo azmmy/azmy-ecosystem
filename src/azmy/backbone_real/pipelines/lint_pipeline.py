@@ -28,14 +28,14 @@ class LintReport:
 
 class LintPipeline(BasePipeline):
     """تنفيذ أدوات الفحص النحوي في عملية فرعية معزولة."""
-    
+
     __test__ = False
 
     @classmethod
     def run(cls, target_path: Path | str, timeout: int = 30) -> LintReport:
         """
         تشغيل flake8 على المسار المستهدف.
-        
+
         Args:
             target_path: الملف أو المجلد المراد فحصه.
             timeout: مهلة التنفيذ بالثواني.
@@ -77,7 +77,7 @@ class LintPipeline(BasePipeline):
         duration = time.time() - start
         stdout = proc.stdout or ""
         stderr = proc.stderr or ""
-        
+
         # التحقق إذا كانت الأداة غير مثبتة
         if "No module named" in stderr or "not found" in stderr.lower():
             return LintReport(
@@ -86,21 +86,21 @@ class LintPipeline(BasePipeline):
                 stderr=stderr,
                 duration_seconds=duration
             )
-        
+
         report = LintReport(
             stdout=stdout,
             stderr=stderr,
             duration_seconds=duration
         )
-        
+
         # flake8 مع خيار --count يطبع عدد الأخطاء في السطر الأخير
         import re
         match = re.search(r"(\d+)\s+errors?", stdout)
         if match:
             report.errors = int(match.group(1))
-            
+
         if proc.returncode != 0 and report.errors == 0:
             # هناك أخطاء نحوية حادة (مثل E9, F63) لم تحسب في الإحصائية العادية
             report.errors = 1
-            
+
         return report

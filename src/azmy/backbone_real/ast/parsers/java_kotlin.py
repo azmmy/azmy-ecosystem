@@ -26,7 +26,7 @@ def extract_doc(text: str, end_pos: int) -> DocInfo:
     """Extracts the nearest doc comment (/** */ or ///) before a given position."""
     preceding_text = text[:end_pos].rstrip()
     lines = preceding_text.split('\n')
-    
+
     doc_lines = []
     for line in reversed(lines):
         stripped = line.strip()
@@ -41,7 +41,7 @@ def extract_doc(text: str, end_pos: int) -> DocInfo:
             break
         else:
             break
-            
+
     return DocInfo(description=" ".join(doc_lines).strip())
 
 def parse_java_kotlin_code(source: str) -> List[CodeEntity]:
@@ -76,7 +76,7 @@ def parse_java_kotlin_code(source: str) -> List[CodeEntity]:
                     params_str = match.group(2)
                     # Simple parameter extraction
                     params = [p.strip().split(':')[0].split(' ')[-1].strip() for p in params_str.split(',') if p.strip()]
-                    
+
                     # Distinguish between method (inside class) and top-level function (Kotlin)
                     # Heuristic: if it has a return type before the name in Java, or 'fun' in Kotlin
                     if 'fun ' in stripped or (' ' in stripped.split(name)[0] and not stripped.startswith(('public', 'private', 'protected', 'override', 'suspend'))):

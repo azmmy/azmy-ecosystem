@@ -19,17 +19,17 @@ class WorkflowAgentGenerator:
         clean_name = re.sub(r'[^a-zA-Z0-9_]', '_', workflow.name).lower()
         class_name = "".join(word.capitalize() for word in clean_name.split('_')) + "Agent"
         description = f"وكيل مستقل مولد تلقائياً من سير العمل: {workflow.name}"
-        
+
         refiner = CodeRefiner()
         refined_code = refiner.refine(transpiled.python_code)
-        
+
         has_media_processing = any(keyword in refined_code.lower() or keyword in workflow.name.lower() 
                                    for keyword in ['image', 'video', 'audio', 'png', 'jpeg', 'wav', 'mp4', 'media'])
-        
+
         media_imports = ""
         media_init = ""
         media_execute = ""
-        
+
         if has_media_processing:
             media_imports = """from backbone_agents.multimodal import IngestionGateway, SandboxRunner, LazyMediaLoader, get_native_metadata
 """
@@ -45,7 +45,7 @@ class WorkflowAgentGenerator:
                     self.logger.warning(f"رفض ملف غير آمن: {analysis.reason}")
                     self.monitor.record_execution("validation_error")
                     return {"status": "validation_error", "message": analysis.reason}
-                
+
                 # استخراج البيانات الوصفية بأمان داخل الـ Sandbox
                 meta_result = self.media_sandbox.execute(get_native_metadata, file_path, analysis.media_type.value)
                 if meta_result.success:
@@ -82,25 +82,25 @@ class {class_name}:
 {media_init}
     async def execute(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         self.logger.info(f"جاري تنفيذ الوكيل: {{self.name}}")
-        
+
         if self.task_queue.qsize() >= self.task_queue.maxsize:
             self.monitor.record_execution("rejected")
             return {{"status": "rejected", "message": "System backpressure active"}}
-            
+
         await self.task_queue.put(payload)
         try:
             clean_payload = self._payload_pool.popleft() if self._payload_pool else {{}}
             clean_payload.update(payload)
-            
+
 {media_execute}
             result = process_sensor_data(clean_payload)
-            
+
             clean_payload.clear()
             self._payload_pool.append(clean_payload)
-            
+
             if not payload.get("file_path"):
                 self.monitor.record_execution("success", payload_sample=payload)
-                
+
             return {{"status": "success", "data": result}}
         except ValueError as ve:
             self.logger.warning(f"خطأ في التحقق من البيانات: {{ve}}")

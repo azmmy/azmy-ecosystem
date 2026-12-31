@@ -16,9 +16,9 @@ class AudioAgent(BaseAgent):
         self.add_step("process", f"{self.name} handling task='{task}'")
         target = str(item)
         ext = Path(target).suffix.lower()
-        
+
         result = {"agent": self.name, "domain": self.domain, "task": task, "input": item, "extension": ext}
-        
+
         if task == "get_info" and ext == ".wav":
             try:
                 with wave.open(target, 'rb') as w:
@@ -37,6 +37,6 @@ class AudioAgent(BaseAgent):
                 "method": "simulated",
                 "note": "Install pydub/speech_recognition for advanced audio processing"
             })
-            
+
         self.make_decision("processed", f"{self.name} completed '{task}'", confidence=0.9, domain=self.domain)
         return result

@@ -38,7 +38,7 @@ class AssessMitigateEcoGatePattern(BaseGatePattern):
     def build(self, brief: EnvironmentalBrief, mode: str) -> Tuple[str, List[EnvironmentalCheck]]:
         checks: List[EnvironmentalCheck] = []
         site = " ".join(brief.site_name.split()).strip()
-        
+
         if brief.pollution_level < 0:
             raise ValueError("pollution_level cannot be negative")
 
@@ -61,9 +61,9 @@ class AssessMitigateEcoGatePattern(BaseGatePattern):
                 severity="warning",
                 message=f"Affected area ({brief.affected_area_sqkm} sqkm) is extensive.",
             ))
-            
+
         summary = f"[{mode.upper()}] Site: {site} | Type: {brief.assessment_type} | Pollution: {brief.pollution_level} | Area: {brief.affected_area_sqkm} sqkm"
-        
+
         return summary, checks
 
 
@@ -78,7 +78,7 @@ class EnvironmentalDomainAgent:
     def run(self, brief: EnvironmentalBrief) -> MitigationPlanPackage:
         if not brief.site_name or not brief.site_name.strip():
             raise ValueError("site_name cannot be empty")
-            
+
         mode = self.pattern.normalize_mode(brief.mode)
         summary, raw_checks = self.pattern.build(brief, mode)
         status, decision, all_checks = self.pattern.gate(raw_checks)

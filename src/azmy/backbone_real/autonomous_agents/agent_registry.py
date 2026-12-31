@@ -18,9 +18,9 @@ class AutonomousAgentRegistry:
         """تسجيل وكيل جديد"""
         if agent_name in self._agents:
             raise ValueError(f"Agent '{agent_name}' already registered")
-        
+
         agent_id = hashlib.sha256(f"{agent_name}:{datetime.now().isoformat()}".encode()).hexdigest()[:16]
-        
+
         self._agents[agent_name] = {
             "agent_id": agent_id,
             "name": agent_name,
@@ -28,7 +28,7 @@ class AutonomousAgentRegistry:
             "metadata": metadata or {},
             "registered_at": datetime.now().isoformat()
         }
-        
+
         return agent_id
 
     def get_agent(self, agent_name: str) -> Dict[str, Any]:

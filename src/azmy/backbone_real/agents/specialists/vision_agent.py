@@ -22,9 +22,9 @@ class VisionAgent(BaseAgent):
         self.add_step("process", f"{self.name} handling task='{task}'")
         target = str(item)
         ext = Path(target).suffix.lower()
-        
+
         result = {"agent": self.name, "domain": self.domain, "task": task, "input": item, "extension": ext}
-        
+
         if task == "get_info" and HAS_PIL and ext in [".jpg", ".jpeg", ".png"]:
             try:
                 with Image.open(target) as img:
@@ -43,6 +43,6 @@ class VisionAgent(BaseAgent):
                 "method": "simulated",
                 "note": "Install Pillow for real image analysis" if not HAS_PIL else "Task simulated"
             })
-            
+
         self.make_decision("processed", f"{self.name} completed '{task}'", confidence=0.9, domain=self.domain)
         return result

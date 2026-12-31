@@ -16,10 +16,10 @@ class GatewayRegistry:
     def get(self, name: str, **kwargs) -> BaseGateway:
         if name not in self._factories:
             raise ValueError(f"Gateway '{name}' not registered")
-        
+
         if name not in self._instances:
             self._instances[name] = self._factories[name](**kwargs)
-            
+
         return self._instances[name]
 
     def disconnect_all(self) -> None:

@@ -28,26 +28,26 @@ class SmartPlacer:
     def process_new_code(self, filename: str, content: str) -> Dict[str, Any]:
         target_path = self.route_file(filename, content)
         results = {'file': str(target_path), 'pipelines': {}}
-        
+
         if self._available_tools.get('black'):
             try:
                 from backbone_agents.pipelines import FormatPipeline
             except ModuleNotFoundError:
                 from azmy.backbone_real.pipelines import FormatPipeline
             results['pipelines']['format'] = FormatPipeline.run(target_path).status
-        
+
         if self._available_tools.get('flake8'):
             try:
                 from backbone_agents.pipelines import LintPipeline
             except ModuleNotFoundError:
                 from azmy.backbone_real.pipelines import LintPipeline
             results['pipelines']['lint'] = LintPipeline.run(target_path).status
-        
+
         try:
             from backbone_agents.pipelines import TestPipeline
         except ModuleNotFoundError:
             from azmy.backbone_real.pipelines import TestPipeline
         results['pipelines']['test'] = TestPipeline.run(project_dir=self.project_dir, timeout=30).status
-        
+
         results['success'] = all(s in ('ok', 'tool_missing') for s in results['pipelines'].values())
         return results

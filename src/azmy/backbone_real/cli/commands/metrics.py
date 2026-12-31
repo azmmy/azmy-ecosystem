@@ -11,16 +11,16 @@ def cmd_metrics(api_url: str, agent_id: str, token: Optional[str] = None) -> int
     headers = {}
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    
+
     try:
         req = urllib.request.Request(endpoint, headers=headers)
         with urllib.request.urlopen(req, timeout=5) as resp:
             data = json.loads(resp.read())
-        
+
         if 'error' in data:
             print(f"❌ Agent '{agent_id}' not found.")
             return 1
-        
+
         print(f"\n📊 Backbone Agents — Metrics for '{agent_id}'")
         print("=" * 50)
         print(f"✅ Success:      {data['tasks_completed']}")

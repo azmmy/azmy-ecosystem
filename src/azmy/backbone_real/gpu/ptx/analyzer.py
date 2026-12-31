@@ -10,18 +10,18 @@ def analyze_stalls(kernel: PTXKernel) -> Dict[str, Any]:
     """Analyzes a PTX kernel for potential stalls and hazards (e.g., Load-Use)."""
     hazards = []
     reg_last_seen = {}
-    
+
     for i, inst in enumerate(kernel.instructions):
         dest_reg = None
         if inst.operands and inst.operands[0].startswith('%') and not inst.operands[0].startswith('['):
             dest_reg = inst.operands[0]
-            
+
         read_regs = [op for op in inst.operands if op.startswith('%') and not op.startswith('[')]
         for op in inst.operands:
             bracket_match = re.search(r'\[(%[\w]+)', op)
             if bracket_match:
                 read_regs.append(bracket_match.group(1))
-                
+
         for reg in read_regs:
             if reg in reg_last_seen:
                 distance = i - reg_last_seen[reg]
@@ -34,7 +34,7 @@ def analyze_stalls(kernel: PTXKernel) -> Dict[str, Any]:
                         "distance": distance,
                         "severity": "High" if distance == 1 else "Medium"
                     })
-                    
+
         if inst.opcode == 'bar':
             if i > 0:
                 prev_inst = kernel.instructions[i-1]
@@ -46,10 +46,10 @@ def analyze_stalls(kernel: PTXKernel) -> Dict[str, Any]:
                         "details": "Barrier immediately follows memory operation",
                         "severity": "Medium"
                     })
-                    
+
         if dest_reg:
             reg_last_seen[dest_reg] = i
-            
+
     return {
         "kernel_name": kernel.name,
         "total_instructions": len(kernel.instructions),

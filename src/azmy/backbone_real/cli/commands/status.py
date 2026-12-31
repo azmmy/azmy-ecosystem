@@ -11,12 +11,12 @@ def cmd_status(api_url: str, token: Optional[str] = None) -> int:
     headers = {}
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    
+
     try:
         req = urllib.request.Request(endpoint, headers=headers)
         with urllib.request.urlopen(req, timeout=5) as resp:
             data = json.loads(resp.read())
-        
+
         print("\n🦴 Backbone Agents — System Status")
         print("=" * 50)
         print(f"⏱️  Uptime:        {data['uptime_seconds']}s")

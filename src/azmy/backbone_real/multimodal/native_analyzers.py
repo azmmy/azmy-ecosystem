@@ -11,7 +11,7 @@ logger = logging.getLogger("backbone.multimodal.native_analyzers")
 class LazyMediaLoader:
     """محمل كسول صارم للمكتبات الخارجية (Strict Lazy Loader)"""
     _instances = {}
-    
+
     @classmethod
     def get_pil(cls):
         if 'pil' not in cls._instances:
@@ -60,12 +60,12 @@ def analyze_jpeg_metadata(file_path: str) -> Dict[str, Any]:
         with open(file_path, 'rb') as f:
             if f.read(2) != b'\xff\xd8':
                 return {"format": "JPEG", "error": "Invalid SOI"}
-            
+
             while True:
                 marker = f.read(2)
                 if not marker or marker[0] != 0xff:
                     break
-                
+
                 marker_type = marker[1]
                 if marker_type in (0xc0, 0xc1, 0xc2): # SOF0, SOF1, SOF2
                     f.read(3) # Skip length (2) and precision (1)

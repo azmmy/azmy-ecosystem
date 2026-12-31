@@ -41,7 +41,7 @@ class SpecificationParser:
                 for key, val in pairs:
                     val = val.strip('"\'')
                     config[key] = val
-                    
+
                     # تتبع الاعتماديات (مثل: input: "$prev")
                     if key == 'input' and val.startswith('$'):
                         depends_on.append(val[1:])
@@ -61,15 +61,15 @@ class SpecificationParser:
         import json
         data = json.loads(json_spec)
         ir = WorkflowIR(name=data.get("workflow", "unnamed"), description=data.get("description", ""))
-        
+
         for idx, step in enumerate(data.get("steps", [])):
             action = step.get("action", "unknown")
             config = step.get("config", {})
             depends_on = []
-            
+
             if "input" in config and isinstance(config["input"], str) and config["input"].startswith("$"):
                 depends_on.append(config["input"][1:])
-                
+
             ir.add_node(WorkflowNode(
                 node_id=f"node_{idx + 1}",
                 action=action,

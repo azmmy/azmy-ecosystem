@@ -16,14 +16,14 @@ class ThoughtStep:
     confidence: float
     timestamp: datetime = field(default_factory=datetime.now)
     metadata: Dict[str, Any] = field(default_factory=dict)
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             "step_id": self.step_id, "content": self.content,
             "reasoning": self.reasoning, "confidence": self.confidence,
             "timestamp": self.timestamp.isoformat(), "metadata": self.metadata
         }
-    
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'ThoughtStep':
         return cls(
@@ -43,15 +43,15 @@ class ChainOfThought:
     created_at: datetime = field(default_factory=datetime.now)
     completed_at: Optional[datetime] = None
     metadata: Dict[str, Any] = field(default_factory=dict)
-    
+
     def add_step(self, step: ThoughtStep) -> None:
         self.steps.append(step)
         self.total_confidence = sum(s.confidence for s in self.steps) / len(self.steps) if self.steps else 0.0
-    
+
     def complete(self, final_answer: str) -> None:
         self.final_answer = final_answer
         self.completed_at = datetime.now()
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             "chain_id": self.chain_id, "problem": self.problem,
@@ -61,7 +61,7 @@ class ChainOfThought:
             "completed_at": self.completed_at.isoformat() if self.completed_at else None,
             "metadata": self.metadata
         }
-    
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'ChainOfThought':
         return cls(
@@ -78,15 +78,15 @@ class ChainOfThoughtEngine:
     def __init__(self):
         self.chains: Dict[str, ChainOfThought] = {}
         self.step_generators: Dict[str, Callable] = {}
-    
+
     def generate_chain_id(self, problem: str) -> str:
         return hashlib.sha256(f"{problem}:{datetime.now().isoformat()}".encode()).hexdigest()[:16]
-    
+
     def create_chain(self, problem: str, metadata: Optional[Dict[str, Any]] = None) -> ChainOfThought:
         chain = ChainOfThought(chain_id=self.generate_chain_id(problem), problem=problem, metadata=metadata or {})
         self.chains[chain.chain_id] = chain
         return chain
-    
+
     def add_step(self, chain_id: str, content: str, reasoning: str, confidence: float, metadata: Optional[Dict[str, Any]] = None) -> ThoughtStep:
         if chain_id not in self.chains:
             raise ValueError(f"Chain {chain_id} not found")
@@ -97,13 +97,13 @@ class ChainOfThoughtEngine:
         )
         chain.add_step(step)
         return step
-    
+
     def complete_chain(self, chain_id: str, final_answer: str) -> ChainOfThought:
         if chain_id not in self.chains:
             raise ValueError(f"Chain {chain_id} not found")
         self.chains[chain_id].complete(final_answer)
         return self.chains[chain_id]
-    
+
     def get_statistics(self) -> Dict[str, Any]:
         total = len(self.chains)
         completed = sum(1 for c in self.chains.values() if c.final_answer is not None)

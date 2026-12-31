@@ -12,7 +12,7 @@ from functools import wraps
 
 class Memoizer:
     """File-based memoization engine with Time-To-Live (TTL) support."""
-    
+
     def __init__(self, cache_dir: str = ".backbone_cache", default_ttl: int = 3600):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -73,11 +73,11 @@ class Memoizer:
                 except TypeError:
                     # Fallback for unhashable arguments (e.g., dicts/lists)
                     key = self._generate_key(func.__name__, str(args), str(kwargs))
-                
+
                 cached_value = self.get(key)
                 if cached_value is not None:
                     return cached_value
-                
+
                 result = func(*args, **kwargs)
                 self.set(key, result, ttl)
                 return result

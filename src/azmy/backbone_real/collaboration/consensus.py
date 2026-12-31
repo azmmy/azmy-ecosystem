@@ -39,13 +39,13 @@ class Proposal:
     def evaluate_consensus(self, threshold: float = 0.5) -> str:
         if self.status != "open":
             return self.status
-            
+
         yes_votes = sum(1 for v in self.votes if v.vote_type == "yes")
         total_valid_votes = sum(1 for v in self.votes if v.vote_type in ["yes", "no"])
-        
+
         if total_valid_votes == 0:
             return "open"
-            
+
         ratio = yes_votes / total_valid_votes
         if ratio >= threshold:
             self.status = "accepted"
@@ -68,15 +68,15 @@ class ConsensusEngine:
             raise ValueError("Proposal not found")
         if vote_type not in ["yes", "no", "abstain"]:
             raise ValueError("Invalid vote type")
-            
+
         proposal = self.proposals[proposal_id]
         if proposal.status != "open":
             raise ValueError("Proposal is no longer open")
-            
+
         for v in proposal.votes:
             if v.voter_id == voter_id:
                 raise ValueError("Voter has already voted")
-                
+
         vote = Vote(voter_id=voter_id, proposal_id=proposal_id, vote_type=vote_type, reasoning=reasoning)
         proposal.add_vote(vote)
         return True

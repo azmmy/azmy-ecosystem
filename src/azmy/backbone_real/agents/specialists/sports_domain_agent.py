@@ -39,7 +39,7 @@ class LoadReadinessLoadGatePattern(BaseGatePattern):
     def build(self, brief: AthleteBrief, mode: str) -> Tuple[str, List[SportsCheck]]:
         checks: List[SportsCheck] = []
         athlete = " ".join(brief.athlete_name.split()).strip()
-        
+
         if brief.current_load < 0 or brief.max_capacity <= 0:
             raise ValueError("Invalid load values")
 
@@ -63,9 +63,9 @@ class LoadReadinessLoadGatePattern(BaseGatePattern):
                 severity="info",
                 message=f"Athlete has injury history: {', '.join(brief.injury_history)}.",
             ))
-            
+
         summary = f"[{mode.upper()}] Athlete: {athlete} | Sport: {brief.sport} | Load: {brief.current_load}/{brief.max_capacity} | Injuries: {len(brief.injury_history)}"
-        
+
         return summary, checks
 
 
@@ -80,7 +80,7 @@ class SportsDomainAgent:
     def run(self, brief: AthleteBrief) -> TrainingPlanPackage:
         if not brief.athlete_name or not brief.athlete_name.strip():
             raise ValueError("athlete_name cannot be empty")
-            
+
         mode = self.pattern.normalize_mode(brief.mode)
         summary, raw_checks = self.pattern.build(brief, mode)
         status, decision, all_checks = self.pattern.gate(raw_checks)

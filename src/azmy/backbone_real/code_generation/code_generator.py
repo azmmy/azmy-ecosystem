@@ -34,10 +34,10 @@ class CodeGenerator:
             textwrap.dedent("""
             class {{ class_name }}:
                 \"\"\"{{ docstring }}\"\"\"
-                
+
                 def __init__(self{{ init_params }}):
                     {{ init_body }}
-                
+
                 {{ methods }}
             """).strip()
         )
