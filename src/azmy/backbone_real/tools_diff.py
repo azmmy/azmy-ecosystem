@@ -23,8 +23,8 @@ def diff(file1: str, file2: str, context: int = 3) -> dict:
         lineterm="", n=context,
     ))
 
-    added = sum(1 for l in diff_lines if l.startswith("+") and not l.startswith("+++"))
-    removed = sum(1 for l in diff_lines if l.startswith("-") and not l.startswith("---"))
+    added = sum(1 for line in diff_lines if line.startswith("+") and not l.startswith("+++"))
+    removed = sum(1 for line in diff_lines if line.startswith("-") and not l.startswith("---"))
 
     return {
         "file1": str(p1),
