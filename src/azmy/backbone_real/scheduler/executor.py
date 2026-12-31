@@ -7,10 +7,10 @@ except ModuleNotFoundError:
     from azmy.backbone_real.paths import get_projects_dir
 from datetime import datetime
 from pathlib import Path
-
-logger = logging.getLogger(__name__)
 from .schema import ScheduleEntry
 from .store import ScheduleStore
+
+logger = logging.getLogger(__name__)
 
 
 # سجل المهام المتاحة

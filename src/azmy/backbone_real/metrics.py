@@ -7,9 +7,11 @@
 """
 from __future__ import annotations
 
+import json
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Generator
 
 
@@ -22,8 +24,6 @@ PRICING = {
 
 DEFAULT_PRICING = {"input": 0.10, "output": 0.40}
 
-import json
-from pathlib import Path
 
 METRICS_DIR = Path.home() / ".backbone"
 METRICS_FILE = METRICS_DIR / "metrics.json"

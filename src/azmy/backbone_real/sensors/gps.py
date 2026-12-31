@@ -8,9 +8,9 @@ import json
 import subprocess
 import logging
 import shutil
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
-from pathlib import Path
 
 
 class GPS:
