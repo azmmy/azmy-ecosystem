@@ -44,7 +44,11 @@ class ContractValidator:
         # Check top-level types
         for field, expected_type in self.schema["types"].items():
             if field in contract and not isinstance(contract[field], expected_type):
-                errors.append(f"Invalid type for '{field}': expected {expected_type.__name__}, got {type(contract[field]).__name__}")
+                errors.append(
+                    f"Invalid type for '{field}': "
+                    f"expected {expected_type.__name__}, "
+                    f"got {type(contract[field]).__name__}"
+                )
 
         # Validate agents array
         if "agents" in contract and isinstance(contract["agents"], list):
@@ -59,7 +63,10 @@ class ContractValidator:
 
                 for field, expected_type in self.schema["agent_schema"]["types"].items():
                     if field in agent and not isinstance(agent[field], expected_type):
-                        errors.append(f"Agent at index {i} has invalid type for '{field}': expected {expected_type.__name__}")
+                        errors.append(
+                    f"Agent at index {i} has invalid type for '{field}': "
+                    f"expected {expected_type.__name__}"
+                )
 
         return len(errors) == 0, errors
 

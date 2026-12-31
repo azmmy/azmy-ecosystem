@@ -36,7 +36,12 @@ class AgentRegistry:
     def __init__(self):
         self._agents: Dict[str, AgentProfile] = {}
 
-    def register(self, agent_id: str, capabilities: List[str], metadata: Optional[Dict[str, Any]] = None) -> AgentProfile:
+    def register(
+        self,
+        agent_id: str,
+        capabilities: List[str],
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> AgentProfile:
         if agent_id in self._agents:
             raise ValueError(f"Agent {agent_id} already registered")
         profile = AgentProfile(agent_id=agent_id, capabilities=capabilities, metadata=metadata or {})
@@ -58,7 +63,11 @@ class AgentRegistry:
             self._agents[agent_id].current_load = max(0.0, min(1.0, load))
 
     def find_by_capability(self, required_capability: str) -> List[AgentProfile]:
-        return [agent for agent in self._agents.values() if agent.status == "idle" and required_capability in agent.capabilities]
+        return [
+            agent
+            for agent in self._agents.values()
+            if agent.status == "idle" and required_capability in agent.capabilities
+        ]
 
     def get_best_agent(self, required_capabilities: List[str]) -> Optional[AgentProfile]:
         candidates = [

@@ -42,9 +42,17 @@ class FormatPipeline(BasePipeline):
                 cwd=str(target.parent if target.is_file() else target)
             )
         except FileNotFoundError:
-            return FormatReport(status="tool_missing", stderr="black is not installed.", duration_seconds=time.time() - start)
+            return FormatReport(
+                status="tool_missing",
+                stderr="black is not installed.",
+                duration_seconds=time.time() - start,
+            )
         except subprocess.TimeoutExpired:
-            return FormatReport(status="timeout", stderr=f"Formatting timeout after {timeout}s", duration_seconds=time.time() - start)
+            return FormatReport(
+                status="timeout",
+                stderr=f"Formatting timeout after {timeout}s",
+                duration_seconds=time.time() - start,
+            )
         except Exception as exc:
             return FormatReport(status="error", stderr=str(exc), duration_seconds=time.time() - start)
 

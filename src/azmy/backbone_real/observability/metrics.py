@@ -78,14 +78,20 @@ class MetricsCollector:
     def get_system_summary(self) -> Dict[str, Any]:
         with self._lock:
             uptime = time.time() - self._start_time
-            active_agents = sum(1 for m in self._agents.values() if m.last_active and (time.time() - m.last_active) < 300)
+            active_agents = sum(
+                1
+                for m in self._agents.values()
+                if m.last_active and (time.time() - m.last_active) < 300
+            )
             return {
                 "uptime_seconds": round(uptime, 2),
                 "total_agents": len(self._agents),
                 "active_agents": active_agents,
                 "total_tasks": self._global_tasks,
                 "total_errors": self._global_errors,
-                "error_rate": round((self._global_errors / self._global_tasks * 100) if self._global_tasks > 0 else 0.0, 2),
+                "error_rate": round(
+                (self._global_errors / self._global_tasks * 100) if self._global_tasks > 0 else 0.0, 2
+            ),
             }
 
     def reset(self) -> None:

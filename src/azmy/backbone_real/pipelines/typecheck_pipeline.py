@@ -42,9 +42,17 @@ class TypeCheckPipeline(BasePipeline):
                 cwd=str(target.parent if target.is_file() else target)
             )
         except FileNotFoundError:
-            return TypeCheckReport(status="tool_missing", stderr="mypy not installed.", duration_seconds=time.time() - start)
+            return TypeCheckReport(
+                status="tool_missing",
+                stderr="mypy not installed.",
+                duration_seconds=time.time() - start,
+            )
         except subprocess.TimeoutExpired:
-            return TypeCheckReport(status="timeout", stderr=f"Type check timeout after {timeout}s", duration_seconds=time.time() - start)
+            return TypeCheckReport(
+                status="timeout",
+                stderr=f"Type check timeout after {timeout}s",
+                duration_seconds=time.time() - start,
+            )
         except Exception as exc:
             return TypeCheckReport(status="error", stderr=str(exc), duration_seconds=time.time() - start)
 
