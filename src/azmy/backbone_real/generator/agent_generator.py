@@ -26,6 +26,11 @@ class AgentGenerator:
             f"        return {{\"agent\": {class_name!r}, \"task\": task, \"capabilities\": self.capabilities}}\n",
             encoding="utf-8",
         )
-        test_file.write_text(f"from backbone_agents.agents.specialists.{slug} import {class_name}\n\n\ndef test_{slug}_run():\n    ag = {class_name}()\n    out = ag.run('ping')\n    assert out[\'agent\'] == {class_name!r}\n", encoding="utf-8")
+        test_file.write_text(
+            f"from backbone_agents.agents.specialists.{slug} import {class_name}\n\n\n"
+            f"def test_{slug}_run():\n    ag = {class_name}()\n"
+            f"    out = ag.run('ping')\n    assert out[\'agent\'] == {class_name!r}\n",
+            encoding="utf-8",
+        )
         doc_file.write_text(f"# {class_name}\n\n- **Capabilities:** {", ".join(caps) or "general"}\n", encoding="utf-8")
         return {"agent": str(agent_file), "test": str(test_file), "doc": str(doc_file)}

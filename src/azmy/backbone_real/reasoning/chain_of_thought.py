@@ -87,7 +87,14 @@ class ChainOfThoughtEngine:
         self.chains[chain.chain_id] = chain
         return chain
 
-    def add_step(self, chain_id: str, content: str, reasoning: str, confidence: float, metadata: Optional[Dict[str, Any]] = None) -> ThoughtStep:
+    def add_step(
+        self,
+        chain_id: str,
+        content: str,
+        reasoning: str,
+        confidence: float,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> ThoughtStep:
         if chain_id not in self.chains:
             raise ValueError(f"Chain {chain_id} not found")
         chain = self.chains[chain_id]
@@ -108,4 +115,9 @@ class ChainOfThoughtEngine:
         total = len(self.chains)
         completed = sum(1 for c in self.chains.values() if c.final_answer is not None)
         avg_conf = sum(c.total_confidence for c in self.chains.values()) / total if total > 0 else 0.0
-        return {"total_chains": total, "completed_chains": completed, "pending_chains": total - completed, "average_confidence": round(avg_conf, 3)}
+        return {
+            "total_chains": total,
+            "completed_chains": completed,
+            "pending_chains": total - completed,
+            "average_confidence": round(avg_conf, 3),
+        }

@@ -17,7 +17,10 @@ class VertexAIProvider:
         self.model = model
         self.project_id = project_id or "your-project-id"
         self.location = "us-central1"
-        self.base_url = f"https://{self.location}-aiplatform.googleapis.com/v1/projects/{self.project_id}/locations/{self.location}/publishers/google/models/{model}:generateContent"
+        self.base_url = (
+            f"https://{self.location}-aiplatform.googleapis.com/v1/projects/{self.project_id}"
+            f"/locations/{self.location}/publishers/google/models/{model}:generateContent"
+        )
 
     def complete(self, prompt: str, **kwargs) -> str:
         import json
@@ -27,7 +30,11 @@ class VertexAIProvider:
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": kwargs.get("temperature", 0.7)},
         }).encode("utf-8")
-        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key})
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key},
+        )
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 data = json.loads(resp.read())

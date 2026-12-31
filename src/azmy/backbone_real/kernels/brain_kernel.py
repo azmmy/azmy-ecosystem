@@ -73,8 +73,16 @@ class SpecialistSelector:
     _RULES: List[tuple[tuple[str, ...], str, str]] = field(
         default_factory=lambda: [
             (("كود", "برمجة", "بايثون", "مترجم", "ast", "code", "python"), "arabic_code_specialist", "code"),
-            (("صورة", "فيديو", "صوت", "وسائط", "رؤية", "vision", "audio", "video"), "arabic_vision_specialist", "vision"),
-            (("طبي", "قانوني", "تعليمي", "دفاعي", "ثقافي", "أدب", "فقه", "medical", "legal", "education"), "arabic_domain_specialist", "domain"),
+            (
+                ("صورة", "فيديو", "صوت", "وسائط", "رؤية", "vision", "audio", "video"),
+                "arabic_vision_specialist",
+                "vision",
+            ),
+            (
+                ("طبي", "قانوني", "تعليمي", "دفاعي", "ثقافي", "أدب", "فقه", "medical", "legal", "education"),
+                "arabic_domain_specialist",
+                "domain",
+            ),
         ]
     )
 
