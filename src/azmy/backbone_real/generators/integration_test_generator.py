@@ -76,7 +76,11 @@ def generate_integration_test_skeleton(source: str, file_path: str = "<string>")
             lines.append(f"    # e.g., {first_mock}.return_value = MagicMock(status_code=200)")
         lines.append("    ")
         lines.append("    # Act: Call the function")
-        lines.append(f"    # result = await {func_name}({args_str})" if func["is_async"] else f"    # result = {func_name}({args_str})")
+        lines.append(
+            f"    # result = await {func_name}({args_str})"
+            if func["is_async"]
+            else f"    # result = {func_name}({args_str})"
+        )
         lines.append("    ")
         lines.append("    # Assert: Verify integration behavior and mock calls")
         lines.append("    assert True  # Placeholder: Replace with actual assertions")

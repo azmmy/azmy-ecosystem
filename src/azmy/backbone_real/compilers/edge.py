@@ -95,7 +95,10 @@ class EdgeCompiler(CompilerPlugin):
             # Optional quantization block
             if os.getenv("BACKBONE_EDGE_QUANT", "0") == "1":
                 code.append("# Quantization: int8 (dynamic range)\n")
-                code.append("# TFLite: tf.lite.TFLiteConverter.from_saved_model(...).optimizations = [tf.lite.Optimize.DEFAULT]\n")
+                code.append(
+                    "# TFLite: tf.lite.TFLiteConverter.from_saved_model(...)."
+                    "optimizations = [tf.lite.Optimize.DEFAULT]\n"
+                )
                 code.append("# ONNX: onnxruntime.quantization.quantize_dynamic(...)\n")
         # Top-level quantization hint (outside acc)
         quant = contract.get("quantization")

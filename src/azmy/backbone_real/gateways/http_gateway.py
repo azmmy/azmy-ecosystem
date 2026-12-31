@@ -28,7 +28,13 @@ class HTTPGateway(BaseGateway):
         self._urllib = None
         return True
 
-    def execute(self, method: str = "GET", path: str = "", data: Optional[Dict] = None, headers: Optional[Dict] = None) -> Dict[str, Any]:
+    def execute(
+        self,
+        method: str = "GET",
+        path: str = "",
+        data: Optional[Dict] = None,
+        headers: Optional[Dict] = None,
+    ) -> Dict[str, Any]:
         urllib_req, urllib_err = self._get_urllib()
         url = f"{self.base_url.rstrip('/')}/{path.lstrip('/')}"
 

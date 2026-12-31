@@ -15,7 +15,9 @@ _PROMPT = """You are a contract evolution analyzer for Backbone Agent Compiler.
 Given a JSON contract and its runtime metrics, suggest improvements as STRICT JSON.
 
 Output schema:
-{"suggestions": [{"type": "retry|timeout|template|subagent|prompt|cost", "target": "path.in.contract", "from_value": <any>, "to_value": <any>, "reason": "short", "confidence": 0.0-1.0}]}
+{"suggestions": [{"type": "retry|timeout|template|subagent|prompt|cost", \
+"target": "path.in.contract", "from_value": <any>, "to_value": <any>, \
+"reason": "short", "confidence": 0.0-1.0}]}
 
 Rules:
 - Only suggest changes that are measurable from the given metrics.

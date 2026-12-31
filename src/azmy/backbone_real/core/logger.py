@@ -26,7 +26,13 @@ class StructuredLogger:
             "message": message
         }
         # Safely merge extra kwargs, converting non-serializable objects to string
-        record.update({k: str(v) if not isinstance(v, (str, int, float, bool, list, dict, type(None))) else v for k, v in kwargs.items()})
+        primitive_types = (str, int, float, bool, list, dict, type(None))
+        record.update(
+            {
+                k: str(v) if not isinstance(v, primitive_types) else v
+                for k, v in kwargs.items()
+            }
+        )
 
         json_line = json.dumps(record, ensure_ascii=False)
         print(json_line, file=sys.stderr)
