@@ -3,7 +3,7 @@ from typing import Dict, Any, Callable
 
 class JITExecutionRuntime:
     """
-    محرك التشغيل الديناميكي اللحظي (JIT Execution Runtime Engine) 
+    محرك التشغيل الديناميكي اللحظي (JIT Execution Runtime Engine)
     لإدارة وتنفيذ الأنوية المترجمة وتخزينها مؤخراً بكفاءة.
     """
     def __init__(self):

@@ -22,7 +22,7 @@ def self_log(project: str, check_result, repair_result=None) -> None:
         if repair_result.failed:
             lines.append(f"- **failed:** {', '.join(repair_result.failed)}")
         if repair_result.search_request:
-            lines.append(f"- **search_request:**")
+            lines.append("- **search_request:**")
             for line in repair_result.search_request.split("\n"):
                 lines.append(f"  {line}")
     lines.append("")

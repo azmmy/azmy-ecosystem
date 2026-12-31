@@ -1,6 +1,8 @@
 """Read-only checks. This module NEVER writes to disk, NEVER deletes."""
 from __future__ import annotations
-import os, re, stat
+import os
+import re
+import stat
 from pathlib import Path
 from typing import Iterator, Optional
 from .models import Finding, Severity

@@ -46,7 +46,7 @@ class SmolagentsCompiler(CompilerPlugin):
                 all_tools.add(t)
         if all_tools:
             for t in sorted(all_tools):
-                code.append(f"@tool\n")
+                code.append("@tool\n")
                 code.append(f"def {t}_fn(query: str) -> str:\n")
                 code.append(f"    \"\"\"Stub tool: {t}\"\"\"\n")
                 code.append(f"    return f'[mock_tool:{t}] {{query}}'\n\n")
@@ -56,7 +56,7 @@ class SmolagentsCompiler(CompilerPlugin):
             var = n.id.replace("-", "_")
             code.append(f"{var} = CodeAgent(\n")
             code.append(f"    tools=[{', '.join(f'{t}_fn' for t in n.tools) if n.tools else ''}],\n")
-            code.append(f"    model=model,\n")
+            code.append("    model=model,\n")
             code.append(f"    system_prompt=\"{_escape_py_string(n.identity[:100])}\",\n")
             code.append(")\n\n")
 

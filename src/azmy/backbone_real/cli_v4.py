@@ -81,7 +81,7 @@ def cmd_export(args):
         from .self_healing import self_check as _sc
         _result = _sc(args.project, resolve_projects_dir(getattr(args, "projects_dir", None)))
         if not _result.passed:
-            print(f"⚠️  self-check failed after export:", file=sys.stderr)
+            print("⚠️  self-check failed after export:", file=sys.stderr)
             for f in _result.failures:
                 print(f"   - {f}", file=sys.stderr)
             if getattr(args, "strict", False):
@@ -408,7 +408,7 @@ def cmd_domain(args):
     priv = os.getenv('BACKBONE_PRIVATE_KEY')
     if priv:
         sign_file(contract_path, priv)
-        print(f'✅ تم توقيع العقد')
+        print('✅ تم توقيع العقد')
     else:
         print('⚠️ BACKBONE_PRIVATE_KEY غير مضبوط — العقد غير موقّع')
 
@@ -679,7 +679,7 @@ def cmd_evolve(args):
         print(f"   بعد حل التعارضات: {len(result['kept'])}")
         print(f"   التعارضات: {len(result['conflicts'])}")
         if dry_run:
-            print(f"   [DRY-RUN] لم يُكتب شيء. استخدم --apply للتطبيق.")
+            print("   [DRY-RUN] لم يُكتب شيء. استخدم --apply للتطبيق.")
         else:
             print(f"   المطبقة: {len(result['applied'])}")
             print(f"   المتخطاة: {len(result['skipped'])}")
@@ -1301,16 +1301,16 @@ def cmd_compare(args):
     print()
     print(f"  النمط: {result['pattern'][0]} → {result['pattern'][1]}")
     if result['pattern'][0] != result['pattern'][1]:
-        print(f"    ⚠️  pattern changed")
+        print("    ⚠️  pattern changed")
     print()
-    print(f"  الوكلاء:")
+    print("  الوكلاء:")
     print(f"    مشترك: {len(result['agents']['common'])}")
     if result['agents']['added_in_2']:
         print(f"    مضاف في {result['project2']}: {result['agents']['added_in_2']}")
     if result['agents']['removed_in_2']:
         print(f"    محذوف من {result['project2']}: {result['agents']['removed_in_2']}")
     print()
-    print(f"  الحواف:")
+    print("  الحواف:")
     print(f"    مشتركة: {len(result['edges']['common'])}")
     if result['edges']['added_in_2']:
         print(f"    مضافة في {result['project2']}: {result['edges']['added_in_2']}")

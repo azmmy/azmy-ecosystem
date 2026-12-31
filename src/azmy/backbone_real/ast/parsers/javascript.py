@@ -68,7 +68,7 @@ def parse_jsts_code(source: str) -> List[CodeEntity]:
         (r'^(?:export\s+)?(?:const|let|var)\s+([a-zA-Z0-9_]+)\s*=\s*(?:async\s+)?\(([^)]*)\)\s*=>', 'arrow_function'),
         # Class declaration: class Name
         (r'^(?:export\s+)?(?:abstract\s+)?class\s+([a-zA-Z0-9_]+)', 'class'),
-        # Class method: async methodName(params) or methodName(params) 
+        # Class method: async methodName(params) or methodName(params)
         # FIXED: Removed ^\s+ because the line is already stripped
         (r'^(?:async\s+)?([a-zA-Z0-9_]+)\s*\(([^)]*)\)(?:\s*:\s*[^{]+)?\s*\{', 'method')
     ]

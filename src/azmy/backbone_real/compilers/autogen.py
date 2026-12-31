@@ -52,8 +52,8 @@ class AutoGenCompiler(CompilerPlugin):
             code.append(f"{var} = autogen.ConversableAgent(\n")
             code.append(f"    name='{n.id}',\n")
             code.append(f"    system_message={n.identity!r},\n")
-            code.append(f"    llm_config=LLM_CONFIG,\n")
-            code.append(f"    human_input_mode=HUMAN_INPUT_MODE,\n")
+            code.append("    llm_config=LLM_CONFIG,\n")
+            code.append("    human_input_mode=HUMAN_INPUT_MODE,\n")
             code.append(")\n\n")
             agent_vars.append(var)
 

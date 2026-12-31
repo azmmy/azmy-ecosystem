@@ -1,6 +1,8 @@
 """CLI: python -m backbone_agents.agents.security_scanner [root] [--json] [-o file]"""
 from __future__ import annotations
-import argparse, json, sys
+import argparse
+import json
+import sys
 from pathlib import Path
 from .agent import SecurityScannerAgent
 

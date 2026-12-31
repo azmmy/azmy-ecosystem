@@ -46,7 +46,7 @@ class FeedbackCollector:
     def get_average_score(self, target_id: str, action: Optional[str] = None) -> float:
         with self._lock:
             relevant = [
-                f for f in self._feedback 
+                f for f in self._feedback
                 if f.target_id == target_id and (action is None or f.action == action)
             ]
             if not relevant:

@@ -47,7 +47,7 @@ if __name__ == "__main__":
     result2 = example_specialist({"data": "test"}, task="analyze", task_id="task-002")
     print(f"✅ Result 2 (from cache): {result2}")
 
-    print(f"\n📊 Dashboard metrics:")
+    print("\n📊 Dashboard metrics:")
     from .metrics import get_metrics_collector
     print(get_metrics_collector().get_system_summary())
 

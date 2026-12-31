@@ -32,7 +32,7 @@ class FunctionProfiler:
                 with self._lock:
                     if func_name not in self._metrics:
                         self._metrics[func_name] = {
-                            "calls": 0, "total_time": 0.0, 
+                            "calls": 0, "total_time": 0.0,
                             "max_time": 0.0, "errors": 0
                         }
 

@@ -1,7 +1,7 @@
 
 class HIPCodeGenerator:
     """
-    مترجم خلفي (Backend CodeGen) لتوليد كود AMD HIP C++ 
+    مترجم خلفي (Backend CodeGen) لتوليد كود AMD HIP C++
     متوافق مع معمارية مسرعات AMD من تمثيل الـ IR.
     """
     def __init__(self, kernel_name: str):

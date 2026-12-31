@@ -61,8 +61,8 @@ class CrewAICompiler(CompilerPlugin):
             if n.tools:
                 tools_list = ", ".join(t + "_tool" for t in n.tools)
                 code.append(f"    tools=[{tools_list}],\n")
-            code.append(f"    allow_delegation=False,\n")
-            code.append(f"    verbose=True,\n")
+            code.append("    allow_delegation=False,\n")
+            code.append("    verbose=True,\n")
             code.append(")\n\n")
             agent_vars.append(var)
 
@@ -74,7 +74,7 @@ class CrewAICompiler(CompilerPlugin):
             code.append(f"{task_var} = Task(\n")
             code.append(f"    description='Execute {n.id}',\n")
             code.append(f"    agent={var},\n")
-            code.append(f"    expected_output='Text response',\n")
+            code.append("    expected_output='Text response',\n")
             code.append(")\n\n")
             task_vars.append(task_var)
 

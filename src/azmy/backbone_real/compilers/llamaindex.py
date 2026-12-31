@@ -58,8 +58,8 @@ class LlamaIndexCompiler(CompilerPlugin):
         for n in ir.nodes:
             var = n.id.replace("-", "_")
             code.append(f"{var} = ReActAgent.from_tools(\n")
-            code.append(f"    tools=[" + (", ".join(f"{t}_tool" for t in n.tools) if n.tools else "") + "],\n")
-            code.append(f"    llm=llm,\n")
+            code.append("    tools=[" + (", ".join("{t}_tool" for t in n.tools) if n.tools else "") + "],\n")
+            code.append("    llm=llm,\n")
             code.append(f"    system_prompt='{_escape_py_string(n.identity[:100])}',\n")
             code.append(")\n\n")
             agent_vars.append(var)

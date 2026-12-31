@@ -66,20 +66,20 @@ def generate_integration_test_skeleton(source: str, file_path: str = "<string>")
             mock_args = f", {mock_args}"
 
         lines.append(f"def {async_def}test_{func_name}_integration({args_str}{mock_args}):")
-        lines.append(f"    \"\"\"")
+        lines.append("    \"\"\"")
         lines.append(f"    Integration test for '{func_name}' with mocked dependencies.")
         lines.append(f"    Original definition at line: {func['line']}")
-        lines.append(f"    \"\"\"")
-        lines.append(f"    # Arrange: Setup integration test data and configure mocks")
+        lines.append("    \"\"\"")
+        lines.append("    # Arrange: Setup integration test data and configure mocks")
         if imports_to_mock:
             first_mock = f"mock_{imports_to_mock[0].replace('.', '_')}"
             lines.append(f"    # e.g., {first_mock}.return_value = MagicMock(status_code=200)")
-        lines.append(f"    ")
-        lines.append(f"    # Act: Call the function")
+        lines.append("    ")
+        lines.append("    # Act: Call the function")
         lines.append(f"    # result = await {func_name}({args_str})" if func["is_async"] else f"    # result = {func_name}({args_str})")
-        lines.append(f"    ")
-        lines.append(f"    # Assert: Verify integration behavior and mock calls")
-        lines.append(f"    assert True  # Placeholder: Replace with actual assertions")
+        lines.append("    ")
+        lines.append("    # Assert: Verify integration behavior and mock calls")
+        lines.append("    assert True  # Placeholder: Replace with actual assertions")
         if imports_to_mock:
             lines.append(f"    # {first_mock}.assert_called_once()")
         lines.append("")

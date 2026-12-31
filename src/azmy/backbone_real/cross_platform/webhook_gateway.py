@@ -30,7 +30,7 @@ class WebhookGateway:
         signature = self._generate_signature(json_payload)
 
         req = urllib_req.Request(
-            url, 
+            url,
             data=json_payload.encode('utf-8'),
             headers={
                 'Content-Type': 'application/json',

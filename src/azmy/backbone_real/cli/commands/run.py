@@ -70,5 +70,5 @@ def cmd_run(agent_name: str, api_url: str = "http://127.0.0.1:8000",
     print(f"📥 input:  {parsed_input}")
     print(f"📤 result: {json.dumps(out.get('result'), ensure_ascii=False, default=str)}")
     print(f"📡 events: {out.get('events')}")
-    print(f"🔗 افتح Dashboard لرؤية المهمة: http://127.0.0.1:8080")
+    print("🔗 افتح Dashboard لرؤية المهمة: http://127.0.0.1:8080")
     return 0

@@ -9,7 +9,7 @@ def cmd_generate(name: str, capabilities: str = "") -> int:
     import re
     snake_name = re.sub(r'(?<!^)(?=[A-Z])', '_', name).lower().strip()
 
-    base_path = Path(f"src/backbone_agents/agents/specialists")
+    base_path = Path("src/backbone_agents/agents/specialists")
     base_path.mkdir(parents=True, exist_ok=True)
 
     agent_file = base_path / f"{snake_name}.py"
@@ -61,7 +61,7 @@ class Test{name}:
     test_file.write_text(test_content, encoding='utf-8')
 
     print(f"\n✅ Generated agent '{name}'")
-    print(f"📁 Created files:")
+    print("📁 Created files:")
     print(f"   - {agent_file}")
     print(f"   - {test_file}")
     print(f"\n💡 Run tests: pytest tests/test_{snake_name}.py -v")

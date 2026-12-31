@@ -49,7 +49,7 @@ class LLMOrchestrator:
 
         # 6. التحقق من الاستجابة
         if not self.validator.validate_response(response):
-            self.logger.error(f"⚠️ استجابة غير صالحة من LLM")
+            self.logger.error("⚠️ استجابة غير صالحة من LLM")
             return None
 
         # 7. استخراج النتيجة

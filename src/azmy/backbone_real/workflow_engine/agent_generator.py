@@ -23,7 +23,7 @@ class WorkflowAgentGenerator:
         refiner = CodeRefiner()
         refined_code = refiner.refine(transpiled.python_code)
 
-        has_media_processing = any(keyword in refined_code.lower() or keyword in workflow.name.lower() 
+        has_media_processing = any(keyword in refined_code.lower() or keyword in workflow.name.lower()
                                    for keyword in ['image', 'video', 'audio', 'png', 'jpeg', 'wav', 'mp4', 'media'])
 
         media_imports = ""

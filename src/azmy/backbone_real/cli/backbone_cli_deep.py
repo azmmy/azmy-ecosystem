@@ -40,7 +40,7 @@ def main():
 
             tuner = JITAutoTuner(reports)
             config = tuner.optimize()
-            print(f"[✔] JIT Auto-Tuner Applied Config (v2.30.1 Secured):")
+            print("[✔] JIT Auto-Tuner Applied Config (v2.30.1 Secured):")
             print(f"    - Block Size: {config.block_size}")
             print(f"    - Max Registers: {config.max_registers}")
             print(f"    - Shared Memory Tiling: {config.use_shared_memory_tiling}")

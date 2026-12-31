@@ -13,7 +13,7 @@ class DistributedShard:
 
 class DistributedPipelineOrchestrator:
     """
-    منسق التدفق الموزع (Distributed Pipeline Orchestrator) المسؤول 
+    منسق التدفق الموزع (Distributed Pipeline Orchestrator) المسؤول
     عن تقطيع الرسوم البيانية للحوسبة وتوزيعها على وحدات متعددة (Multi-Device).
     """
     def __init__(self, nodes: List[ComputeNode], total_devices: int):
@@ -33,7 +33,7 @@ class DistributedPipelineOrchestrator:
 if __name__ == "__main__":
     # محاكاة عقد حوسبة متعددة لمهام الوكلاء
     nodes = [
-        ComputeNode(node_id=f"Agent_Task_{i}", workload_size=512) 
+        ComputeNode(node_id=f"Agent_Task_{i}", workload_size=512)
         for i in range(6)
     ]
 

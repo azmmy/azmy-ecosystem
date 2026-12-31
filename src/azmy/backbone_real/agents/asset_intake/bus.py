@@ -1,6 +1,9 @@
 """SecureNegotiationBus — توقيع HMAC-SHA256 على رسائل JSON."""
 from __future__ import annotations
-import hashlib, hmac, json, secrets
+import hashlib
+import hmac
+import json
+import secrets
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable
