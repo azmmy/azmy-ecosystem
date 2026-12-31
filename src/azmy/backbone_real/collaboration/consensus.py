@@ -57,9 +57,19 @@ class ConsensusEngine:
     def __init__(self):
         self.proposals: Dict[str, Proposal] = {}
 
-    def create_proposal(self, initiator_id: str, description: str, metadata: Optional[Dict[str, Any]] = None) -> Proposal:
+    def create_proposal(
+        self,
+        initiator_id: str,
+        description: str,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> Proposal:
         prop_id = hashlib.sha256(f"{initiator_id}:{description}:{datetime.now().isoformat()}".encode()).hexdigest()[:16]
-        proposal = Proposal(proposal_id=prop_id, initiator_id=initiator_id, description=description, metadata=metadata or {})
+        proposal = Proposal(
+            proposal_id=prop_id,
+            initiator_id=initiator_id,
+            description=description,
+            metadata=metadata or {},
+        )
         self.proposals[prop_id] = proposal
         return proposal
 
