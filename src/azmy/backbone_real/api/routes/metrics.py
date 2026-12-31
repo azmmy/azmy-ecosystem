@@ -1,6 +1,5 @@
 """مسارات المقاسات والتتبع."""
 from __future__ import annotations
-from http.server import BaseHTTPRequestHandler
 from ...observability.metrics import get_metrics_collector
 from ...observability.tracing import get_flow_tracer
 

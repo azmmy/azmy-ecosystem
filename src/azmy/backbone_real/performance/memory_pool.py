@@ -5,7 +5,7 @@ Zero external dependencies. Strictly lazy-loaded.
 """
 import queue
 import threading
-from typing import TypeVar, Callable, Any
+from typing import TypeVar, Callable
 
 T = TypeVar('T')
 

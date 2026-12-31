@@ -152,7 +152,6 @@ def cmd_run(args):
 
 
 def cmd_patterns(args):
-    from .compilers import REGISTRY
     print("📐 الأنماط المدعومة:")
     print("   1. router     — وكيل تصنيف + توجيه شرطي")
     print("   2. debate     — مناظرة 3 أدوار + حلقة + حكم")
@@ -325,7 +324,6 @@ def cmd_simulate(args):
     """محاكاة ميدانية للعقد (بيانات وهمية، سيناريوهات عدائية)."""
     from .simulator.simulator import simulate
     import json as _json
-    from pathlib import Path as _Path
 
     projects_dir = resolve_projects_dir(args.projects_dir)
     project_dir = projects_dir / args.project
@@ -385,7 +383,6 @@ def cmd_domain(args):
     from .domain.generator import generate_contract
     from .crypto import sign_file
     import json as _json
-    from pathlib import Path as _Path
 
     print(f'🧠 توليد عقد للمجال: {args.name}')
     print(f'   الوصف: {args.description}')
@@ -707,7 +704,6 @@ def cmd_evolve(args):
 
 def cmd_test(args):
     """توليد اختبارات pytest تلقائياً من العقد."""
-    from pathlib import Path as _Path
 
     projects_dir = resolve_projects_dir(getattr(args, "projects_dir", None))
     project_dir = projects_dir / args.project
@@ -780,7 +776,6 @@ def cmd_test(args):
 
 def cmd_optimize(args):
     """تحسين العقد: DCE + edge folding + redundancy removal."""
-    from pathlib import Path as _Path
     import json as _json
 
     projects_dir = resolve_projects_dir(getattr(args, "projects_dir", None))
@@ -983,7 +978,6 @@ def cmd_benchmark(args):
 
 def cmd_doc(args):
     """توليد README.md من العقد."""
-    from pathlib import Path as _Path
     import json as _json
 
     projects_dir = resolve_projects_dir(getattr(args, "projects_dir", None))
@@ -1079,7 +1073,6 @@ def cmd_cluster(args):
         if getattr(args, "task_project", None):
             # One-shot: assign task to first peer, wait for result
             import json as _json
-            from pathlib import Path as _Path
             projects_dir = resolve_projects_dir(getattr(args, "projects_dir", None))
             proj_dir = projects_dir / args.task_project
             if not proj_dir.exists():

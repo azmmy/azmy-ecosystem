@@ -5,7 +5,7 @@ Zero external dependencies. Strictly lazy-loaded. Uses built-in 're' module.
 """
 import re
 from dataclasses import dataclass, field
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 import pathlib
 
 @dataclass

@@ -8,7 +8,6 @@ Simulates a contract with fake data and adversarial scenarios.
 Returns a report with pass/fail for each scenario.
 """
 from __future__ import annotations
-from pathlib import Path
 
 
 def _generate_input(scenario: str) -> str:

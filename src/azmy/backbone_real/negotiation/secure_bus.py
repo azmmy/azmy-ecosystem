@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Dict, Optional, Any, List
 from concurrent.futures import ThreadPoolExecutor
 
-from .message_schema import NegotiationMessage, NegotiationResult, MessageType
+from .message_schema import NegotiationMessage
 
 logger = logging.getLogger("backbone.negotiation.secure_bus")
 

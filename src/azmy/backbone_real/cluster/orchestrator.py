@@ -11,7 +11,6 @@ HeartbeatMessage (any -> any).
 from __future__ import annotations
 import threading
 import time
-from typing import Any
 
 from .protocol import TaskMessage, ResultMessage, HeartbeatMessage
 from ..mesh.node import MeshNode

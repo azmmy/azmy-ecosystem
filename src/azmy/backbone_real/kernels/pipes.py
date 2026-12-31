@@ -1,7 +1,7 @@
 """Isolated pipes and agent manager connecting kernels to external add-ons via invocations."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from importlib import import_module
 from typing import Any, Callable, Dict, FrozenSet, List, Optional
 

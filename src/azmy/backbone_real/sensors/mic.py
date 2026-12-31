@@ -54,7 +54,6 @@ class Mic:
         # 2. sounddevice
         if self._sd is not None:
             try:
-                import numpy as np
                 data = self._sd.rec(int(self.sample_rate * self.duration), samplerate=self.sample_rate, channels=1)
                 self._sd.wait()
                 return data.tobytes()

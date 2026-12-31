@@ -1,7 +1,7 @@
 """تطبيق FastAPI الرئيسي لـ Backbone Agents."""
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 import sys
 from pathlib import Path as P

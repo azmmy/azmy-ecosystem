@@ -1,7 +1,6 @@
 """CLI Controller — command parsing + dashboard rendering."""
 from __future__ import annotations
 import json
-from typing import Any
 
 from .realtime_monitor import RealtimeMonitor
 

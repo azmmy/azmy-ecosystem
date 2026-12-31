@@ -6,7 +6,7 @@ Zero external dependencies. Thread-safe.
 import time
 import functools
 import threading
-from typing import Callable, Any, Dict
+from typing import Callable, Dict
 
 
 class FunctionProfiler:

@@ -4,7 +4,7 @@ LangChain Compiler - محول LangChain
 Zero external dependencies.
 """
 import json
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 class LangChainCompiler:
     def generate_tool_schema_json(self, name: str, description: str, args: Dict[str, Dict[str, Any]]) -> str:

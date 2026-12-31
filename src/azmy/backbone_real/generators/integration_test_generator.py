@@ -4,7 +4,7 @@ Generates pytest integration tests with mocking using built-in ast and textwrap.
 Zero external dependencies. Strictly lazy-loaded.
 """
 from __future__ import annotations
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 def generate_integration_test_skeleton(source: str, file_path: str = "<string>") -> str:
     """Generates a pytest integration test skeleton with mocks for external calls."""

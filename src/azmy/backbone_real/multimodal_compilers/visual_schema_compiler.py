@@ -2,7 +2,7 @@
 Visual Schema Compiler - مترجم المخططات البصرية. Zero external dependencies.
 """
 import re
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 class VisualSchemaCompiler:
     def parse_flowchart_text(self, text: str) -> Dict[str, Any]:

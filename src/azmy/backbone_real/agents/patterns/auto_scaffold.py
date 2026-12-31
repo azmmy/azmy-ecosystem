@@ -4,7 +4,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, Optional, Tuple
-from .specialist_ref import SpecialistRef
 
 from ..base import BaseAgent
 try:

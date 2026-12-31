@@ -12,7 +12,6 @@ from flask import Flask, request, jsonify
 
 # ملاحظة: هذا يتطلب تثبيت flask (pip install flask)
 
-from .ir.analyze import analyze
 from .crypto import verify_contract
 
 app = Flask(__name__)

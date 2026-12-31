@@ -27,7 +27,6 @@ def _register_builtin_tasks(projects_dir: Path | None = None) -> None:
     if "selfcheck" in TASK_REGISTRY:
         return
     from ..self_healing.checker import self_check
-    from pathlib import Path
     def _selfcheck(repair: bool = False):
         # يفحص كل المشاريع في backbone-examples
         target_dir = projects_dir or get_projects_dir()

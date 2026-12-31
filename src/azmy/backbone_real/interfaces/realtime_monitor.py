@@ -1,7 +1,6 @@
 """Realtime Monitor — agent status tracking + JSON export."""
 from __future__ import annotations
 import json
-from typing import Any
 
 
 class RealtimeMonitor:

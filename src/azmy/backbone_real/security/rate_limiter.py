@@ -5,8 +5,8 @@ Zero external dependencies. Thread-safe.
 """
 import time
 import threading
-from typing import Dict, Optional, Tuple
-from dataclasses import dataclass, field
+from typing import Dict, Tuple
+from dataclasses import dataclass
 
 
 @dataclass

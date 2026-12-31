@@ -42,7 +42,6 @@ def sign_contract(contract: dict, private_key_b64: str) -> str:
 def verify_contract(contract: dict, signature_b64: str, public_key_b64: str) -> bool:
     """Verify a contract's signature."""
     try:
-        from purecrypt.eddsa import Ed25519PublicKey
         pub = (_load_purecrypt_eddsa()[1]).from_public_bytes(base64.b64decode(public_key_b64))
         payload = _normalize(contract)
         signature = base64.b64decode(signature_b64)

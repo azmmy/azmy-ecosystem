@@ -327,7 +327,6 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         try:
-            from .cli_v4 import resolve_projects_dir
             projects_dir = Path(data.get("projects_dir", str(get_projects_dir())))
             project_name = data.get("project", "photo_effect_intent")
             contract_path = projects_dir / project_name / "contracts.json"

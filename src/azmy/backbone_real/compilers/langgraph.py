@@ -7,7 +7,7 @@ import json
 import os
 
 # v4.0: linter is now a sibling module in the package
-from ..linter import lint_project, print_report
+from ..linter import lint_project
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = CURRENT_DIR

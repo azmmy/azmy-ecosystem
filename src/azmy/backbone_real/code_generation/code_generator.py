@@ -5,7 +5,7 @@ Zero external dependencies. Uses built-in 'ast' and 'textwrap'.
 """
 import ast
 import textwrap
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 from .template_engine import TemplateEngine
 
 

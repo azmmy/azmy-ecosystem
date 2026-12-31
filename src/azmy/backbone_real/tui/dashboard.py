@@ -1,7 +1,7 @@
 """Pure-text dashboard: agent status + decision log. No external deps."""
 import sys
 import time
-from typing import Any, Callable, Optional
+from typing import Any, Callable
 
 CLEAR = "\x1b[2J\x1b[H"
 

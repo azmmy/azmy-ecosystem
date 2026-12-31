@@ -3,7 +3,7 @@ SPIR-V/OpenCL Compiler - مترجم SPIR-V/OpenCL
 يحول العمليات إلى كود OpenCL C أو SPIR-V IR.
 Zero external dependencies.
 """
-from typing import List, Dict, Any
+from typing import List, Dict
 from dataclasses import dataclass
 
 @dataclass

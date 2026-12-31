@@ -6,7 +6,7 @@ Zero external dependencies. Thread-safe.
 import tracemalloc
 import functools
 import threading
-from typing import Callable, Any, Dict
+from typing import Callable, Dict
 
 
 class MemoryProfiler:

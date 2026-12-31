@@ -9,7 +9,6 @@ from .base import CompilerPlugin, register, write_generated, to_ir
 
 from .base import escape_py_string as _escape_py_string
 
-from ..ir.schema import IRGraph
 
 
 class SmolagentsCompiler(CompilerPlugin):

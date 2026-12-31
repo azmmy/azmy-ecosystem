@@ -4,7 +4,7 @@
 بديل لـ CUDA/PTX على أجهزة AMD.
 """
 from __future__ import annotations
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass

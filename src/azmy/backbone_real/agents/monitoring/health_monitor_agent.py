@@ -5,7 +5,7 @@ import os
 import time
 import logging
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 from ..base import BaseAgent
 
 logger = logging.getLogger("backbone.health_monitor")

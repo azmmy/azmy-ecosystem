@@ -6,7 +6,7 @@ Zero external dependencies. Strictly read-only (Safe Mode).
 import ast
 import re
 from dataclasses import dataclass
-from typing import List, Dict, Any
+from typing import List
 
 @dataclass
 class PatchSuggestion:

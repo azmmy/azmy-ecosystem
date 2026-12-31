@@ -1,6 +1,6 @@
 """وكيل انتقاء المختصين — يختار الوكيل المناسب للمهمة."""
 from ..base import BaseAgent
-from typing import Dict, Any, Callable, Optional, Union
+from typing import Dict, Any, Callable, Union
 from ..patterns.specialist_ref import SpecialistRef
 
 

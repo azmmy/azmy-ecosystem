@@ -20,7 +20,6 @@ from .selective_test_gate import SelectiveTestGate
 from ...sandbox.limits import ResourceLimits
 from ...sandbox.policy import SandboxPolicy
 from ..patterns.specialist_ref import SpecialistRef
-from ...sandbox.runner import run_sandboxed
 
 
 

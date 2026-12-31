@@ -1,7 +1,6 @@
 """Self-Log — log self-healing events to V4_JOURNAL.md."""
 from __future__ import annotations
 import datetime
-from pathlib import Path
 
 from ..paths import get_vault_dir
 

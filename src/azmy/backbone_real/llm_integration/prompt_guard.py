@@ -1,7 +1,7 @@
 """حارس الـ Prompts (Prompt Guard) - Allowlisting صارم"""
 import re
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 logger = logging.getLogger("backbone.llm.prompt_guard")
 

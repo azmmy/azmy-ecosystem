@@ -3,7 +3,7 @@ Task Delegation Protocol
 بروتوكول تفويض المهام: مطابقة المهام مع الوكلاء المناسبين وتتبع الحالة.
 Zero external dependencies. Strictly lazy-loaded.
 """
-from typing import List, Dict, Any, Optional, Callable
+from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field
 from datetime import datetime
 import hashlib

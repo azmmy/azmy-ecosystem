@@ -7,8 +7,7 @@ to minimize memory stalls and maximize occupancy.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List
-from .compute_ir import ComputeGraph, ComputeNode
+from .compute_ir import ComputeGraph
 
 @dataclass
 class TuningRecommendation:

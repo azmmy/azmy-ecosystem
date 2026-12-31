@@ -1,8 +1,8 @@
 """الفئة الأساسية لأنماط البوابات (Gate Patterns) — لتقليل التكرار وتوحيد المنطق."""
 from __future__ import annotations
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Tuple
+from dataclasses import dataclass
+from typing import Any, List, Tuple
 
 
 @dataclass(frozen=True)

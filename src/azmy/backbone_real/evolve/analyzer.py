@@ -6,7 +6,6 @@ Falls back to heuristics on any failure (network, key, JSON parse).
 from __future__ import annotations
 import json
 import os
-from typing import Any
 
 from .schema import EvolutionPlan, Suggestion, SuggestionType
 from . import heuristics

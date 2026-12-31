@@ -6,7 +6,6 @@ from __future__ import annotations
 import os
 
 from .base import CompilerPlugin, DEFAULT_LLM_MODEL, register, write_generated, to_ir
-from ..ir.schema import IRGraph
 
 
 class AutoGenCompiler(CompilerPlugin):

@@ -1,6 +1,5 @@
 """مولد سكريبتات النشر البسيطة (Simple Script Generator)"""
 import logging
-from typing import Dict
 from dataclasses import dataclass
 
 @dataclass

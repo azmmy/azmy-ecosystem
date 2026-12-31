@@ -4,7 +4,7 @@ Performance Report - مولد تقارير الأداء
 Zero external dependencies.
 """
 import json
-from typing import Dict, Any, List
+from typing import Dict, List
 from datetime import datetime
 
 

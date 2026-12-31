@@ -5,7 +5,6 @@ import os
 import logging
 from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
 
 class MediaType(str, Enum):
     IMAGE_PNG = "image/png"

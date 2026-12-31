@@ -4,7 +4,7 @@ Template Engine - محرك القوالب
 Zero external dependencies. Uses only built-in 're' and 'string'.
 """
 import re
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 
 class TemplateEngine:

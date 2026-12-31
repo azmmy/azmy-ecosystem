@@ -3,7 +3,7 @@ Pattern Recognizer - متعرف الأنماط
 يحلل تسلسلات الأحداث لاكتشاف الأنماط المتكررة (N-gram).
 Zero external dependencies.
 """
-from typing import List, Dict, Any, Tuple
+from typing import List, Tuple
 from collections import Counter
 from dataclasses import dataclass
 

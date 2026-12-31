@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import ast
-from typing import Any
 
 
 BACKBONE_MARKER = "كود مولّد تلقائياً بواسطة Backbone System"

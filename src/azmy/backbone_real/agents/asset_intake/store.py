@@ -1,6 +1,6 @@
 """AssetStore — SQLite + مجلدات مصنّفة + إزالة تكرار بـ SHA-256."""
 from __future__ import annotations
-import hashlib, json, mimetypes, shutil, sqlite3
+import hashlib, mimetypes, shutil, sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path

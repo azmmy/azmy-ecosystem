@@ -1,7 +1,7 @@
 """محرك بروتوكول شبكة العقود (Contract Net Protocol Engine)"""
 import asyncio
 import logging
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Any
 from dataclasses import dataclass, field
 
 from .message_schema import NegotiationMessage, NegotiationResult, MessageType
