@@ -60,8 +60,8 @@ def resolve_conflicts(suggestions: list[Suggestion]) -> tuple[list[Suggestion], 
         conflicts.append({
             "agent_index": idx,
             "winner": winner.to_dict(),
-            "dropped": [l.to_dict() for l in losers],
-            "reason": f"priority({winner.type.value}) > " + ", ".join(l.type.value for l in losers),
+            "dropped": [loser.to_dict() for loser in losers],
+            "reason": f"priority({winner.type.value}) > " + ", ".join(loser.type.value for loser in losers),
         })
     return kept, conflicts
 

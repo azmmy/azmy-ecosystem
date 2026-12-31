@@ -12,3 +12,6 @@ per-file-ignores =
     src/azmy/backbone_real/kernels/pipes.py:E402
     src/azmy/backbone_real/kernels/vision_kernel.py:E402
     src/azmy/backbone_real/linter.py:E402
+    src/azmy/backbone_real/compiler/__init__.py:W391
+    src/azmy/backbone_real/compiler/backends/__init__.py:W391
+    src/azmy/backbone_real/stream/__init__.py:W391
