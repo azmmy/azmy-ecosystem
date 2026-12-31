@@ -34,7 +34,13 @@ def _auto_scaffold_missing_pattern(
         from ..patterns.auto_scaffold import auto_create_pattern
     except Exception:
         return None
-    norm_type = "".join(ch if (ch.isalnum() or ch == "_") else "_" for ch in str(input_type).strip().lower()).strip("_") or "custom"
+    norm_type = (
+            "".join(
+                ch if (ch.isalnum() or ch == "_") else "_"
+                for ch in str(input_type).strip().lower()
+            ).strip("_")
+            or "custom"
+        )
     pattern_name = f"{norm_type}_pattern"
     task_name = (str(context).strip() if context else "analyze") or "analyze"
     spec, _agent = auto_create_pattern(
@@ -207,7 +213,9 @@ except Exception as e:
     print(json.dumps({"ok": False, "error": str(e), "error_type": type(e).__name__}, ensure_ascii=False))
 '''
 
-                            with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False, encoding='utf-8') as f:
+                            with tempfile.NamedTemporaryFile(
+            mode='w', suffix='.py', delete=False, encoding='utf-8'
+        ) as f:
                                 f.write(script_content)
                                 script_path = f.name
 

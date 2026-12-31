@@ -103,8 +103,10 @@ class TaskImageOutputViewer:
         svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
             f'<rect width="100%" height="100%" rx="16" fill="#0f172a"/>'
-            f'<rect x="24" y="24" width="{w - 48}" height="{h - 48}" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>'
-            f'<text x="44" y="58" font-size="24" font-weight="bold" fill="#38bdf8">{self._escape_xml(title[:70])}</text>'
+            f'<rect x="24" y="24" width="{w - 48}" height="{h - 48}" '
+            'rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>'
+            f'<text x="44" y="58" font-size="24" font-weight="bold" '
+            f'fill="#38bdf8">{self._escape_xml(title[:70])}</text>'
             f'<text x="44" y="58" font-size="24" font-weight="bold" fill="#38bdf8"></text>'
             + "".join(tspans)
             + "</svg>"

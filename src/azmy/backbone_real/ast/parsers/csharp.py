@@ -70,7 +70,15 @@ def parse_csharp_code(source: str) -> List[CodeEntity]:
         if t_match:
             etype, name = t_match.groups()
             pos = len("\n".join(lines[: line_num - 1]))
-            entities.append(CodeEntity(type=etype, name=name, line_number=line_num, doc=extract_doc(source, pos), parameters=[]))
+            entities.append(
+                CodeEntity(
+                    type=etype,
+                    name=name,
+                    line_number=line_num,
+                    doc=extract_doc(source, pos),
+                    parameters=[],
+                )
+            )
             continue
 
         if "=" in stripped.split("(")[0] and "=>" not in stripped:
@@ -90,7 +98,15 @@ def parse_csharp_code(source: str) -> List[CodeEntity]:
                 if tokens:
                     params.append(tokens[-1])
             pos = len("\n".join(lines[: line_num - 1]))
-            entities.append(CodeEntity(type="method", name=name, line_number=line_num, doc=extract_doc(source, pos), parameters=params))
+            entities.append(
+                CodeEntity(
+                    type="method",
+                    name=name,
+                    line_number=line_num,
+                    doc=extract_doc(source, pos),
+                    parameters=params,
+                )
+            )
 
     return entities
 

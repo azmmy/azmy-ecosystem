@@ -58,7 +58,12 @@ def parse_c_cpp_code(source: str) -> List[CodeEntity]:
         (r'^(?:typedef\s+)?(?:struct|class)\s+([a-zA-Z0-9_]+)', 'struct_or_class'),
         # Function/Method: return_type name(params)
         # Simplified heuristic: looks for word chars, spaces, pointers, then name, then (params)
-        (rf'^{control_keywords}(?:static\s+|inline\s+|virtual\s+|constexpr\s+|extern\s+)?(?:[a-zA-Z0-9_*&<>\[\],\s]+)\s+([a-zA-Z0-9_]+)\s*\(([^)]*)\)', 'func_or_method')
+        (
+            rf'^{control_keywords}(?:static\s+|inline\s+|virtual\s+|'
+            rf'constexpr\s+|extern\s+)?(?:[a-zA-Z0-9_*&<>[\],\s]+)\s+'
+            rf'([a-zA-Z0-9_]+)\s*\(([^)]*)\)',
+            'func_or_method',
+        )
     ]
 
     for line_num, line in enumerate(lines, 1):
@@ -90,7 +95,10 @@ def parse_c_cpp_code(source: str) -> List[CodeEntity]:
                     # Heuristic to distinguish method (has 'this' context or inside class) vs function
                     # For static analysis, we assume top-level is function, indented or with class scope is method
                     # A simple heuristic: if it has a scope resolution operator :: it's a method
-                    if '::' in stripped.split(name)[0] or (line.startswith(' ') and 'class' in ''.join(lines[max(0, line_num-10):line_num]).lower()):
+                    if '::' in stripped.split(name)[0] or (
+                line.startswith(' ')
+                and 'class' in ''.join(lines[max(0, line_num - 10):line_num]).lower()
+            ):
                         actual_type = 'method'
                     else:
                         actual_type = 'function'

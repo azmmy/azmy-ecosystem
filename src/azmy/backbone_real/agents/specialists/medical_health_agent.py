@@ -69,8 +69,15 @@ class TriageCareSafetyGatePattern(BaseGatePattern):
                 message="Current medications or allergies not noted; verify before care steps.",
             ))
 
-        duration_str = f" | Duration: {brief.duration_hours:g}h" if brief.duration_hours is not None and brief.duration_hours >= 0 else ""
-        guidance_summary = f"[{mode.upper()}] Subject: {subject}{duration_str} | Summary: {complaint} | Non-diagnostic informational guidance only."
+        duration_str = (
+            f" | Duration: {brief.duration_hours:g}h"
+            if brief.duration_hours is not None and brief.duration_hours >= 0
+            else ""
+        )
+        guidance_summary = (
+            f"[{mode.upper()}] Subject: {subject}{duration_str} | "
+            f"Summary: {complaint} | Non-diagnostic informational guidance only."
+        )
 
         return guidance_summary, checks
 
