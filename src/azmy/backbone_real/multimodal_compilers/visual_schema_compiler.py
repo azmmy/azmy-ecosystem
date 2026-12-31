@@ -10,7 +10,8 @@ class VisualSchemaCompiler:
         edges = []
         for line in text.split('\n'):
             line = line.strip()
-            if not line or line.startswith('//') or line.startswith('#'): continue
+            if not line or line.startswith('//') or line.startswith('#'):
+                continue
             match = re.match(r'(\w+)\s*(?:--\s*"([^"]*)"\s*-->|-->|->)\s*(\w+)', line)
             if match:
                 source, label, target = match.group(1), match.group(2) or "connects_to", match.group(3)

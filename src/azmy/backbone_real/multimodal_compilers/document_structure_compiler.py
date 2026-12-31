@@ -17,7 +17,8 @@ class DocumentStructureCompiler:
         
         for line in lines:
             line = line.strip()
-            if not line: continue
+            if not line:
+                continue
                 
             heading_match = re.match(r'^(#{1,6})\s+(.+)', line)
             if heading_match:

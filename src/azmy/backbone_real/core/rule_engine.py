@@ -57,12 +57,18 @@ class RuleEngine:
             left = self._eval_node(node.left, context)
             for op, comparator in zip(node.ops, node.comparators):
                 right = self._eval_node(comparator, context)
-                if isinstance(op, ast.Eq) and not (left == right): return False
-                elif isinstance(op, ast.NotEq) and not (left != right): return False
-                elif isinstance(op, ast.Lt) and not (left < right): return False
-                elif isinstance(op, ast.LtE) and not (left <= right): return False
-                elif isinstance(op, ast.Gt) and not (left > right): return False
-                elif isinstance(op, ast.GtE) and not (left >= right): return False
+                if isinstance(op, ast.Eq) and not (left == right):
+                    return False
+                elif isinstance(op, ast.NotEq) and not (left != right):
+                    return False
+                elif isinstance(op, ast.Lt) and not (left < right):
+                    return False
+                elif isinstance(op, ast.LtE) and not (left <= right):
+                    return False
+                elif isinstance(op, ast.Gt) and not (left > right):
+                    return False
+                elif isinstance(op, ast.GtE) and not (left >= right):
+                    return False
             return True
             
         raise RuleEvaluationError(f"Unsupported node type during evaluation: {type(node).__name__}")

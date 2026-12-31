@@ -89,7 +89,8 @@ class ChainOfThoughtEngine:
         return chain
     
     def add_step(self, chain_id: str, content: str, reasoning: str, confidence: float, metadata: Optional[Dict[str, Any]] = None) -> ThoughtStep:
-        if chain_id not in self.chains: raise ValueError(f"Chain {chain_id} not found")
+        if chain_id not in self.chains:
+            raise ValueError(f"Chain {chain_id} not found")
         chain = self.chains[chain_id]
         step = ThoughtStep(
             step_id=hashlib.md5(f"{chain_id}:{len(chain.steps)}".encode()).hexdigest()[:12],
@@ -99,7 +100,8 @@ class ChainOfThoughtEngine:
         return step
     
     def complete_chain(self, chain_id: str, final_answer: str) -> ChainOfThought:
-        if chain_id not in self.chains: raise ValueError(f"Chain {chain_id} not found")
+        if chain_id not in self.chains:
+            raise ValueError(f"Chain {chain_id} not found")
         self.chains[chain_id].complete(final_answer)
         return self.chains[chain_id]
     

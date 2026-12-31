@@ -121,8 +121,10 @@ def _parse_scopes_semantically(docstring: str | None) -> dict:
 
 
 def _call_name(func: ast.expr) -> str:
-    if isinstance(func, ast.Name): return func.id
-    if isinstance(func, ast.Attribute): return func.attr
+    if isinstance(func, ast.Name):
+        return func.id
+    if isinstance(func, ast.Attribute):
+        return func.attr
     return ""
 
 
@@ -156,8 +158,10 @@ def _extract_allowed(node: ast.FunctionDef) -> list:
 
 
 def _detect_pattern(agents: list, router_info: dict | None) -> str:
-    if router_info is not None: return "router"
-    if any("debater" in a["role_id"] or "final" in a["role_id"] for a in agents): return "debate"
+    if router_info is not None:
+        return "router"
+    if any("debater" in a["role_id"] or "final" in a["role_id"] for a in agents):
+        return "debate"
     return "sequential"
 
 

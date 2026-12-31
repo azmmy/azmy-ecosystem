@@ -81,9 +81,12 @@ class AssetStore:
             if ext in exts:
                 return cat
         if mime:
-            if mime.startswith("image/"): return "image"
-            if mime.startswith("audio/"): return "audio"
-            if mime.startswith("text/"):  return "text"
+            if mime.startswith("image/"):
+                return "image"
+            if mime.startswith("audio/"):
+                return "audio"
+            if mime.startswith("text/"):
+                return "text"
         return "other"
 
     def _target(self, name: str, category: str) -> Path:

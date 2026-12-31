@@ -51,5 +51,6 @@ def cmd_serve(port: int = 8080, api_port: int = 8000, host: str = "0.0.0.0") -> 
         return 0
     except Exception as e:
         print(f"❌ Error: {e}")
-        import traceback; traceback.print_exc()
+        import traceback
+        traceback.print_exc()
         return 1

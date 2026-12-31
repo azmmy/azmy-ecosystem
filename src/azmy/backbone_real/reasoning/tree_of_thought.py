@@ -110,9 +110,11 @@ class TreeOfThoughtEngine:
         return tree
 
     def expand_node(self, tree_id: str, parent_node_id: str, expansions: List[Dict[str, Any]]) -> List[str]:
-        if tree_id not in self.trees: raise ValueError(f"Tree {tree_id} not found")
+        if tree_id not in self.trees:
+            raise ValueError(f"Tree {tree_id} not found")
         tree = self.trees[tree_id]
-        if parent_node_id not in tree.nodes: raise ValueError(f"Node {parent_node_id} not found")
+        if parent_node_id not in tree.nodes:
+            raise ValueError(f"Node {parent_node_id} not found")
         
         child_ids = []
         for exp in expansions:
@@ -127,7 +129,8 @@ class TreeOfThoughtEngine:
         return child_ids
 
     def evaluate_and_prune(self, tree_id: str, threshold: float = 0.3) -> int:
-        if tree_id not in self.trees: raise ValueError(f"Tree {tree_id} not found")
+        if tree_id not in self.trees:
+            raise ValueError(f"Tree {tree_id} not found")
         tree = self.trees[tree_id]
         
         to_remove = [nid for nid, node in tree.nodes.items() if node.score < threshold and nid != tree.root_id]
@@ -140,7 +143,8 @@ class TreeOfThoughtEngine:
         return len(to_remove)
 
     def find_best_path(self, tree_id: str) -> List[str]:
-        if tree_id not in self.trees: raise ValueError(f"Tree {tree_id} not found")
+        if tree_id not in self.trees:
+            raise ValueError(f"Tree {tree_id} not found")
         tree = self.trees[tree_id]
         
         paths = []
@@ -165,7 +169,8 @@ class TreeOfThoughtEngine:
         return best_path
 
     def get_statistics(self, tree_id: str) -> Dict[str, Any]:
-        if tree_id not in self.trees: raise ValueError(f"Tree {tree_id} not found")
+        if tree_id not in self.trees:
+            raise ValueError(f"Tree {tree_id} not found")
         tree = self.trees[tree_id]
         terminal_nodes = sum(1 for n in tree.nodes.values() if n.is_terminal)
         return {
