@@ -21,7 +21,11 @@ class PTX_SASS_Analyzer:
 
     def load_ptx(self, ptx_code: str) -> None:
         """تحميل كود PTX للتحليل"""
-        self._instructions = [line.strip() for line in ptx_code.split('\n') if line.strip() and not line.strip().startswith('//')]
+        self._instructions = [
+            line.strip()
+            for line in ptx_code.split('\n')
+            if line.strip() and not line.strip().startswith('//')
+        ]
 
     def analyze_membar_stalls(self) -> int:
         """كشف عمليات MEMBAR (اختناقات الذاكرة)"""

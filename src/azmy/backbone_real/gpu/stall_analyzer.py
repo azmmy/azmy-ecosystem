@@ -41,7 +41,10 @@ class AdvancedStallAnalyzer:
                     stall_type="LONG_SCOREBOARD_STALL",
                     affected_address=inst.address,
                     severity="HIGH",
-                    recommendation="تطبيق تقسيم الذاكرة المشتركة (Shared Memory Tiling) لتقليل الوصول المتكرر للذاكرة العالمية.",
+                    recommendation=(
+                "تطبيق تقسيم الذاكرة المشتركة (Shared Memory Tiling) "
+                "لتقليل الوصول المتكرر للذاكرة العالمية.",
+            )
                 ))
             elif "FFMA" in inst.opcode or "IMAD" in inst.opcode:
                 reports.append(StallReport(

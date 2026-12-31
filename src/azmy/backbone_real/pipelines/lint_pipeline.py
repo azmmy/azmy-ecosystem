@@ -48,7 +48,11 @@ class LintPipeline(BasePipeline):
         try:
             # محاولة تشغيل flake8 (أداة شائعة وخفيفة)
             proc = subprocess.run(
-                [sys.executable, "-m", "flake8", str(target), "--count", "--select=E9,F63,F7,F82", "--show-source", "--statistics"],
+                [
+                sys.executable, "-m", "flake8", str(target),
+                "--count", "--select=E9,F63,F7,F82",
+                "--show-source", "--statistics",
+            ],
                 capture_output=True, text=True, timeout=timeout,
                 cwd=str(target.parent if target.is_file() else target)
             )

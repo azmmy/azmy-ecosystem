@@ -118,7 +118,11 @@ class SecureNegotiationBus:
             expected = hmac.new(sender_key, message.get_signable_content().encode('utf-8'), hashlib.sha256).hexdigest()
         else:
             # التوافق مع الرسائل القديمة الموقعة بمفتاح الناقل
-            expected = hmac.new(self.bus_secret, message.get_signable_content().encode('utf-8'), hashlib.sha256).hexdigest()
+            expected = hmac.new(
+            self.bus_secret,
+            message.get_signable_content().encode('utf-8'),
+            hashlib.sha256,
+        ).hexdigest()
 
         return hmac.compare_digest(expected, message.signature)
 

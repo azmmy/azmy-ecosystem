@@ -8,7 +8,14 @@ except ModuleNotFoundError:
     from azmy.backbone_real.cache import compute_hash, get_cached, set_cached, delete_cached
 
 class CUDACodeGenerator:
-    def __init__(self, graph: ComputeGraph, use_cache: bool = True, auto_tune: bool = False, auto_clear: bool = False, context_id: str = "default"):
+    def __init__(
+        self,
+        graph: ComputeGraph,
+        use_cache: bool = True,
+        auto_tune: bool = False,
+        auto_clear: bool = False,
+        context_id: str = "default",
+    ):
         self.graph = graph
         self.use_cache = use_cache
         self.auto_tune = auto_tune

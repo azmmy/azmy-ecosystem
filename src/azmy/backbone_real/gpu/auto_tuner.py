@@ -52,7 +52,10 @@ class JITAutoTuner:
                 block_size=(128, 1, 1),
                 grid_size=(64, 1, 1),
                 unroll_factor=1,
-                reasoning="Memory-bound operations detected: reducing block size to minimize register pressure and L1 cache thrashing."
+                reasoning=(
+                "Memory-bound operations detected: reducing block size "
+                "to minimize register pressure and L1 cache thrashing."
+            )
             )
         else:
             # Compute-bound or element-wise ops can maximize occupancy with larger 1D blocks
